@@ -3,6 +3,7 @@ package com.example.block5_crud_validation.Controller;
 import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Service.PersonServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,8 +24,13 @@ public class personController {
 
     @PostMapping("/update")
     // Id must not be modificable
-    private Person modifyPerson(@RequestBody Person person){
-        return personServiceImpl.modifyPerson(person);
+    private ResponseEntity<Person> modifyPerson(@RequestBody Person person){
+        try{
+            Person person1 = personServiceImpl.modifyPerson(person);
+            return ResponseEntity.ok(person1);
+        } catch (Exception e){
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @PostMapping("/delete/{id}")
@@ -33,13 +39,23 @@ public class personController {
     }
 
     @GetMapping("/{id}")
-    private Optional<Person> getPersonById(@PathVariable int id){
-        return personServiceImpl.getPersonById(id);
+    private ResponseEntity<Person> getPersonById(@PathVariable int id){
+        try{
+            Optional<Person> person = personServiceImpl.getPersonById(id);
+            return ResponseEntity.ok(person.get());
+        }catch (Exception e){
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @GetMapping("/name/{name}")
-    private Person findPersonByName(@PathVariable String name){
-        return personServiceImpl.getPersonByName(name);
+    private ResponseEntity<Person> findPersonByName(@PathVariable String name){
+        try{
+            Person person = personServiceImpl.getPersonByName(name);
+            return ResponseEntity.ok(person);
+        }catch (Exception e){
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @GetMapping
