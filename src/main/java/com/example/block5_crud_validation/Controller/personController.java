@@ -2,6 +2,7 @@ package com.example.block5_crud_validation.Controller;
 
 import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Service.PersonServiceImpl;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,14 +18,14 @@ public class personController {
     private PersonServiceImpl personServiceImpl;
 
     @PostMapping
-    private Person save(@RequestBody Person person){
+    private Person save(@Valid @RequestBody Person person){
         personServiceImpl.save(person);
         return person;
     }
 
     @PostMapping("/update")
     // Id must not be modificable
-    private ResponseEntity<Person> modifyPerson(@RequestBody Person person){
+    private ResponseEntity<Person> modifyPerson(@Valid @RequestBody Person person){
         try{
             Person person1 = personServiceImpl.modifyPerson(person);
             return ResponseEntity.ok(person1);
