@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface PersonService {
     Person save(@RequestBody Person person);
-    Person modifyPerson(Integer id, String name, Integer age, String city);
+    Person modifyPerson(Person person);
     void deletePerson(int id);
     Optional<Person> getPersonById(int id);
     Person getPersonByName(String name);

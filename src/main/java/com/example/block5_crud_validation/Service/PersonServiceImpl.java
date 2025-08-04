@@ -22,28 +22,28 @@ public class PersonServiceImpl implements PersonService {
     }
 
     @Override
-    public Person modifyPerson(Integer id, String name, Integer age, String city){
+    public Person modifyPerson(Person person){
 
-        Optional<Person> person = Optional.of(new Person());
-        if(!id.equals("") || id.equals(null)){
+        Optional<Person> personAux = Optional.of(new Person());
+        if(!person.getId().equals("") && person.getId().equals(null)){
             return null;
         } else{
-            person = personRepository.findById(id);
+            personAux = personRepository.findById(person.getId());
         }
 
-        if(!name.equals("") && !name.equals(null)){
-            person.get().setName(name);
+        if(!person.getName().isEmpty() && person.getName() != null){
+            personAux.get().setName(person.getName());
         }
 
-        if(!age.equals(null)){
-             person.get().setAge(age);
+        if(person.getAge() != null){
+             personAux.get().setAge(person.getAge());
         }
 
-        if(!city.equals("") && !city.equals(null)){
-            person.get().setCity(city);
+        if (person.getCity() != null && !person.getCity().isEmpty()) {
+            personAux.get().setCity(person.getCity());
         }
 
-        return personRepository.save(person.get());
+        return personRepository.save(personAux.get());
     }
 
     @Override
