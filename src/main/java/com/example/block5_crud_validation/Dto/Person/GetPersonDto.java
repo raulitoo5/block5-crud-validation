@@ -1,4 +1,4 @@
-package com.example.block5_crud_validation.Dto;
+package com.example.block5_crud_validation.Dto.Person;
 
 import lombok.Data;
 import org.springframework.stereotype.Component;

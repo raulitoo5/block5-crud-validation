@@ -1,9 +1,10 @@
 package com.example.block5_crud_validation.Mapper;
 
+import com.example.block5_crud_validation.Dto.Person.CreatePersonDto;
+import com.example.block5_crud_validation.Dto.Person.GetPersonDto;
+import com.example.block5_crud_validation.Dto.Person.UpdatePersonDto;
 import com.example.block5_crud_validation.Entity.Person;
-import com.example.block5_crud_validation.Dto.*;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
 
 @Mapper(componentModel="spring", unmappedSourcePolicy = ReportingPolicy.IGNORE)

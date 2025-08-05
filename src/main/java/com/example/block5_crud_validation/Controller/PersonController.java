@@ -1,5 +1,8 @@
 package com.example.block5_crud_validation.Controller;
 
+import com.example.block5_crud_validation.Dto.Person.CreatePersonDto;
+import com.example.block5_crud_validation.Dto.Person.GetPersonDto;
+import com.example.block5_crud_validation.Dto.Person.UpdatePersonDto;
 import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Service.PersonServiceImpl;
@@ -7,7 +10,6 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.example.block5_crud_validation.Dto.*;
 
 import java.util.List;
 import java.util.Optional;

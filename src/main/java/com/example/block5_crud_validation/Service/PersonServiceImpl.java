@@ -1,10 +1,12 @@
 package com.example.block5_crud_validation.Service;
 
+import com.example.block5_crud_validation.Dto.Person.CreatePersonDto;
+import com.example.block5_crud_validation.Dto.Person.GetPersonDto;
+import com.example.block5_crud_validation.Dto.Person.UpdatePersonDto;
 import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import com.example.block5_crud_validation.Dto.*;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
