@@ -1,9 +1,10 @@
 package com.example.block5_crud_validation.Service;
 
 import com.example.block5_crud_validation.Entity.Person;
+import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.AutoConfigureOrder;
+import com.example.block5_crud_validation.Dto.*;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,37 +14,61 @@ import java.util.Optional;
 public class PersonServiceImpl implements PersonService {
     @Autowired
     private PersonRepository personRepository;
+    @Autowired
+    private PersonMapper personMapper;
 
     @Override
-    public Person save(Person person) {
-        personRepository.save(person);
+    public Person save(CreatePersonDto createPersonDto) {
+        personRepository.save(personMapper.toEntity(createPersonDto));
 
-        return person;
+        return personMapper.toEntity(createPersonDto);
     }
 
     @Override
-    public Person modifyPerson(Person person){
-
-        Optional<Person> personAux = Optional.of(new Person());
-        if(!person.getId().equals("") && person.getId().equals(null)){
+    public Person modifyPerson(UpdatePersonDto updatePersonDto) {
+        System.out.println("entramos en modificyperson" + updatePersonDto);
+        Person person = personMapper.toEntity(updatePersonDto);
+        System.out.println("la person es: " + person);
+        if (person.getId() == null) {
+            System.out.println("entrmaos en lnull" + person);
             return null;
-        } else{
-            personAux = personRepository.findById(person.getId());
         }
 
-        if(!person.getName().isEmpty() && person.getName() != null){
-            personAux.get().setName(person.getName());
+        Optional<Person> personAux = personRepository.findById(person.getId());
+
+        if (personAux.isEmpty()) {
+            return null;
         }
 
-        if(person.getAge() != null){
-             personAux.get().setAge(person.getAge());
+        // Usamos .get() porque ya comprobamos que el Optional no está vacío
+        Person existingPerson = personAux.get();
+
+        if (person.getUsername() != null && !person.getUsername().isBlank()) {
+            existingPerson.setUsername(person.getUsername());
         }
 
-        if (person.getCity() != null && !person.getCity().isEmpty()) {
-            personAux.get().setCity(person.getCity());
+        if (person.getPassword() != null && !person.getPassword().isBlank()) {
+            existingPerson.setPassword(person.getPassword());
         }
 
-        return personRepository.save(personAux.get());
+        if (person.getName() != null && !person.getName().isBlank()) {
+            existingPerson.setName(person.getName());
+        }
+
+        if (person.getSurname() != null && !person.getSurname().isBlank()) {
+            existingPerson.setSurname(person.getSurname());
+        }
+
+        if (person.getCity() != null && !person.getCity().isBlank()) {
+            existingPerson.setCity(person.getCity());
+        }
+
+        if (person.getImageUrl() != null && !person.getImageUrl().isBlank()) {
+            existingPerson.setImageUrl(person.getImageUrl());
+        }
+
+        System.out.println("la person es: " + existingPerson);
+        return personRepository.save(existingPerson);
     }
 
     @Override
@@ -52,17 +77,21 @@ public class PersonServiceImpl implements PersonService {
     }
 
     @Override
-    public Optional<Person> getPersonById(int id) {
-        return personRepository.findById(id);
+    public Optional<GetPersonDto> getPersonById(int id) {
+        return personRepository.findById(id).map(personMapper::toGetDto);
     }
 
     @Override
-    public Person getPersonByName(String name) {
-        return personRepository.findPersonByName(name);
+    public GetPersonDto getPersonByName(String name) {
+        return personMapper.toGetDto(personRepository.findPersonByName(name));
     }
 
     @Override
-    public List<Person> getAllPersons() {
-        return personRepository.findAll();
+    public List<GetPersonDto> getAllPersons() {
+        System.out.println(personRepository.findAll());
+        return personRepository.findAll()
+                .stream()
+                .map(p -> personMapper.toGetDto(p))
+                .toList();
     }
 }

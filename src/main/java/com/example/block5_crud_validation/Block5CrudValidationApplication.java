@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @SpringBootApplication
@@ -18,13 +19,46 @@ public class Block5CrudValidationApplication {
 		PersonRepository personRepo = ctx.getBean(PersonRepository.class);
 
 		List<Person> persons = new ArrayList<>();
-		Person person1 = new Person(null, "Alex", 14, "Miajadas");
-		Person person2 = new Person(null, "ana", 28, "Barcelona");
+		Person person1 = Person.builder()
+				.id(null)
+				.username("mario24")
+				.password("pass123")
+				.name("Mario")
+				.surname("Gómez")
+				.companyEmail("mario.gomez@example.com")
+				.city("Madrid")
+				.active(true)
+				.createdDate(new Date())
+				.imageUrl("http://example.com/mario.jpg")
+				.terminationDate(null)
+				.build();
+
+		Person person2 = Person.builder()
+				.id(null)
+				.username("laura89")
+				.password("secure456")
+				.name("Laura")
+				.surname("Martínez")
+				.companyEmail("laura.martinez@example.com")
+				.city("Barcelona")
+				.active(false)
+				.createdDate(new Date())
+				.imageUrl("http://example.com/laura.png")
+				.terminationDate(new Date())
+				.build();
+
 		Person person3 = Person.builder()
 				.id(null)
-				.name("Mario")
-				.age(24)
-				.city("Madrid")
+				.username("juanito12")
+				.password("juanpass")
+				.name("Juan")
+				.surname("López")
+				.companyEmail("juan.lopez@example.com")
+				.city("Valencia")
+				.active(true)
+				.createdDate(new Date())
+				.imageUrl(null)
+				.terminationDate(null)
 				.build();
 
 		persons.add(person1);
@@ -33,5 +67,4 @@ public class Block5CrudValidationApplication {
 
 		personRepo.saveAll(persons);
 	}
-
 }
