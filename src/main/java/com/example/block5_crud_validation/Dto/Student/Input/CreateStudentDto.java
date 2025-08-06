@@ -4,9 +4,11 @@ import com.example.block5_crud_validation.Entity.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import lombok.Data;
+import org.springframework.stereotype.Component;
 
 @Data
 @Builder
+@Component
 public class CreateStudentDto {
 
     private Person person_id;

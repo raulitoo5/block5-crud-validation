@@ -4,9 +4,11 @@ import com.example.block5_crud_validation.Entity.Branch;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import lombok.Data;
+import org.springframework.stereotype.Component;
 
 @Data
 @Builder
+@Component
 public class UpdateStudentDto {
     @NotNull(message = "Id is mandatory if you want to modify a student")
     private Integer id;

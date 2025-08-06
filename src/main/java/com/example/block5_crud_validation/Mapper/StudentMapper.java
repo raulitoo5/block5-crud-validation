@@ -1,0 +1,23 @@
+package com.example.block5_crud_validation.Mapper;
+
+import ch.qos.logback.core.model.ComponentModel;
+import com.example.block5_crud_validation.Dto.Student.Input.CreateStudentDto;
+import com.example.block5_crud_validation.Dto.Student.Input.UpdateStudentDto;
+import com.example.block5_crud_validation.Dto.Student.OutPut.FullOutPutStudentDto;
+import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudentDto;
+import com.example.block5_crud_validation.Entity.Student;
+import org.mapstruct.Mapper;
+
+@Mapper(componentModel="spring")
+public interface StudentMapper {
+
+    Student toEntity (CreateStudentDto createStudentDto);
+    Student toEntity (UpdateStudentDto updateStudentDto);
+    Student toEntity (FullOutPutStudentDto fullOutPutStudentDto);
+    Student toEntity (SimpleOutPutStudentDto simpleOutPutStudentDto);
+
+    CreateStudentDto StudentToCreateStudentDto ( Student student);
+    UpdateStudentDto StudentToUpdateStudentDto ( Student student);
+    FullOutPutStudentDto StudentToFullOutputStudentDto (Student student);
+    SimpleOutPutStudentDto StudentToSimpleOutputStudentDto (Student student);
+}
