@@ -3,11 +3,11 @@ package com.example.block5_crud_validation.Service.TeacherService;
 import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudentDto;
 import com.example.block5_crud_validation.Dto.Teacher.Input.CreateTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Input.UpdateTeacherDto;
+import com.example.block5_crud_validation.Dto.Teacher.Output.SimpleOutputTeacherDto;
 import com.example.block5_crud_validation.Entity.Teacher;
 import com.example.block5_crud_validation.Exception.EntityNotFoundException;
 import com.example.block5_crud_validation.Mapper.TeacherMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
-import com.example.block5_crud_validation.Repository.SubjectRepository;
 import com.example.block5_crud_validation.Repository.TeacherRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -55,7 +55,7 @@ public class TeacherServiceImpl {
         return true;
     }
 
-    SimpleOutPutStudentDto findTeacherById(int id){
+    SimpleOutputTeacherDto findTeacherById(int id){
         Teacher teacher = teacherRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Id is not valid"));
 

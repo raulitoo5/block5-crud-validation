@@ -22,7 +22,7 @@ public class SubjectServiceImpl {
     @Autowired
     private SubjectMapper subjectMapper;
 
-    Boolean save(CreateSubjectDto createSubjectDto){
+    public Boolean save(CreateSubjectDto createSubjectDto){
         Subject subject = subjectMapper.toEntity(createSubjectDto);
 
         Subject s = subjectRepository.save(subject);
@@ -33,7 +33,7 @@ public class SubjectServiceImpl {
             return false;
     }
 
-    UpdateSubjectDto updateSubject(UpdateSubjectDto updateSubjectDto){
+    public UpdateSubjectDto updateSubject(UpdateSubjectDto updateSubjectDto){
         Subject updateSubject = subjectMapper.toEntity(updateSubjectDto);
         if (updateSubjectDto.getId() == null) {
             throw new IllegalArgumentException("Subject id must not be null for update");
@@ -46,7 +46,7 @@ public class SubjectServiceImpl {
         return subjectMapper.SubjectToUpdateSubjectDto(subjectRepository.save(existingSubject));
     }
 
-    Boolean delete(int id){
+    public Boolean delete(int id){
         if(!subjectRepository.existsById(id)){
             return false;
         }
@@ -55,7 +55,7 @@ public class SubjectServiceImpl {
         return true;
     }
 
-    SimpleOutputSubjectDto findSubjectById(int id){
+    public SimpleOutputSubjectDto findSubjectById(int id){
         Subject subject = subjectRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Subject with id " + id + " not found"));
 

@@ -58,31 +58,35 @@ public class PersonServiceImpl implements PersonService {
         // Usamos .get() porque ya comprobamos que el Optional no está vacío
         Person existingPerson = personAux.get();
 
-        if (person.getUsername() != null && !person.getUsername().isBlank()) {
-            existingPerson.setUsername(person.getUsername());
-        }
+        // These checks are not necessary. I added them because I didn’t know
+        // the difference between PUT and PATCH at that time.
+        // When using PUT, the entire object must be provided, so it's assumed to be complete.
 
-        if (person.getPassword() != null && !person.getPassword().isBlank()) {
-            existingPerson.setPassword(person.getPassword());
-        }
 
-        if (person.getName() != null && !person.getName().isBlank()) {
-            existingPerson.setName(person.getName());
-        }
+//        if (person.getUsername() != null && !person.getUsername().isBlank()) {
+//            existingPerson.setUsername(person.getUsername());
+//        }
+//
+//        if (person.getPassword() != null && !person.getPassword().isBlank()) {
+//            existingPerson.setPassword(person.getPassword());
+//        }
+//
+//        if (person.getName() != null && !person.getName().isBlank()) {
+//            existingPerson.setName(person.getName());
+//        }
+//
+//        if (person.getSurname() != null && !person.getSurname().isBlank()) {
+//            existingPerson.setSurname(person.getSurname());
+//        }
+//
+//        if (person.getCity() != null && !person.getCity().isBlank()) {
+//            existingPerson.setCity(person.getCity());
+//        }
+//
+//        if (person.getImageUrl() != null && !person.getImageUrl().isBlank()) {
+//            existingPerson.setImageUrl(person.getImageUrl());
+//        }
 
-        if (person.getSurname() != null && !person.getSurname().isBlank()) {
-            existingPerson.setSurname(person.getSurname());
-        }
-
-        if (person.getCity() != null && !person.getCity().isBlank()) {
-            existingPerson.setCity(person.getCity());
-        }
-
-        if (person.getImageUrl() != null && !person.getImageUrl().isBlank()) {
-            existingPerson.setImageUrl(person.getImageUrl());
-        }
-
-        System.out.println("la person es: " + existingPerson);
         return personRepository.save(existingPerson);
     }
 

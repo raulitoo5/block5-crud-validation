@@ -18,5 +18,5 @@ public interface TeacherMapper {
     CreateTeacherDto TeacherToCreateTeacherDto ( Teacher teacher);
     UpdateTeacherDto TeacherToUpdateTeacherDto ( Teacher teacher);
     FullOutputTeacherDto TeacherToFullOutputTeacherDto (Teacher teacher);
-    SimpleOutPutStudentDto TeacherToSimpleOutputTeacherDto (Teacher teacher);
+    SimpleOutputTeacherDto TeacherToSimpleOutputTeacherDto (Teacher teacher);
 }
