@@ -1,14 +1,17 @@
-package com.example.block5_crud_validation.Service;
+package com.example.block5_crud_validation.Service.PersonService;
 
 import com.example.block5_crud_validation.Dto.Person.CreatePersonDto;
 import com.example.block5_crud_validation.Dto.Person.GetPersonDto;
 import com.example.block5_crud_validation.Dto.Person.UpdatePersonDto;
 import com.example.block5_crud_validation.Entity.Person;
+import com.example.block5_crud_validation.Entity.Student;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -20,19 +23,29 @@ public class PersonServiceImpl implements PersonService {
     private PersonMapper personMapper;
 
     @Override
-    public Person save(CreatePersonDto createPersonDto) {
-        personRepository.save(personMapper.toEntity(createPersonDto));
+    public Boolean save(CreatePersonDto createPersonDto) {
+        try{
+            LocalDate createdDate = LocalDate.now();
+            boolean isActive = true;
 
-        return personMapper.toEntity(createPersonDto);
+            Person person = personMapper.toEntity(createPersonDto);
+            person.setActive(isActive);
+            person.setCreatedDate(createdDate);
+            person.setTerminationDate(null);
+
+            personRepository.save(person);
+
+            return true;
+        } catch (Exception e){
+            return false;
+        }
     }
 
     @Override
     public Person modifyPerson(UpdatePersonDto updatePersonDto) {
-        System.out.println("entramos en modificyperson" + updatePersonDto);
         Person person = personMapper.toEntity(updatePersonDto);
-        System.out.println("la person es: " + person);
+
         if (person.getId() == null) {
-            System.out.println("entrmaos en lnull" + person);
             return null;
         }
 
@@ -74,8 +87,13 @@ public class PersonServiceImpl implements PersonService {
     }
 
     @Override
-    public void deletePerson(int id) {
-        personRepository.deleteById(id);
+    public Boolean deletePerson(int id) {
+        try{
+            personRepository.deleteById(id);
+            return true;
+        } catch (Exception e){
+            return false;
+        }
     }
 
     @Override
@@ -90,7 +108,6 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     public List<GetPersonDto> getAllPersons() {
-        System.out.println(personRepository.findAll());
         return personRepository.findAll()
                 .stream()
                 .map(p -> personMapper.toGetDto(p))

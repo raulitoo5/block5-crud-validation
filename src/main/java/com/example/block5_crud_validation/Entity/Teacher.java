@@ -1,10 +1,6 @@
 package com.example.block5_crud_validation.Entity;
-
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import lombok.Generated;
-
 import java.util.List;
 
 @Entity

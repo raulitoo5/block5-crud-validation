@@ -1,4 +1,4 @@
-package com.example.block5_crud_validation.Service;
+package com.example.block5_crud_validation.Service.PersonService;
 
 import com.example.block5_crud_validation.Dto.Person.CreatePersonDto;
 import com.example.block5_crud_validation.Dto.Person.GetPersonDto;
@@ -10,9 +10,9 @@ import java.util.List;
 import java.util.Optional;
 
 public interface PersonService {
-    Person save(@RequestBody CreatePersonDto createPersonDto);
+    Boolean save(CreatePersonDto createPersonDto);
     Person modifyPerson(UpdatePersonDto updatePersonDto);
-    void deletePerson(int id);
+    Boolean deletePerson(int id);
     Optional<GetPersonDto> getPersonById(int id);
     GetPersonDto getPersonByName(String name);
     List<GetPersonDto> getAllPersons();

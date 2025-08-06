@@ -6,7 +6,8 @@ import org.springframework.stereotype.Component;
 @Data
 @Component
 public class UpdateTeacherDto {
-    private int person_id;
+    private Integer id;
+    private Integer person_id;
     private String comments;
     private String branch;
 }

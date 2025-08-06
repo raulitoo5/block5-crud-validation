@@ -7,6 +7,7 @@ import com.example.block5_crud_validation.Dto.Student.OutPut.FullOutPutStudentDt
 import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudentDto;
 import com.example.block5_crud_validation.Entity.Student;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 @Mapper(componentModel="spring")
 public interface StudentMapper {

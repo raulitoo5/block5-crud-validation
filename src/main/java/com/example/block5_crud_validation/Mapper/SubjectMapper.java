@@ -18,5 +18,5 @@ public interface SubjectMapper {
     CreateSubjectDto SubjectToCreateSubjectDto ( Subject subject);
     UpdateSubjectDto SubjectToUpdateSubjectDto ( Subject subject);
     FullOutputSubjectDto SubjectToFullOutputSubjectDto (Subject subject);
-    SimpleOutPutStudentDto SubjectToSimpleOutputSubjectDto (Subject subject);
+    SimpleOutputSubjectDto SubjectToSimpleOutputSubjectDto (Subject subject);
 }

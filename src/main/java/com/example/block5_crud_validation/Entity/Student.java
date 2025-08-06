@@ -1,5 +1,6 @@
 package com.example.block5_crud_validation.Entity;
 
+import com.example.block5_crud_validation.Entity.enums.Branch;
 import jakarta.persistence.*;
 import lombok.Data;
 
