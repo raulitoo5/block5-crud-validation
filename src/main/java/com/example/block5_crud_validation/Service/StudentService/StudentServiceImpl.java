@@ -4,6 +4,7 @@ import com.example.block5_crud_validation.Dto.Person.GetPersonDto;
 import com.example.block5_crud_validation.Dto.Student.Input.CreateStudentDto;
 import com.example.block5_crud_validation.Dto.Student.Input.UpdateStudentDto;
 import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudentDto;
+import com.example.block5_crud_validation.Dto.Student.OutPut.StudentOutputDto;
 import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Entity.Student;
 import com.example.block5_crud_validation.Entity.Teacher;
@@ -97,11 +98,16 @@ public class StudentServiceImpl implements StudentService{
     }
 
     @Override
-    public SimpleOutPutStudentDto findStudentById(int id) {
+    public StudentOutputDto findStudentById(int id, String type) {
         Student student = studentRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Student with id " + id + " not found"));
 
-        return studentMapper.StudentToSimpleOutputStudentDto(student);
+        if(type == "simple")
+            return studentMapper.StudentToSimpleOutputStudentDto(student);
+        else if (type == "full")
+            return studentMapper.StudentToFullOutputStudentDto(student);
+
+        return null;
     }
 
 }

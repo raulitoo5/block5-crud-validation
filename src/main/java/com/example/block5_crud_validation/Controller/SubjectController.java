@@ -3,6 +3,7 @@ package com.example.block5_crud_validation.Controller;
 import com.example.block5_crud_validation.Dto.Subject.Input.CreateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.UpdateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SimpleOutputSubjectDto;
+import com.example.block5_crud_validation.Dto.Subject.Output.SubjectOutputDto;
 import com.example.block5_crud_validation.Dto.Teacher.Output.SimpleOutputTeacherDto;
 import com.example.block5_crud_validation.Service.SubjectService.SubjectService;
 import com.example.block5_crud_validation.Service.SubjectService.SubjectServiceImpl;
@@ -44,9 +45,9 @@ public class SubjectController {
     }
 
     @GetMapping("/teacher/{id}")
-    ResponseEntity<SimpleOutputSubjectDto> findTeacherById(@PathVariable int id){
+    ResponseEntity<SubjectOutputDto> findTeacherById(@PathVariable int id, @RequestParam(required = false) String type){
         try{
-            SimpleOutputSubjectDto subjectDto = subjectService.findSubjectById(id);
+            SubjectOutputDto subjectDto = subjectService.findSubjectById(id, type);
             return ResponseEntity.ok(subjectDto);
         }catch (Exception e){
             return ResponseEntity.notFound().build();

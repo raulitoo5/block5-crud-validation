@@ -4,6 +4,7 @@ import com.example.block5_crud_validation.Dto.Student.Input.UpdateStudentDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.CreateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.UpdateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SimpleOutputSubjectDto;
+import com.example.block5_crud_validation.Dto.Subject.Output.SubjectOutputDto;
 import com.example.block5_crud_validation.Entity.Subject;
 import com.example.block5_crud_validation.Exception.EntityNotFoundException;
 import com.example.block5_crud_validation.Mapper.SubjectMapper;
@@ -55,10 +56,13 @@ public class SubjectServiceImpl {
         return true;
     }
 
-    public SimpleOutputSubjectDto findSubjectById(int id){
+    public SubjectOutputDto findSubjectById(int id, String type){
         Subject subject = subjectRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Subject with id " + id + " not found"));
 
+        if(type == "full"){
+            return subjectMapper.SubjectToFullOutputSubjectDto(subject);
+        }
         return subjectMapper.SubjectToSimpleOutputSubjectDto(subject);
     }
 }

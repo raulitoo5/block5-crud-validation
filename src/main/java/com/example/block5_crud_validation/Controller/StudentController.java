@@ -2,7 +2,9 @@ package com.example.block5_crud_validation.Controller;
 
 import com.example.block5_crud_validation.Dto.Student.Input.CreateStudentDto;
 import com.example.block5_crud_validation.Dto.Student.Input.UpdateStudentDto;
+import com.example.block5_crud_validation.Dto.Student.OutPut.FullOutPutStudentDto;
 import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudentDto;
+import com.example.block5_crud_validation.Dto.Student.OutPut.StudentOutputDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.UpdateSubjectDto;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,8 +39,13 @@ public class StudentController {
     }
 
     @GetMapping("/id")
-    ResponseEntity<SimpleOutPutStudentDto> findById(@PathVariable int id){
-        SimpleOutPutStudentDto studentDto = studentService.findStudentById(id);
-        return ResponseEntity.ok(studentDto);
+    ResponseEntity<StudentOutputDto> findById(@PathVariable int id, @RequestParam(required = false) String type){
+
+        StudentOutputDto studentDto = studentService.findStudentById(id, type);
+
+        if(!studentDto.equals(null))
+            return ResponseEntity.ok(studentDto);
+        else
+            return ResponseEntity.notFound().build();
     }
 }

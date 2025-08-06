@@ -7,9 +7,5 @@ import java.time.LocalDate;
 
 @Data
 @Component
-public class SimpleOutputSubjectDto {
-    private String subject;
-    private String comments;
-    private LocalDate initialDate;
-    private LocalDate finishDate;
+public class SimpleOutputSubjectDto extends SubjectOutputDto{
 }

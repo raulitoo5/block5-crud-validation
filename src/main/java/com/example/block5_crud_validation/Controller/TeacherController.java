@@ -3,6 +3,7 @@ package com.example.block5_crud_validation.Controller;
 import com.example.block5_crud_validation.Dto.Teacher.Input.CreateTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Input.UpdateTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Output.SimpleOutputTeacherDto;
+import com.example.block5_crud_validation.Dto.Teacher.Output.TeacherOutputDto;
 import com.example.block5_crud_validation.Service.TeacherService.TeacherService;
 import org.apache.coyote.Response;
 import org.hibernate.sql.Update;
@@ -46,9 +47,9 @@ public class TeacherController {
     }
 
     @GetMapping("/teacher/{id}")
-    ResponseEntity<SimpleOutputTeacherDto> findById(@PathVariable int id){
+    ResponseEntity<TeacherOutputDto> findById(@PathVariable int id, @RequestParam String type){
         try{
-            SimpleOutputTeacherDto teacherDto = teacherService.findTeacherById(id);
+            TeacherOutputDto teacherDto = teacherService.findTeacherById(id);
             return ResponseEntity.ok(teacherDto);
         } catch (Exception e){
             return ResponseEntity.notFound().build();

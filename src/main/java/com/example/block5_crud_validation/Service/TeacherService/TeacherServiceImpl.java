@@ -4,6 +4,7 @@ import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudent
 import com.example.block5_crud_validation.Dto.Teacher.Input.CreateTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Input.UpdateTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Output.SimpleOutputTeacherDto;
+import com.example.block5_crud_validation.Dto.Teacher.Output.TeacherOutputDto;
 import com.example.block5_crud_validation.Entity.Teacher;
 import com.example.block5_crud_validation.Exception.EntityNotFoundException;
 import com.example.block5_crud_validation.Mapper.TeacherMapper;
@@ -55,11 +56,14 @@ public class TeacherServiceImpl {
         return true;
     }
 
-    SimpleOutputTeacherDto findTeacherById(int id){
+    TeacherOutputDto findTeacherById(int id, String type){
         Teacher teacher = teacherRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Id is not valid"));
 
-        return teacherMapper.TeacherToSimpleOutputTeacherDto(teacher);
+        if(type == "full")
+            return teacherMapper.TeacherToFullOutputTeacherDto(teacher);
+        else
+            return teacherMapper.TeacherToSimpleOutputTeacherDto(teacher);
     }
 
 

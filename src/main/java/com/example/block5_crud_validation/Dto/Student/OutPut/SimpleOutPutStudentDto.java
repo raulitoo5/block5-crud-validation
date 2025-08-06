@@ -8,10 +8,5 @@ import org.springframework.stereotype.Component;
 
 @Data
 @Component
-public class SimpleOutPutStudentDto {
-    private Person person_id;
-    private double numHoursWeek;
-    private String comments;
-    private Teacher teacher_id;
-    private Branch branch;
+public class SimpleOutPutStudentDto extends StudentOutputDto {
 }
