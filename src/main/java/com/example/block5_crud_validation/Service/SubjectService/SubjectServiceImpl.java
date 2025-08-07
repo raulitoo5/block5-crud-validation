@@ -1,27 +1,39 @@
 package com.example.block5_crud_validation.Service.SubjectService;
 
 import com.example.block5_crud_validation.Dto.Student.Input.UpdateStudentDto;
+import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudentDto;
+import com.example.block5_crud_validation.Dto.Student.OutPut.StudentOutputDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.CreateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.UpdateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SimpleOutputSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SubjectOutputDto;
+import com.example.block5_crud_validation.Dto.Teacher.Output.SimpleOutputTeacherDto;
+import com.example.block5_crud_validation.Entity.Student;
 import com.example.block5_crud_validation.Entity.Subject;
 import com.example.block5_crud_validation.Exception.EntityNotFoundException;
+import com.example.block5_crud_validation.Mapper.StudentMapper;
 import com.example.block5_crud_validation.Mapper.SubjectMapper;
 import com.example.block5_crud_validation.Repository.SubjectRepository;
+import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
-public class SubjectServiceImpl {
+public class SubjectServiceImpl implements SubjectService{
 
     @Autowired
     private SubjectRepository subjectRepository;
     @Autowired
     private SubjectMapper subjectMapper;
+    @Autowired
+    private StudentServiceImpl studentService;
+    @Autowired
+    private StudentMapper studentMapper;
 
     public Boolean save(CreateSubjectDto createSubjectDto){
         Subject subject = subjectMapper.toEntity(createSubjectDto);
@@ -48,6 +60,15 @@ public class SubjectServiceImpl {
     }
 
     public Boolean delete(int id){
+        Subject subject = subjectMapper.toEntity((SimpleOutputSubjectDto) findSubjectById(id, "simple"));
+
+        List<Student> students = subject.getStudents();
+        // I do this because there is a constraint: we can't delete a subject if it
+        // is associated with at least one student.
+
+        if(students != null){
+            return false;
+        }
         if(!subjectRepository.existsById(id)){
             return false;
         }
@@ -56,13 +77,74 @@ public class SubjectServiceImpl {
         return true;
     }
 
-    public SubjectOutputDto findSubjectById(int id, String type){
+    public SubjectOutputDto findSubjectById(int id, String outputType){
         Subject subject = subjectRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Subject with id " + id + " not found"));
 
-        if(type == "full"){
+        if(outputType == "full"){
             return subjectMapper.SubjectToFullOutputSubjectDto(subject);
         }
+
         return subjectMapper.SubjectToSimpleOutputSubjectDto(subject);
     }
+
+    /**
+     * This method assigns a list of subject to a student
+     * @param subjects
+     * @param idStudent
+     * @return
+     */
+    @Override
+    public Boolean assignSubjectsToStudent(List<SimpleOutputSubjectDto> subjects, int idStudent) {
+        boolean assigned = false;
+        //First we have to retrieve the student
+        SimpleOutPutStudentDto studentOutputDto = (SimpleOutPutStudentDto) studentService.findStudentById(idStudent, "simple");
+        if(studentOutputDto == null)
+            return assigned; // false
+
+        Student student = studentMapper.toEntity(studentOutputDto);
+        List<Subject> subjects2 = subjects.stream().map(subjectMapper::toEntity).toList();
+        student.setSubjects(subjects2);
+
+        assigned = studentService.save(studentMapper.StudentToCreateStudentDto(student));
+
+        return assigned;
+    }
+
+    @Override
+    public Boolean deleteSubjectsFromStudent(List<SimpleOutputSubjectDto> subjects, int idStudent){
+        boolean deleted = false;
+        //First we have to retrieve the student
+        SimpleOutPutStudentDto studentOutputDto = (SimpleOutPutStudentDto) studentService.findStudentById(idStudent, "simple");
+        if(studentOutputDto == null)
+            return deleted; // false
+
+        Student student = studentMapper.toEntity(studentOutputDto);
+        List<Subject> subjects2 = subjects.stream().map(subjectMapper::toEntity).toList();
+        student.setSubjects(subjects2);
+
+        for(Subject subject : subjects2){
+            deleted = student.getSubjects().remove(subject);
+        }
+
+        // I preferred to use a for loop because with lambda expressions I can't modify the value of 'deleted'.
+
+//        subjects2.forEach(subject -> {
+//            student.getSubjects().remove(subject);
+//        });
+
+        student.setSubjects(subjects2);
+        studentService.save(studentMapper.StudentToCreateStudentDto(student));
+
+        return deleted;
+    }
+
+    @Override
+    public List<SimpleOutputSubjectDto> getAllSubjectsByStudentId(int idStudent) {
+        // First, we have to check if the student exists
+        SimpleOutPutStudentDto studentDto = (SimpleOutPutStudentDto) studentService.findStudentById(idStudent, "simple");
+
+        return studentMapper.toEntity(studentDto).getSubjects().stream().map(subjectMapper::SubjectToSimpleOutputSubjectDto).collect(Collectors.toList());
+    }
+
 }

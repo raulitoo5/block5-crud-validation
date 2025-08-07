@@ -47,9 +47,9 @@ public class TeacherController {
     }
 
     @GetMapping("/teacher/{id}")
-    ResponseEntity<TeacherOutputDto> findById(@PathVariable int id, @RequestParam String type){
+    ResponseEntity<TeacherOutputDto> findById(@PathVariable int id, @RequestParam String outputType){
         try{
-            TeacherOutputDto teacherDto = teacherService.findTeacherById(id);
+            TeacherOutputDto teacherDto = teacherService.findTeacherById(id, outputType);
             return ResponseEntity.ok(teacherDto);
         } catch (Exception e){
             return ResponseEntity.notFound().build();

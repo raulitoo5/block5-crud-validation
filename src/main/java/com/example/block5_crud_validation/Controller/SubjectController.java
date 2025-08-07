@@ -11,6 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/subjects")
 public class SubjectController {
@@ -44,11 +46,42 @@ public class SubjectController {
             return ResponseEntity.notFound().build();
     }
 
-    @GetMapping("/teacher/{id}")
-    ResponseEntity<SubjectOutputDto> findTeacherById(@PathVariable int id, @RequestParam(required = false) String type){
+    @GetMapping("/subject/{id}")
+    ResponseEntity<SubjectOutputDto> findSubjectById(@PathVariable int id, @RequestParam(required = false) String outputType){
         try{
-            SubjectOutputDto subjectDto = subjectService.findSubjectById(id, type);
+            SubjectOutputDto subjectDto = subjectService.findSubjectById(id, outputType);
             return ResponseEntity.ok(subjectDto);
+        }catch (Exception e){
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @PatchMapping("/assignSubjects/{id}")
+    ResponseEntity<Boolean> assignSubjectsToStudent(@RequestBody List<SimpleOutputSubjectDto> subjects, @PathVariable int idStudent){
+
+        try{
+            subjectService.assignSubjectsToStudent(subjects, idStudent);
+            return ResponseEntity.ok(true);
+        } catch (Exception e){
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @DeleteMapping("delete-subjects/{id}")
+    ResponseEntity<Boolean> deleteSubjectsFromStudent(List<SimpleOutputSubjectDto> subjects, int idStudent){
+        try{
+            subjectService.deleteSubjectsFromStudent(subjects, idStudent);
+            return ResponseEntity.ok(true);
+        } catch (Exception e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @GetMapping("/{id}")
+    ResponseEntity<List<SimpleOutputSubjectDto>> findAllSubjectsByStudentId(@PathVariable int idStudent){
+        try{
+            List<SimpleOutputSubjectDto> simpleOutputSubjectDtoList = subjectService.getAllSubjectsByStudentId(idStudent);
+            return ResponseEntity.ok(simpleOutputSubjectDtoList);
         }catch (Exception e){
             return ResponseEntity.notFound().build();
         }

@@ -39,9 +39,9 @@ public class StudentController {
     }
 
     @GetMapping("/id")
-    ResponseEntity<StudentOutputDto> findById(@PathVariable int id, @RequestParam(required = false) String type){
+    ResponseEntity<StudentOutputDto> findById(@PathVariable int id, @RequestParam(required = false) String outputType){
 
-        StudentOutputDto studentDto = studentService.findStudentById(id, type);
+        StudentOutputDto studentDto = studentService.findStudentById(id, outputType);
 
         if(!studentDto.equals(null))
             return ResponseEntity.ok(studentDto);

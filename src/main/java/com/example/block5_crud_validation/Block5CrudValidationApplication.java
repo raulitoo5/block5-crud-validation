@@ -6,6 +6,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -28,7 +29,7 @@ public class Block5CrudValidationApplication {
 				.companyEmail("mario.gomez@example.com")
 				.city("Madrid")
 				.active(true)
-				.createdDate(new Date())
+				.createdDate(LocalDate.now())
 				.imageUrl("http://example.com/mario.jpg")
 				.terminationDate(null)
 				.build();
@@ -42,9 +43,9 @@ public class Block5CrudValidationApplication {
 				.companyEmail("laura.martinez@example.com")
 				.city("Barcelona")
 				.active(false)
-				.createdDate(new Date())
+				.createdDate(LocalDate.now())
 				.imageUrl("http://example.com/laura.png")
-				.terminationDate(new Date())
+				.terminationDate(null)
 				.build();
 
 		Person person3 = Person.builder()
@@ -56,7 +57,7 @@ public class Block5CrudValidationApplication {
 				.companyEmail("juan.lopez@example.com")
 				.city("Valencia")
 				.active(true)
-				.createdDate(new Date())
+				.createdDate(LocalDate.now())
 				.imageUrl(null)
 				.terminationDate(null)
 				.build();

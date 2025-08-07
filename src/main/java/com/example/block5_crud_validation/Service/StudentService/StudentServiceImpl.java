@@ -5,19 +5,24 @@ import com.example.block5_crud_validation.Dto.Student.Input.CreateStudentDto;
 import com.example.block5_crud_validation.Dto.Student.Input.UpdateStudentDto;
 import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudentDto;
 import com.example.block5_crud_validation.Dto.Student.OutPut.StudentOutputDto;
+import com.example.block5_crud_validation.Dto.Teacher.Output.SimpleOutputTeacherDto;
+import com.example.block5_crud_validation.Dto.Teacher.Output.TeacherOutputDto;
 import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Entity.Student;
 import com.example.block5_crud_validation.Entity.Teacher;
 import com.example.block5_crud_validation.Exception.EntityNotFoundException;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Mapper.StudentMapper;
+import com.example.block5_crud_validation.Mapper.TeacherMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Repository.StudentRepository;
 import com.example.block5_crud_validation.Repository.TeacherRepository;
 import com.example.block5_crud_validation.Service.PersonService.PersonService;
+import com.example.block5_crud_validation.Service.TeacherService.TeacherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -35,7 +40,9 @@ public class StudentServiceImpl implements StudentService{
     @Autowired
     private PersonRepository personRepository;
     @Autowired
-    private TeacherRepository teacherRepository;
+    private TeacherService teacherService;
+    @Autowired
+    private TeacherMapper teacherMapper;
 
     @Override
     public Boolean save(CreateStudentDto createStudentDto) {
@@ -44,14 +51,26 @@ public class StudentServiceImpl implements StudentService{
 
         Student student = studentMapper.toEntity(createStudentDto);
 
+        // First, we have to check if the person exists. If it doesn’t exist, we cannot create the student.
         Optional<Person> optionalPerson = personService.getPersonById(createStudentDto.getPerson_id()).map(personMapper::toEntity);
-//          Teacher teacher = teacher.service....
+
+        // We have to check if a teacher is associated with this person_id.
+        // If one exists, we cannot create the student because a constraint is that a
+        // person cannot be both a teacher and a student at the same time.
+        Boolean existPerson = teacherService.isAnyPersonAssociateWithId(createStudentDto.getPerson_id());
+
+        if(existPerson){
+            throw new EntityNotFoundException("The student cannot be created because the associated person is already a teacher");
+        }
+
         if(optionalPerson.isPresent())
             student.setPerson(optionalPerson.get());
         else
             return false;
 
-//      student.setTeacher(teacher);
+        SimpleOutputTeacherDto teacherOutputDto = (SimpleOutputTeacherDto) teacherService.findTeacherById(createStudentDto.getPerson_id(), "simple");
+        student.setTeacher(teacherMapper.toEntity(teacherOutputDto));
+
         studentRepository.save(student);
         return true;
     }
@@ -61,7 +80,7 @@ public class StudentServiceImpl implements StudentService{
 
         Student student = studentMapper.toEntity(updateStudentDto);
 
-        if((Integer) updateStudentDto.getId() != null) {
+        if(updateStudentDto.getId() != null) {
             // First we have to check it student exists
             studentRepository.findById(updateStudentDto.getId()).
                     orElseThrow(() -> new EntityNotFoundException("Student with id " + updateStudentDto.getId() + "not found"));
@@ -76,12 +95,12 @@ public class StudentServiceImpl implements StudentService{
         }
 
         if((Integer) updateStudentDto.getTeacher_id() != null) {
-            Teacher teacher = teacherRepository.findById(updateStudentDto.getTeacher_id())
-                    .orElseThrow(() -> new EntityNotFoundException("Teacher with id " + updateStudentDto.getTeacher_id() + " not found"));
+            Teacher teacher = teacherMapper.toEntity((SimpleOutputTeacherDto) teacherService.findTeacherById(updateStudentDto.getTeacher_id(), "simple"));
+            if(teacher == null)
+                throw new EntityNotFoundException("Teacher with id " + updateStudentDto.getTeacher_id() + " not found");
 
             student.setTeacher(teacher);
         }
-
 
         return studentMapper.StudentToUpdateStudentDto(studentRepository.save(student));
     }
@@ -98,16 +117,56 @@ public class StudentServiceImpl implements StudentService{
     }
 
     @Override
-    public StudentOutputDto findStudentById(int id, String type) {
+    public StudentOutputDto findStudentById(int id, String outputType) {
         Student student = studentRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Student with id " + id + " not found"));
 
-        if(type == "simple")
+        if(outputType == "simple")
             return studentMapper.StudentToSimpleOutputStudentDto(student);
-        else if (type == "full")
+        else if (outputType == "full")
             return studentMapper.StudentToFullOutputStudentDto(student);
 
         return null;
+    }
+
+    @Override
+    public List<StudentOutputDto> findAll(){
+        List<Student> listStudent = studentRepository.findAll();
+
+        return listStudent
+                    .stream()
+                    .map(student -> (StudentOutputDto) studentMapper.StudentToSimpleOutputStudentDto(student))
+                    .toList();
+    }
+
+    /**
+     * This method checks if there is a student associated with a person using this ID.
+     * It is used in the save method of Teacher because if we try to create a teacher associated
+     * with a person (e.g., with ID 5) and a student is already associated with that person,
+     * the teacher will not be created.
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    public Boolean isAnyPersonAssociateWithId(int id){
+        List<Student> StudentList = findAll()
+                .stream()
+                .map(studentOutputDto -> studentMapper.toEntity((SimpleOutPutStudentDto) studentOutputDto))
+                .toList();
+
+        return StudentList
+                .stream()
+                .anyMatch(student -> student.getPerson().getId() == id);
+
+//        // We can also do it with a normal for
+//        for(Student student : StudentList){
+//            if(student.getPerson().getId() == id){
+//                return true;
+//            }
+//        }
+//        return false;
+
     }
 
 }

@@ -7,6 +7,8 @@ import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Entity.Student;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
+import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
+import com.example.block5_crud_validation.Service.TeacherService.TeacherServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +23,10 @@ public class PersonServiceImpl implements PersonService {
     private PersonRepository personRepository;
     @Autowired
     private PersonMapper personMapper;
+    @Autowired
+    private StudentServiceImpl studentService;
+    @Autowired
+    TeacherServiceImpl teacherService;
 
     @Override
     public Boolean save(CreatePersonDto createPersonDto) {
@@ -93,6 +99,9 @@ public class PersonServiceImpl implements PersonService {
     @Override
     public Boolean deletePerson(int id) {
         try{
+            if(studentService.isAnyPersonAssociateWithId(id) || teacherService.isAnyPersonAssociateWithId(id))
+                return false;
+
             personRepository.deleteById(id);
             return true;
         } catch (Exception e){
