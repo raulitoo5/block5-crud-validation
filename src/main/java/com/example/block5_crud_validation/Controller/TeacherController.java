@@ -5,6 +5,7 @@ import com.example.block5_crud_validation.Dto.Teacher.Input.UpdateTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Output.SimpleOutputTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Output.TeacherOutputDto;
 import com.example.block5_crud_validation.Service.TeacherService.TeacherService;
+import com.example.block5_crud_validation.Service.TeacherService.TeacherServiceImpl;
 import org.apache.coyote.Response;
 import org.hibernate.sql.Update;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 public class TeacherController {
 
     @Autowired
-    private TeacherService teacherService;
+    private TeacherServiceImpl teacherService;
 
     @PostMapping
     ResponseEntity<Boolean> save(@RequestBody CreateTeacherDto createTeacherDto){

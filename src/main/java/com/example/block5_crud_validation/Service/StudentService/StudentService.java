@@ -16,5 +16,5 @@ public interface StudentService {
     Boolean delete(int id);
     StudentOutputDto findStudentById(int id, String type);
     List<StudentOutputDto> findAll();
-    Boolean isAnyPersonAssociateWithId(int person_id);
+    Boolean isAnyStudentAssociatedWithPersonId(int person_id);
 }

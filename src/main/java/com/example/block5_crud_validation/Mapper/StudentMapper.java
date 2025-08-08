@@ -15,10 +15,16 @@ public interface StudentMapper {
     Student toEntity (CreateStudentDto createStudentDto);
     Student toEntity (UpdateStudentDto updateStudentDto);
     Student toEntity (FullOutPutStudentDto fullOutPutStudentDto);
+
+    @Mapping(target = "person.id", source = "person_id")
+    @Mapping(target = "teacher.id", source = "teacher_id")
     Student toEntity (SimpleOutPutStudentDto simpleOutPutStudentDto);
 
     CreateStudentDto StudentToCreateStudentDto ( Student student);
     UpdateStudentDto StudentToUpdateStudentDto ( Student student);
     FullOutPutStudentDto StudentToFullOutputStudentDto (Student student);
+
+    @Mapping(target = "person_id", source = "person.id")
+    @Mapping(target = "teacher_id", source = "teacher.id")
     SimpleOutPutStudentDto StudentToSimpleOutputStudentDto (Student student);
 }

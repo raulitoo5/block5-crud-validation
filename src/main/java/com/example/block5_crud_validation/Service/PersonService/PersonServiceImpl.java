@@ -1,10 +1,9 @@
 package com.example.block5_crud_validation.Service.PersonService;
 
-import com.example.block5_crud_validation.Dto.Person.CreatePersonDto;
-import com.example.block5_crud_validation.Dto.Person.GetPersonDto;
-import com.example.block5_crud_validation.Dto.Person.UpdatePersonDto;
+import com.example.block5_crud_validation.Dto.Person.Input.CreatePersonDto;
+import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDto;
+import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
 import com.example.block5_crud_validation.Entity.Person;
-import com.example.block5_crud_validation.Entity.Student;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
@@ -13,7 +12,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -26,7 +24,7 @@ public class PersonServiceImpl implements PersonService {
     @Autowired
     private StudentServiceImpl studentService;
     @Autowired
-    TeacherServiceImpl teacherService;
+    private TeacherServiceImpl teacherService;
 
     @Override
     public Boolean save(CreatePersonDto createPersonDto) {
@@ -61,9 +59,6 @@ public class PersonServiceImpl implements PersonService {
             return null;
         }
 
-        // Usamos .get() porque ya comprobamos que el Optional no está vacío
-        Person existingPerson = personAux.get();
-
         // These checks are not necessary. I added them because I didn’t know
         // the difference between PUT and PATCH at that time.
         // When using PUT, the entire object must be provided, so it's assumed to be complete.
@@ -92,38 +87,35 @@ public class PersonServiceImpl implements PersonService {
 //        if (person.getImageUrl() != null && !person.getImageUrl().isBlank()) {
 //            existingPerson.setImageUrl(person.getImageUrl());
 //        }
-
-        return personRepository.save(existingPerson);
+        return personRepository.save(person);
     }
 
     @Override
     public Boolean deletePerson(int id) {
         try{
-            if(studentService.isAnyPersonAssociateWithId(id) || teacherService.isAnyPersonAssociateWithId(id))
-                return false;
-
             personRepository.deleteById(id);
             return true;
         } catch (Exception e){
+            System.out.println(e);
             return false;
         }
     }
 
     @Override
-    public Optional<GetPersonDto> getPersonById(int id) {
-        return personRepository.findById(id).map(personMapper::toGetDto);
+    public Optional<SimpleOutputPersonDto> getPersonById(int id) {
+        return personRepository.findById(id).map(personMapper::toSimpleOutputPersonDto);
     }
 
     @Override
-    public GetPersonDto getPersonByName(String name) {
-        return personMapper.toGetDto(personRepository.findPersonByName(name));
+    public SimpleOutputPersonDto getPersonByName(String name) {
+        return personMapper.toSimpleOutputPersonDto(personRepository.findPersonByName(name));
     }
 
     @Override
-    public List<GetPersonDto> getAllPersons() {
+    public List<SimpleOutputPersonDto> getAllPersons() {
         return personRepository.findAll()
                 .stream()
-                .map(p -> personMapper.toGetDto(p))
+                .map(p -> personMapper.toSimpleOutputPersonDto(p))
                 .toList();
     }
 }

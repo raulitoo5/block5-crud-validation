@@ -4,4 +4,12 @@ import lombok.Data;
 
 @Data
 public class SimpleOutputTeacherDto extends TeacherOutputDto{
+    @Override
+    public String toString() {
+        return "SimpleOutputTeacherDto{" +
+                "person_id=" + person_id +
+                ", comments='" + comments + '\'' +
+                ", branch='" + branch + '\'' +
+                '}';
+    }
 }

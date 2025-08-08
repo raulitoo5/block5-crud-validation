@@ -1,10 +1,7 @@
 package com.example.block5_crud_validation.Entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDate;
 import java.util.Date;
@@ -31,8 +28,10 @@ public class Person {
     private LocalDate terminationDate;
 
     @OneToOne(mappedBy = "person")
+    @ToString.Exclude
     private Student student;
 
     @OneToOne(mappedBy = "person")
+    @ToString.Exclude
     private Teacher teacher;
 }

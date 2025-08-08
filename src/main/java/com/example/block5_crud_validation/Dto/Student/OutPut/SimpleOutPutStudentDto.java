@@ -7,6 +7,16 @@ import lombok.Data;
 import org.springframework.stereotype.Component;
 
 @Data
-@Component
 public class SimpleOutPutStudentDto extends StudentOutputDto {
+
+    @Override
+    public String toString() {
+        return "ClassName{" +
+                "person_id=" + person_id +
+                ", numHoursWeek=" + numHoursWeek +
+                ", comments='" + comments + '\'' +
+                ", teacher_id=" + teacher_id +
+                ", branch=" + branch +
+                '}';
+    }
 }

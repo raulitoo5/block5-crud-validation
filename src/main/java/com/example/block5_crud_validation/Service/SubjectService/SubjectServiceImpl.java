@@ -7,7 +7,6 @@ import com.example.block5_crud_validation.Dto.Subject.Input.CreateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.UpdateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SimpleOutputSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SubjectOutputDto;
-import com.example.block5_crud_validation.Dto.Teacher.Output.SimpleOutputTeacherDto;
 import com.example.block5_crud_validation.Entity.Student;
 import com.example.block5_crud_validation.Entity.Subject;
 import com.example.block5_crud_validation.Exception.EntityNotFoundException;
@@ -17,7 +16,6 @@ import com.example.block5_crud_validation.Repository.SubjectRepository;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 import java.util.Optional;

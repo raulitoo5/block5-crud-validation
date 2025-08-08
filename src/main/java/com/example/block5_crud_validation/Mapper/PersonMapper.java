@@ -1,8 +1,9 @@
 package com.example.block5_crud_validation.Mapper;
 
-import com.example.block5_crud_validation.Dto.Person.CreatePersonDto;
-import com.example.block5_crud_validation.Dto.Person.GetPersonDto;
-import com.example.block5_crud_validation.Dto.Person.UpdatePersonDto;
+import com.example.block5_crud_validation.Dto.Person.Input.CreatePersonDto;
+import com.example.block5_crud_validation.Dto.Person.Output.FullOutputPersonDto;
+import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDto;
+import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
 import com.example.block5_crud_validation.Entity.Person;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
@@ -14,8 +15,8 @@ public interface PersonMapper {
     // This is necessary because, for some reason, the mapper does not map the 'id' attribute
     // unless explicitly specified.
     Person toEntity(UpdatePersonDto updatePersonDto);
-    Person toEntity(GetPersonDto getPersonDto);
-
+    Person toEntity(SimpleOutputPersonDto simpleOutputPersonDto);
+    Person toEntity(FullOutputPersonDto fullOutputPersonDto);
     // We can't use the same method name here because all three methods have the same signature.
     // Therefore, we must give them different names.
 
@@ -25,6 +26,6 @@ public interface PersonMapper {
 
     CreatePersonDto toCreateDto(Person person);
     UpdatePersonDto toUpdateDto(Person person);
-
-    GetPersonDto toGetDto(Person person);
+    SimpleOutputPersonDto toSimpleOutputPersonDto(Person person);
+    FullOutputPersonDto toFullOutputPersonDto(Person person);
 }

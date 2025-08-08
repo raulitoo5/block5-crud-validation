@@ -7,8 +7,6 @@ import lombok.Data;
 import org.springframework.stereotype.Component;
 
 @Data
-@Builder
-@Component
 public class UpdateStudentDto {
     @NotNull(message = "Id is mandatory if you want to modify a student")
     private Integer id;

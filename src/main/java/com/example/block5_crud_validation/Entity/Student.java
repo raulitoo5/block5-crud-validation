@@ -2,12 +2,15 @@ package com.example.block5_crud_validation.Entity;
 
 import com.example.block5_crud_validation.Entity.enums.Branch;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
 import java.util.List;
 
 @Data
 @Entity
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Student {
 
     @Id
@@ -16,6 +19,7 @@ public class Student {
 
     @OneToOne
     @JoinColumn(name = "person_id")
+    @ToString.Exclude
     private Person person;
 
     private double numHoursWeek;
@@ -23,6 +27,7 @@ public class Student {
 
     @ManyToOne
     @JoinColumn(name = "teacher_id")
+    @ToString.Exclude
     private Teacher teacher;
 
     @ManyToMany
@@ -31,6 +36,7 @@ public class Student {
             joinColumns = @JoinColumn(name = "student_id"),
             inverseJoinColumns = @JoinColumn(name = "subject_id")
     )
+    @ToString.Exclude
     private List<Subject> subjects;
 
     private Branch branch;

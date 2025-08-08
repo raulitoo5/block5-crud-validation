@@ -7,16 +7,27 @@ import com.example.block5_crud_validation.Dto.Teacher.Output.FullOutputTeacherDt
 import com.example.block5_crud_validation.Dto.Teacher.Output.SimpleOutputTeacherDto;
 import com.example.block5_crud_validation.Entity.Teacher;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = {StudentMapper.class})
 public interface TeacherMapper {
+
+    @Mapping(target = "person.id", source = "person_id")
     Teacher toEntity (CreateTeacherDto createTeacherDto);
     Teacher toEntity (UpdateTeacherDto updateTeacherDto);
     Teacher toEntity (FullOutputTeacherDto fullOutPutTeacherDto);
     Teacher toEntity (SimpleOutputTeacherDto simpleOutPutTeacherDto);
 
+    @Mapping(target = "person_id", source = "person.id")
     CreateTeacherDto TeacherToCreateTeacherDto ( Teacher teacher);
+
+    @Mapping(target = "person_id", source = "person.id")
     UpdateTeacherDto TeacherToUpdateTeacherDto ( Teacher teacher);
+
+    @Mapping(target = "person_id", source = "person.id")
+    @Mapping(target = "studentsDtos", source = "students")
     FullOutputTeacherDto TeacherToFullOutputTeacherDto (Teacher teacher);
+
+    @Mapping(target = "person_id", source = "person.id")
     SimpleOutputTeacherDto TeacherToSimpleOutputTeacherDto (Teacher teacher);
 }

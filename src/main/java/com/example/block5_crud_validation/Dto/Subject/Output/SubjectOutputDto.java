@@ -4,10 +4,9 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 
-@Component
 public class SubjectOutputDto {
-    private String subject;
-    private String comments;
-    private LocalDate initialDate;
-    private LocalDate finishDate;
+    protected String subject;
+    protected String comments;
+    protected LocalDate initialDate;
+    protected LocalDate finishDate;
 }

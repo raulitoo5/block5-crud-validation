@@ -12,7 +12,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Data
-@Component
 public class UpdateSubjectDto {
     private Integer id;
     private String subject;

@@ -1,13 +1,16 @@
 package com.example.block5_crud_validation.Entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
 import java.time.LocalDate;
 import java.util.List;
 
 @Entity
 @Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Subject {
 
     @Id
@@ -20,5 +23,6 @@ public class Subject {
     private LocalDate finishDate;
 
     @ManyToMany(mappedBy = "subjects")
+    @ToString.Exclude
     private List<Student> students;
 }

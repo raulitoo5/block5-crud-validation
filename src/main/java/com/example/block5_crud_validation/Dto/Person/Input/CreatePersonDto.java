@@ -1,6 +1,7 @@
-package com.example.block5_crud_validation.Dto.Person;
+package com.example.block5_crud_validation.Dto.Person.Input;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 import org.springframework.stereotype.Component;
@@ -8,12 +9,11 @@ import org.springframework.stereotype.Component;
 import java.sql.Date;
 
 @Data
-@Component
 public class CreatePersonDto {
     private Integer id;
 
     @NotBlank(message = "User name is mandatory")
-    @Size(min=6, max=10)
+    @Size(min=6, max=10, message = "Username debe tener entre 6 y 10 caracteres")
     private String username;
 
     @NotBlank(message = "Password is mandatory")
@@ -30,10 +30,8 @@ public class CreatePersonDto {
     @NotBlank(message = "City is mandatory")
     private String city;
 
-    @NotBlank(message = "Is active is mandatory")
     private boolean active;
 
-    @NotBlank(message = "Created date is mandatory")
     private Date createdDate;
 
     private String imageUrl;

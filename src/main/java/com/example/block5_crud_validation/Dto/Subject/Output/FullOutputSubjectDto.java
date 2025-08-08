@@ -9,7 +9,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Data
-@Component
 public class FullOutputSubjectDto extends SubjectOutputDto {
     private List<SimpleOutPutStudentDto> studentsDto;
 }
