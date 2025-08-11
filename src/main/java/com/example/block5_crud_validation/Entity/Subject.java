@@ -25,4 +25,16 @@ public class Subject {
     @ManyToMany(mappedBy = "subjects")
     @ToString.Exclude
     private List<Student> students;
+
+    @Override
+    public String toString() {
+        return "Subject{" +
+                "id=" + id +
+                ", subject='" + subject + '\'' +
+                ", comments='" + comments + '\'' +
+                ", initialDate=" + initialDate +
+                ", finishDate=" + finishDate +
+                ", students=" + students +
+                '}';
+    }
 }

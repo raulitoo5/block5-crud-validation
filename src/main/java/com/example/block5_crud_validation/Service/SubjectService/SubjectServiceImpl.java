@@ -1,24 +1,24 @@
 package com.example.block5_crud_validation.Service.SubjectService;
 
-import com.example.block5_crud_validation.Dto.Student.Input.UpdateStudentDto;
+import com.example.block5_crud_validation.Dto.Student.OutPut.FullOutPutStudentDto;
 import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudentDto;
-import com.example.block5_crud_validation.Dto.Student.OutPut.StudentOutputDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.CreateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.UpdateSubjectDto;
+import com.example.block5_crud_validation.Dto.Subject.Output.FullOutputSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SimpleOutputSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SubjectOutputDto;
 import com.example.block5_crud_validation.Entity.Student;
 import com.example.block5_crud_validation.Entity.Subject;
-import com.example.block5_crud_validation.Exception.EntityNotFoundException;
+import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
 import com.example.block5_crud_validation.Mapper.StudentMapper;
 import com.example.block5_crud_validation.Mapper.SubjectMapper;
+import com.example.block5_crud_validation.Repository.StudentRepository;
 import com.example.block5_crud_validation.Repository.SubjectRepository;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -32,7 +32,10 @@ public class SubjectServiceImpl implements SubjectService{
     private StudentServiceImpl studentService;
     @Autowired
     private StudentMapper studentMapper;
+    @Autowired
+    private StudentRepository studentRepository;
 
+    // CHECKED. It works correctly
     public Boolean save(CreateSubjectDto createSubjectDto){
         Subject subject = subjectMapper.toEntity(createSubjectDto);
 
@@ -58,18 +61,31 @@ public class SubjectServiceImpl implements SubjectService{
     }
 
     public Boolean delete(int id){
-        Subject subject = subjectMapper.toEntity((SimpleOutputSubjectDto) findSubjectById(id, "simple"));
+        if(!subjectRepository.existsById(id)){
+            throw new EntityNotFoundException("Not found subject with this id");
+        }
+
+        Subject subject = subjectMapper.toEntity((FullOutputSubjectDto) findSubjectById(id, "full"));
 
         List<Student> students = subject.getStudents();
         // I do this because there is a constraint: we can't delete a subject if it
         // is associated with at least one student.
 
-        if(students != null){
-            return false;
-        }
-        if(!subjectRepository.existsById(id)){
-            return false;
-        }
+//        if(!students.isEmpty()){
+//            throw new DeletionConstraintViolationException("Subject can´t be deleted because it has students associated");
+//        }
+
+//        if(!students.isEmpty()){
+//            for(Student student : subject.getStudents()){
+//                List<SimpleOutputSubjectDto> subjecstStudent = getAllSubjectsByStudentId(student.getId());
+//                subjecstStudent.remove(subject);
+//                student.setSubjects(subjecstStudent.stream().map(subjectMapper::toEntity).toList());
+//                studentRepository.save(student);
+//            }
+//            subject.getStudents().clear();
+//        }
+//
+//        subjectRepository.save(subject);
 
         subjectRepository.deleteById(id);
         return true;
@@ -140,9 +156,8 @@ public class SubjectServiceImpl implements SubjectService{
     @Override
     public List<SimpleOutputSubjectDto> getAllSubjectsByStudentId(int idStudent) {
         // First, we have to check if the student exists
-        SimpleOutPutStudentDto studentDto = (SimpleOutPutStudentDto) studentService.findStudentById(idStudent, "simple");
+        FullOutPutStudentDto studentDto = (FullOutPutStudentDto) studentService.findStudentById(idStudent, "full");
 
-        return studentMapper.toEntity(studentDto).getSubjects().stream().map(subjectMapper::SubjectToSimpleOutputSubjectDto).collect(Collectors.toList());
+        return studentDto.getSubjectsDtos();
     }
-
 }

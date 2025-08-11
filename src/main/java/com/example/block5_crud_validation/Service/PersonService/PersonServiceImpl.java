@@ -4,6 +4,8 @@ import com.example.block5_crud_validation.Dto.Person.Input.CreatePersonDto;
 import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDto;
 import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
 import com.example.block5_crud_validation.Entity.Person;
+import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
+import com.example.block5_crud_validation.Exception.Exceptions.DeletionConstraintViolationException;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
@@ -92,30 +94,60 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     public Boolean deletePerson(int id) {
+        Optional<Person> person = personRepository.findById(id);
+
+        if(person.isEmpty()){
+            throw new EntityNotFoundException("Person not found");
+        }
+
+        if(person.get().getStudent() != null){
+            throw new DeletionConstraintViolationException("Person could not be deleted because there is one Student associated");
+        }
+
+        if(person.get().getTeacher() != null){
+            throw new DeletionConstraintViolationException("Person could not be deleted because there is one Teacher associated");
+        }
+
         try{
             personRepository.deleteById(id);
             return true;
         } catch (Exception e){
-            System.out.println(e);
             return false;
         }
     }
 
     @Override
     public Optional<SimpleOutputPersonDto> getPersonById(int id) {
-        return personRepository.findById(id).map(personMapper::toSimpleOutputPersonDto);
+        Optional<Person> person = personRepository.findById(id);
+
+        if(person.isEmpty()){
+            throw new EntityNotFoundException("Person not found");
+        } else{
+            return person.map(personMapper::toSimpleOutputPersonDto);
+        }
     }
 
     @Override
     public SimpleOutputPersonDto getPersonByName(String name) {
-        return personMapper.toSimpleOutputPersonDto(personRepository.findPersonByName(name));
+        Person person = personRepository.findPersonByName(name);
+
+        if(person.equals(null)){
+            throw new EntityNotFoundException("Person not found");
+        }else{
+            return personMapper.toSimpleOutputPersonDto(person);
+        }
     }
 
     @Override
     public List<SimpleOutputPersonDto> getAllPersons() {
-        return personRepository.findAll()
-                .stream()
-                .map(p -> personMapper.toSimpleOutputPersonDto(p))
-                .toList();
+        List<Person> persons = personRepository.findAll();
+
+        if(persons.isEmpty())
+            throw new EntityNotFoundException("There is no persons");
+        else
+            return persons
+                    .stream()
+                    .map(p -> personMapper.toSimpleOutputPersonDto(p))
+                    .toList();
     }
 }

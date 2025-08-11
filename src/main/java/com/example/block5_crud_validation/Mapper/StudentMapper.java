@@ -8,8 +8,9 @@ import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudent
 import com.example.block5_crud_validation.Entity.Student;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.ReportingPolicy;
 
-@Mapper(componentModel="spring")
+@Mapper(componentModel="spring", unmappedSourcePolicy = ReportingPolicy.IGNORE)
 public interface StudentMapper {
 
     Student toEntity (CreateStudentDto createStudentDto);
@@ -22,6 +23,10 @@ public interface StudentMapper {
 
     CreateStudentDto StudentToCreateStudentDto ( Student student);
     UpdateStudentDto StudentToUpdateStudentDto ( Student student);
+
+    @Mapping(target="personDTO", source = "person")
+    @Mapping(target="teacherDto", source = "teacher")
+    @Mapping(target="subjectsDtos", source = "subjects")
     FullOutPutStudentDto StudentToFullOutputStudentDto (Student student);
 
     @Mapping(target = "person_id", source = "person.id")

@@ -40,4 +40,16 @@ public class Student {
     private List<Subject> subjects;
 
     private Branch branch;
+
+    @Override
+    public String toString() {
+        return "Student{" +
+                "id=" + id +
+                ", person=" + person.getId() +
+                ", numHoursWeek=" + numHoursWeek +
+                ", comments='" + comments + '\'' +
+                ", teacher=" + teacher.getId() +
+                ", branch=" + branch +
+                '}';
+    }
 }

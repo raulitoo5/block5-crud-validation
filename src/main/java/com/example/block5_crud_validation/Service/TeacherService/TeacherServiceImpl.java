@@ -1,15 +1,16 @@
 package com.example.block5_crud_validation.Service.TeacherService;
 
-import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDto;
 import com.example.block5_crud_validation.Dto.Teacher.Input.CreateTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Input.UpdateTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Output.SimpleOutputTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Output.TeacherOutputDto;
+import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Entity.Student;
 import com.example.block5_crud_validation.Entity.Teacher;
-import com.example.block5_crud_validation.Exception.EntityNotFoundException;
+import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
 import com.example.block5_crud_validation.Mapper.TeacherMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
+import com.example.block5_crud_validation.Repository.StudentRepository;
 import com.example.block5_crud_validation.Repository.TeacherRepository;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +35,8 @@ public class TeacherServiceImpl implements TeacherService{
     @Autowired
     @Lazy
     private StudentServiceImpl studentService;
+    @Autowired
+    private StudentRepository studentRepository;
 
 
     @Override
@@ -71,21 +74,30 @@ public class TeacherServiceImpl implements TeacherService{
         return teacherMapper.TeacherToUpdateTeacherDto(teacherRepository.save(teacher));
     }
 
+    // CHECKED. It works correctly
     @Override
     public Boolean delete(int id) {
         // Check if the teacher exists
         Optional<Teacher> teacherOptional = teacherRepository.findById(id);
         if (teacherOptional.isEmpty()) {
-            return false;
+            throw new EntityNotFoundException("Teacher is not found");
         }
 
         Teacher teacher = teacherOptional.get();
+        Person person = teacher.getPerson();
+
+        if(person != null){
+            person.setTeacher(null);
+            personRepository.save(person);
+        }
+
         // Unassociate the person to avoid foreign key constraint errors
         teacher.setPerson(null);
 
         if(teacher.getStudents() != null){
             for(Student student : teacher.getStudents()){
                 student.setTeacher(null);
+                studentRepository.save(student);
             }
             teacher.getStudents().clear();
         }

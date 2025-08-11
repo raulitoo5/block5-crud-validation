@@ -1,5 +1,8 @@
 package com.example.block5_crud_validation.Exception;
 
+import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
+import com.example.block5_crud_validation.Exception.Exceptions.DeletionConstraintViolationException;
+import com.example.block5_crud_validation.Exception.Exceptions.UnprocessableEntityException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -12,11 +15,16 @@ public class ErrorHandler {
 
     @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<CustomError> handleEntityNotFound(EntityNotFoundException ex){
-        return new ResponseEntity<>(new CustomError(404,ex.getMessage()), HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(new CustomError(402,ex.getMessage()), HttpStatus.NOT_FOUND);
     }
 
     @ExceptionHandler(UnprocessableEntityException.class)
     public ResponseEntity<CustomError> handleUnprocessableEntity(UnprocessableEntityException ex){
-        return new ResponseEntity<>(new CustomError(402, ex.getMessage()), HttpStatus.UNPROCESSABLE_ENTITY);
+        return new ResponseEntity<>(new CustomError(422, ex.getMessage()), HttpStatus.UNPROCESSABLE_ENTITY);
+    }
+
+    @ExceptionHandler(DeletionConstraintViolationException.class)
+    public ResponseEntity<CustomError> handleRoleAssignedException(DeletionConstraintViolationException ex){
+        return new ResponseEntity<>(new CustomError(409, ex.getMessage()), HttpStatus.CONFLICT);
     }
 }

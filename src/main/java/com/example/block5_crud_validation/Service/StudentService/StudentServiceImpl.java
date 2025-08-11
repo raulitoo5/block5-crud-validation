@@ -7,13 +7,16 @@ import com.example.block5_crud_validation.Dto.Student.OutPut.StudentOutputDto;
 import com.example.block5_crud_validation.Dto.Teacher.Output.SimpleOutputTeacherDto;
 import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Entity.Student;
+import com.example.block5_crud_validation.Entity.Subject;
 import com.example.block5_crud_validation.Entity.Teacher;
-import com.example.block5_crud_validation.Exception.EntityNotFoundException;
+import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Mapper.StudentMapper;
 import com.example.block5_crud_validation.Mapper.TeacherMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Repository.StudentRepository;
+import com.example.block5_crud_validation.Repository.SubjectRepository;
+import com.example.block5_crud_validation.Repository.TeacherRepository;
 import com.example.block5_crud_validation.Service.TeacherService.TeacherServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -37,6 +40,10 @@ public class StudentServiceImpl implements StudentService{
     private TeacherServiceImpl teacherService;
     @Autowired
     private TeacherMapper teacherMapper;
+    @Autowired
+    private TeacherRepository teacherRepository;
+    @Autowired
+    private SubjectRepository subjectRepository;
 
     @Override
     public Boolean save(CreateStudentDto createStudentDto) {
@@ -101,13 +108,41 @@ public class StudentServiceImpl implements StudentService{
         return studentMapper.StudentToUpdateStudentDto(studentRepository.save(student));
     }
 
+    // CHECKED. It works correctly
     @Override
     public Boolean delete(int id) {
-        if(!studentRepository.existsById(id)){
+        Optional<Student> student = studentRepository.findById(id);
+
+        if(student.isEmpty()){
         // If no student exists with this ID, it is not possible to delete.
-            return false;
+            throw new EntityNotFoundException("Student not found");
         }
 
+        Teacher teacher = student.get().getTeacher();
+        if(teacher != null){
+            student.get().setTeacher(null);
+            teacher.getStudents().remove(student);
+            teacherRepository.save(teacher);
+        }
+
+        Person person = student.get().getPerson();
+        if(person != null){
+            student.get().setPerson(null);
+            person.setStudent(null);
+            personRepository.save(person);
+        }
+
+        List<Subject> subjects = student.get().getSubjects();
+        if(subjects != null){
+            student.get().setSubjects(null);
+            subjects.forEach(s -> {
+                s.getStudents().remove(student.get());
+            });
+
+            subjectRepository.saveAll(subjects);
+        }
+
+        studentRepository.save(student.get());
         studentRepository.deleteById(id);
         return true;
     }
@@ -117,9 +152,10 @@ public class StudentServiceImpl implements StudentService{
         Student student = studentRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Student with id " + id + " not found"));
 
-        if(outputType == "simple")
+        if(outputType.equals("simple")) {
             return studentMapper.StudentToSimpleOutputStudentDto(student);
-        else if (outputType == "full")
+        }
+        else if (outputType.equals("full"))
             return studentMapper.StudentToFullOutputStudentDto(student);
 
         return null;

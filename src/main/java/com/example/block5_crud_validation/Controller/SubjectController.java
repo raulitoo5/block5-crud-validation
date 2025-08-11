@@ -4,8 +4,6 @@ import com.example.block5_crud_validation.Dto.Subject.Input.CreateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.UpdateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SimpleOutputSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SubjectOutputDto;
-import com.example.block5_crud_validation.Dto.Teacher.Output.SimpleOutputTeacherDto;
-import com.example.block5_crud_validation.Service.SubjectService.SubjectService;
 import com.example.block5_crud_validation.Service.SubjectService.SubjectServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -21,69 +19,45 @@ public class SubjectController {
     SubjectServiceImpl subjectService;
 
     @PostMapping
-    ResponseEntity<Boolean> save(CreateSubjectDto createSubjectDto){
-        if(subjectService.save(createSubjectDto))
-            return ResponseEntity.ok(true);
-        else
-            return ResponseEntity.notFound().build();
+    ResponseEntity<Boolean> save(@RequestBody CreateSubjectDto createSubjectDto){
+        subjectService.save(createSubjectDto);
+        return ResponseEntity.ok(true);
+
     }
 
     @PutMapping("/update")
     ResponseEntity<UpdateSubjectDto> updateSubject(@RequestBody UpdateSubjectDto updateSubjectDto){
-        try{
-            UpdateSubjectDto updateDtoResult = subjectService.updateSubject(updateSubjectDto);
-            return ResponseEntity.ok(updateDtoResult);
-        }catch (Exception e){
-            return ResponseEntity.notFound().build();
-        }
+        UpdateSubjectDto updateDtoResult = subjectService.updateSubject(updateSubjectDto);
+        return ResponseEntity.ok(updateDtoResult);
     }
 
     @DeleteMapping("/delete/{id}")
     ResponseEntity<Boolean> deleteById(@PathVariable int id){
-        if(subjectService.delete(id))
-            return ResponseEntity.ok(true);
-        else
-            return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(subjectService.delete(id));
     }
 
     @GetMapping("/subject/{id}")
     ResponseEntity<SubjectOutputDto> findSubjectById(@PathVariable int id, @RequestParam(required = false) String outputType){
-        try{
-            SubjectOutputDto subjectDto = subjectService.findSubjectById(id, outputType);
-            return ResponseEntity.ok(subjectDto);
-        }catch (Exception e){
-            return ResponseEntity.notFound().build();
-        }
+        SubjectOutputDto subjectDto = subjectService.findSubjectById(id, outputType);
+        return ResponseEntity.ok(subjectDto);
     }
 
     @PatchMapping("/assignSubjects/{id}")
     ResponseEntity<Boolean> assignSubjectsToStudent(@RequestBody List<SimpleOutputSubjectDto> subjects, @PathVariable int idStudent){
-
-        try{
-            subjectService.assignSubjectsToStudent(subjects, idStudent);
-            return ResponseEntity.ok(true);
-        } catch (Exception e){
-            return ResponseEntity.notFound().build();
-        }
+        subjectService.assignSubjectsToStudent(subjects, idStudent);
+        return ResponseEntity.ok(true);
     }
 
+    //CHECKEC. It works correctly
     @DeleteMapping("delete-subjects/{id}")
     ResponseEntity<Boolean> deleteSubjectsFromStudent(List<SimpleOutputSubjectDto> subjects, int idStudent){
-        try{
-            subjectService.deleteSubjectsFromStudent(subjects, idStudent);
-            return ResponseEntity.ok(true);
-        } catch (Exception e) {
-            return ResponseEntity.notFound().build();
-        }
+        subjectService.deleteSubjectsFromStudent(subjects, idStudent);
+        return ResponseEntity.ok(true);
     }
 
     @GetMapping("/{id}")
     ResponseEntity<List<SimpleOutputSubjectDto>> findAllSubjectsByStudentId(@PathVariable int idStudent){
-        try{
-            List<SimpleOutputSubjectDto> simpleOutputSubjectDtoList = subjectService.getAllSubjectsByStudentId(idStudent);
-            return ResponseEntity.ok(simpleOutputSubjectDtoList);
-        }catch (Exception e){
-            return ResponseEntity.notFound().build();
-        }
+        List<SimpleOutputSubjectDto> simpleOutputSubjectDtoList = subjectService.getAllSubjectsByStudentId(idStudent);
+        return ResponseEntity.ok(simpleOutputSubjectDtoList);
     }
 }

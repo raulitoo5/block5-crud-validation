@@ -12,17 +12,17 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 public class CustomError {
-    @JsonProperty("timeStamp")
-    private LocalDate timeStamp;
+    @JsonProperty("timestamp")
+    private LocalDate timestamp;
 
-    @JsonProperty("status_code")
+    @JsonProperty("httpCode")
     private int httpCode;
 
     @JsonProperty("message")
     private String message;
 
     public CustomError(int httpCode, String message){
-        this.timeStamp = LocalDate.now();
+        this.timestamp = LocalDate.now();
         this.httpCode = httpCode;
         this.message = message;
     }

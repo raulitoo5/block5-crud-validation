@@ -1,7 +1,7 @@
 package com.example.block5_crud_validation.Controller;
-
 import com.example.block5_crud_validation.Dto.Student.Input.CreateStudentDto;
 import com.example.block5_crud_validation.Dto.Student.Input.UpdateStudentDto;
+import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudentDto;
 import com.example.block5_crud_validation.Dto.Student.OutPut.StudentOutputDto;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,34 +17,26 @@ public class StudentController {
 
     @PostMapping
     ResponseEntity<Boolean> save(@RequestBody CreateStudentDto createStudentDto){
-        if(studentService.save(createStudentDto))
-            return ResponseEntity.ok(true);
-        else
-            return ResponseEntity.ok(false);
+        studentService.save(createStudentDto);
+        return ResponseEntity.ok(true);
     }
 
-    @PutMapping
-    ResponseEntity<UpdateStudentDto> modifyStudent(UpdateStudentDto updateStudentDto){
+    @PutMapping("/update")
+    ResponseEntity<UpdateStudentDto> modifyStudent(@RequestBody UpdateStudentDto updateStudentDto){
         UpdateStudentDto studentDto = studentService.updateStudent(updateStudentDto);
         return ResponseEntity.ok(studentDto);
     }
 
-    @DeleteMapping("/id")
+    @DeleteMapping("/delete/{id}")
     ResponseEntity<Boolean> deleteById(@PathVariable int id){
         boolean deleted = studentService.delete(id);
         return ResponseEntity.ok(deleted);
     }
 
-    @GetMapping("/id")
+    // CHECKED. It works correctly
+    @GetMapping("/{id}")
     ResponseEntity<StudentOutputDto> findById(@PathVariable int id, @RequestParam(required = false) String outputType){
-
         StudentOutputDto studentDto = studentService.findStudentById(id, outputType);
-
-        if(!studentDto.equals(null))
-            return ResponseEntity.ok(studentDto);
-        else
-            return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(studentDto);
     }
-
-
 }
