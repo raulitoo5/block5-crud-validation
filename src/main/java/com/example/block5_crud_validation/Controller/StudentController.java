@@ -15,11 +15,13 @@ public class StudentController {
     @Autowired
     private StudentServiceImpl studentService;
 
+    //CHECKED. It works correctly
     @PostMapping
     ResponseEntity<Boolean> save(@RequestBody CreateStudentDto createStudentDto){
         studentService.save(createStudentDto);
         return ResponseEntity.ok(true);
     }
+
 
     @PutMapping("/update")
     ResponseEntity<UpdateStudentDto> modifyStudent(@RequestBody UpdateStudentDto updateStudentDto){
@@ -27,6 +29,7 @@ public class StudentController {
         return ResponseEntity.ok(studentDto);
     }
 
+    //CHECKED. It works correctly
     @DeleteMapping("/delete/{id}")
     ResponseEntity<Boolean> deleteById(@PathVariable int id){
         boolean deleted = studentService.delete(id);

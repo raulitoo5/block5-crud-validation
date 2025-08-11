@@ -56,23 +56,31 @@ public class StudentServiceImpl implements StudentService{
         Optional<Person> optionalPerson = personRepository.findById(createStudentDto.getPerson_id());
 
         if(optionalPerson.isEmpty())
-            throw new EntityNotFoundException("The person cannot be created because there isn´t any person with this id");
+            throw new EntityNotFoundException("The student cannot be created because there isn´t any person with this id");
         else
             student.setPerson(optionalPerson.get());
+
         // We have to check if a teacher is associated with this person_id.
         // If one exists, we cannot create the student because a constraint is that a
         // person cannot be both a teacher and a student at the same time.
-        Boolean existPerson = teacherService.isAnyPersonAssociateWithId(createStudentDto.getPerson_id());
-
-        if(existPerson){
-            throw new EntityNotFoundException("The student cannot be created because the associated person is already a teacher");
+        boolean existStudentWithPerson = isAnyStudentAssociatedWithPersonId(createStudentDto.getPerson_id());
+        boolean existTeacherWithPerson = teacherService.isAnyPersonAssociateWithId(createStudentDto.getPerson_id());
+        // We cannot create the teacher if a student exist with this person_id
+        if(existStudentWithPerson){
+            throw new EntityNotFoundException("Teacher cannot be created because a student is already associated to this person ID");
         }
 
-        SimpleOutputTeacherDto teacherOutputDto = (SimpleOutputTeacherDto) teacherService.findTeacherById(createStudentDto.getPerson_id(), "simple");
-        if(teacherOutputDto == null){
+        if(existTeacherWithPerson){
+            throw new EntityNotFoundException("Teacher cannot be created because a teacher is already associated to this person ID");
+        }
+
+        // We check if there is any teacher with this ID.
+        Optional<Teacher> teacherOptional = teacherRepository.findById(createStudentDto.getTeacher_id());
+        if(teacherOptional.isEmpty()){
             throw new EntityNotFoundException("The student cannot be created because the teacher id is not associated to any teacher");
         }
-        student.setTeacher(teacherMapper.toEntity(teacherOutputDto));
+
+        student.setTeacher(teacherOptional.get());
 
         studentRepository.save(student);
         return true;
@@ -98,11 +106,11 @@ public class StudentServiceImpl implements StudentService{
         }
 
         if((Integer) updateStudentDto.getTeacher_id() != null) {
-            Teacher teacher = teacherMapper.toEntity((SimpleOutputTeacherDto) teacherService.findTeacherById(updateStudentDto.getTeacher_id(), "simple"));
+            Optional<Teacher> teacher = teacherRepository.findById(updateStudentDto.getTeacher_id());
             if(teacher == null)
                 throw new EntityNotFoundException("Teacher with id " + updateStudentDto.getTeacher_id() + " not found");
 
-            student.setTeacher(teacher);
+            student.setTeacher(teacher.get());
         }
 
         return studentMapper.StudentToUpdateStudentDto(studentRepository.save(student));
@@ -189,9 +197,6 @@ public class StudentServiceImpl implements StudentService{
 
         List<StudentOutputDto> studentlIst2 = findAll();
 
-        studentlIst2.forEach(studentOutputDto -> System.out.println(studentOutputDto.toString()));
-
-        System.out.println("LOS STUDENTS SON: " + StudentList);
         return StudentList
                 .stream()
                 .anyMatch(student -> student.getPerson().getId() == id);

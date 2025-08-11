@@ -35,7 +35,6 @@ public class SubjectServiceImpl implements SubjectService{
     @Autowired
     private StudentRepository studentRepository;
 
-    // CHECKED. It works correctly
     public Boolean save(CreateSubjectDto createSubjectDto){
         Subject subject = subjectMapper.toEntity(createSubjectDto);
 
@@ -153,6 +152,7 @@ public class SubjectServiceImpl implements SubjectService{
         return deleted;
     }
 
+    // CHECKED. It works correctly
     @Override
     public List<SimpleOutputSubjectDto> getAllSubjectsByStudentId(int idStudent) {
         // First, we have to check if the student exists

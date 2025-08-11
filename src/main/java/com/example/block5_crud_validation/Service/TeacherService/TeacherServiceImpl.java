@@ -111,13 +111,11 @@ public class TeacherServiceImpl implements TeacherService{
 
     @Override
     public TeacherOutputDto findTeacherById(int id, String outputType){
+        System.out.println("el id es: " + id + outputType);
         Teacher teacher = teacherRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Id is not valid"));
-
-        System.out.println("el tipo es: " +  outputType);
+                .orElseThrow(() -> new EntityNotFoundException("Teacher with this id is not valid"));
 
         if(outputType.equals("full")) {
-            System.out.println("full");
             return teacherMapper.TeacherToFullOutputTeacherDto(teacher);
         }
         else
@@ -127,9 +125,7 @@ public class TeacherServiceImpl implements TeacherService{
     @Override
     public List<TeacherOutputDto> findAll(){
         List<Teacher> teachers = teacherRepository.findAll();
-        System.out.println("los teachers dsjfñadsjfa son: " +  teachers);
         List<TeacherOutputDto> teacherList = teacherRepository.findAll().stream().map(teacher -> (TeacherOutputDto) teacherMapper.TeacherToSimpleOutputTeacherDto(teacher)).toList();
-        System.out.println("Teacher List es: " + teacherList);
         return teacherList;
     }
 
@@ -139,8 +135,6 @@ public class TeacherServiceImpl implements TeacherService{
                 .stream()
                 .map(t -> (SimpleOutputTeacherDto) t)
                 .toList();
-
-        teacherOutputDtos.forEach(System.out::println);
 
         for(SimpleOutputTeacherDto simpleOutputPersonDto : teacherOutputDtos){
             if(simpleOutputPersonDto.getPerson_id() == id){

@@ -18,6 +18,7 @@ public class SubjectController {
     @Autowired
     SubjectServiceImpl subjectService;
 
+    // CHECKED. It works correctly
     @PostMapping
     ResponseEntity<Boolean> save(@RequestBody CreateSubjectDto createSubjectDto){
         subjectService.save(createSubjectDto);
@@ -31,16 +32,19 @@ public class SubjectController {
         return ResponseEntity.ok(updateDtoResult);
     }
 
+    //CHECKED. It works correctly
     @DeleteMapping("/delete/{id}")
     ResponseEntity<Boolean> deleteById(@PathVariable int id){
         return ResponseEntity.ok(subjectService.delete(id));
     }
 
+    // CHECKED. It works correctly
     @GetMapping("/subject/{id}")
     ResponseEntity<SubjectOutputDto> findSubjectById(@PathVariable int id, @RequestParam(required = false) String outputType){
         SubjectOutputDto subjectDto = subjectService.findSubjectById(id, outputType);
         return ResponseEntity.ok(subjectDto);
     }
+
 
     @PatchMapping("/assignSubjects/{id}")
     ResponseEntity<Boolean> assignSubjectsToStudent(@RequestBody List<SimpleOutputSubjectDto> subjects, @PathVariable int idStudent){
@@ -48,14 +52,13 @@ public class SubjectController {
         return ResponseEntity.ok(true);
     }
 
-    //CHECKEC. It works correctly
     @DeleteMapping("delete-subjects/{id}")
     ResponseEntity<Boolean> deleteSubjectsFromStudent(List<SimpleOutputSubjectDto> subjects, int idStudent){
         subjectService.deleteSubjectsFromStudent(subjects, idStudent);
         return ResponseEntity.ok(true);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/{idStudent}")
     ResponseEntity<List<SimpleOutputSubjectDto>> findAllSubjectsByStudentId(@PathVariable int idStudent){
         List<SimpleOutputSubjectDto> simpleOutputSubjectDtoList = subjectService.getAllSubjectsByStudentId(idStudent);
         return ResponseEntity.ok(simpleOutputSubjectDtoList);

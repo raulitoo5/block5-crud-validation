@@ -10,7 +10,6 @@ import java.sql.Date;
 
 @Data
 public class CreatePersonDto {
-    private Integer id;
 
     @NotBlank(message = "User name is mandatory")
     @Size(min=6, max=10, message = "Username debe tener entre 6 y 10 caracteres")
