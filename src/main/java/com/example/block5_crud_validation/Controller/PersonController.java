@@ -3,13 +3,11 @@ package com.example.block5_crud_validation.Controller;
 import com.example.block5_crud_validation.Dto.Person.Input.CreatePersonDto;
 import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDto;
 import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
-import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Service.PersonService.PersonServiceImpl;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

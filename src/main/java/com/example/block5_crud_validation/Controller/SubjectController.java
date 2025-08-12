@@ -1,5 +1,6 @@
 package com.example.block5_crud_validation.Controller;
 
+import com.example.block5_crud_validation.Dto.Student.Input.CreateStudentDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.CreateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.UpdateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SimpleOutputSubjectDto;
@@ -26,8 +27,10 @@ public class SubjectController {
 
     }
 
+    //CHECKED. It works correctly
     @PutMapping("/update")
     ResponseEntity<UpdateSubjectDto> updateSubject(@RequestBody UpdateSubjectDto updateSubjectDto){
+        System.out.println("el update dto es: " + updateSubjectDto);
         UpdateSubjectDto updateDtoResult = subjectService.updateSubject(updateSubjectDto);
         return ResponseEntity.ok(updateDtoResult);
     }
@@ -45,12 +48,12 @@ public class SubjectController {
         return ResponseEntity.ok(subjectDto);
     }
 
-
-    @PatchMapping("/assignSubjects/{id}")
-    ResponseEntity<Boolean> assignSubjectsToStudent(@RequestBody List<SimpleOutputSubjectDto> subjects, @PathVariable int idStudent){
+    @PatchMapping("/assignSubjects/{idStudent}")
+    ResponseEntity<Boolean> assignSubjectsToStudent(@PathVariable int idStudent, @RequestBody List<CreateSubjectDto> subjects){
         subjectService.assignSubjectsToStudent(subjects, idStudent);
         return ResponseEntity.ok(true);
     }
+
 
     @DeleteMapping("delete-subjects/{id}")
     ResponseEntity<Boolean> deleteSubjectsFromStudent(List<SimpleOutputSubjectDto> subjects, int idStudent){
@@ -58,6 +61,7 @@ public class SubjectController {
         return ResponseEntity.ok(true);
     }
 
+    // CHECKED. It works correctly
     @GetMapping("/{idStudent}")
     ResponseEntity<List<SimpleOutputSubjectDto>> findAllSubjectsByStudentId(@PathVariable int idStudent){
         List<SimpleOutputSubjectDto> simpleOutputSubjectDtoList = subjectService.getAllSubjectsByStudentId(idStudent);

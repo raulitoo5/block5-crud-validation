@@ -1,7 +1,7 @@
 package com.example.block5_crud_validation.Exception;
 
 import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
-import com.example.block5_crud_validation.Exception.Exceptions.DeletionConstraintViolationException;
+import com.example.block5_crud_validation.Exception.Exceptions.AssignedConstraintViolationException;
 import com.example.block5_crud_validation.Exception.Exceptions.UnprocessableEntityException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,8 +23,8 @@ public class ErrorHandler {
         return new ResponseEntity<>(new CustomError(422, ex.getMessage()), HttpStatus.UNPROCESSABLE_ENTITY);
     }
 
-    @ExceptionHandler(DeletionConstraintViolationException.class)
-    public ResponseEntity<CustomError> handleRoleAssignedException(DeletionConstraintViolationException ex){
+    @ExceptionHandler(AssignedConstraintViolationException.class)
+    public ResponseEntity<CustomError> handleRoleAssignedException(AssignedConstraintViolationException ex){
         return new ResponseEntity<>(new CustomError(409, ex.getMessage()), HttpStatus.CONFLICT);
     }
 }

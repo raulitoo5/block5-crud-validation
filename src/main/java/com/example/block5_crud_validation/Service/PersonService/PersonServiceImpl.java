@@ -5,7 +5,7 @@ import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDt
 import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
 import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
-import com.example.block5_crud_validation.Exception.Exceptions.DeletionConstraintViolationException;
+import com.example.block5_crud_validation.Exception.Exceptions.AssignedConstraintViolationException;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
@@ -101,11 +101,11 @@ public class PersonServiceImpl implements PersonService {
         }
 
         if(person.get().getStudent() != null){
-            throw new DeletionConstraintViolationException("Person could not be deleted because there is one Student associated");
+            throw new AssignedConstraintViolationException("Person could not be deleted because there is one Student associated");
         }
 
         if(person.get().getTeacher() != null){
-            throw new DeletionConstraintViolationException("Person could not be deleted because there is one Teacher associated");
+            throw new AssignedConstraintViolationException("Person could not be deleted because there is one Teacher associated");
         }
 
         try{

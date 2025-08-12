@@ -15,24 +15,28 @@ public class TeacherController {
     @Autowired
     private TeacherServiceImpl teacherService;
 
+    // CHECKED. It works correctly
     @PostMapping
     ResponseEntity<Boolean> save(@RequestBody CreateTeacherDto createTeacherDto){
         teacherService.save(createTeacherDto);
         return ResponseEntity.ok(true);
     }
 
+    // CHECKED. It works correctly
     @PutMapping
     ResponseEntity<UpdateTeacherDto> updateTeacher(@RequestBody UpdateTeacherDto updateTeacherDto){
         UpdateTeacherDto updateTeacherDto1 = teacherService.updateTeacher(updateTeacherDto);
         return ResponseEntity.ok(updateTeacherDto1);
     }
 
+    // CHECKED. It works correctly
     @DeleteMapping("/delete/{id}")
     ResponseEntity<Boolean> deleteById(@PathVariable int id){
         boolean deleted = teacherService.delete(id);
         return ResponseEntity.ok(true);
     }
 
+    // CHECKED. It works correctly
     @GetMapping("/teacher/{id}")
     ResponseEntity<TeacherOutputDto> findById(@PathVariable int id, @RequestParam String outputType){
         TeacherOutputDto teacherDto = teacherService.findTeacherById(id, outputType);

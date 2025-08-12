@@ -25,4 +25,5 @@ public class Teacher {
     @OneToMany(mappedBy = "teacher")
     @ToString.Exclude
     private List<Student> students;
+
 }

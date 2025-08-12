@@ -14,6 +14,8 @@ public interface TeacherMapper {
 
     @Mapping(target = "person.id", source = "person_id")
     Teacher toEntity (CreateTeacherDto createTeacherDto);
+
+    @Mapping(target = "person.id", source = "person_id")
     Teacher toEntity (UpdateTeacherDto updateTeacherDto);
     Teacher toEntity (FullOutputTeacherDto fullOutPutTeacherDto);
     Teacher toEntity (SimpleOutputTeacherDto simpleOutPutTeacherDto);

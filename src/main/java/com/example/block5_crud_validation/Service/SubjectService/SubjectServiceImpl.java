@@ -47,8 +47,10 @@ public class SubjectServiceImpl implements SubjectService{
     }
 
     public UpdateSubjectDto updateSubject(UpdateSubjectDto updateSubjectDto){
+
         Subject updateSubject = subjectMapper.toEntity(updateSubjectDto);
-        if (updateSubjectDto.getId() == null) {
+
+        if (updateSubject.getId() == null) {
             throw new IllegalArgumentException("Subject id must not be null for update");
         }
 
@@ -56,7 +58,7 @@ public class SubjectServiceImpl implements SubjectService{
         Subject existingSubject = subjectRepository.findById(updateSubjectDto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Subject not found with id " + updateSubjectDto.getId()));
 
-        return subjectMapper.SubjectToUpdateSubjectDto(subjectRepository.save(existingSubject));
+        return subjectMapper.SubjectToUpdateSubjectDto(subjectRepository.save(updateSubject));
     }
 
     public Boolean delete(int id){
@@ -108,12 +110,12 @@ public class SubjectServiceImpl implements SubjectService{
      * @return
      */
     @Override
-    public Boolean assignSubjectsToStudent(List<SimpleOutputSubjectDto> subjects, int idStudent) {
+    public Boolean assignSubjectsToStudent(List<CreateSubjectDto> subjects, int idStudent) {
         boolean assigned = false;
         //First we have to retrieve the student
         SimpleOutPutStudentDto studentOutputDto = (SimpleOutPutStudentDto) studentService.findStudentById(idStudent, "simple");
         if(studentOutputDto == null)
-            return assigned; // false
+            throw new EntityNotFoundException("Student not found");
 
         Student student = studentMapper.toEntity(studentOutputDto);
         List<Subject> subjects2 = subjects.stream().map(subjectMapper::toEntity).toList();

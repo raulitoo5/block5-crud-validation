@@ -12,7 +12,7 @@ public interface SubjectService {
     UpdateSubjectDto updateSubject(UpdateSubjectDto updateSubjectDto);
     Boolean delete(int id);
     SubjectOutputDto findSubjectById(int id, String outputType);
-    Boolean assignSubjectsToStudent(List<SimpleOutputSubjectDto> subjects, int idStudent);
+    Boolean assignSubjectsToStudent(List<CreateSubjectDto> subjects, int idStudent);
     Boolean deleteSubjectsFromStudent(List<SimpleOutputSubjectDto> subjects, int idStudent);
     List<SimpleOutputSubjectDto> getAllSubjectsByStudentId(int idStudent);
 }
