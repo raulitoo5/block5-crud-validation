@@ -129,7 +129,7 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     public SimpleOutputPersonDto getPersonByName(String name) {
-        Person person = personRepository.findPersonByName(name);
+        Person person = personRepository.findFirstByName(name);
 
         if(person.equals(null)){
             throw new EntityNotFoundException("Person not found");

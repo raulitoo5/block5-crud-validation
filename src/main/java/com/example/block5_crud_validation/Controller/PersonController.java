@@ -25,12 +25,14 @@ public class PersonController {
     @Autowired
     private PersonMapper personMapper;
 
+    //CHECKED. It works correctly
     @PostMapping
     public ResponseEntity<Boolean> save(@Valid @RequestBody CreatePersonDto createPersonDto){
         personServiceImpl.save(createPersonDto);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
+    //CHECKED. It works correctly
     @PutMapping("/update")
     // Id must not be modificable
     public ResponseEntity<SimpleOutputPersonDto> modifyPerson(@Valid @RequestBody UpdatePersonDto updatePersonDto){
@@ -38,23 +40,27 @@ public class PersonController {
         return ResponseEntity.ok(person1);
     }
 
+    // CHECKED. It works correctly
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<Boolean> deletePerson(@PathVariable int id){
         return ResponseEntity.ok(personServiceImpl.deletePerson(id));
     }
 
+    // CHECKED. It works correctly
     @GetMapping("/{id}")
     public ResponseEntity<SimpleOutputPersonDto> getPersonById(@PathVariable int id){
         Optional<SimpleOutputPersonDto> person = personServiceImpl.getPersonById(id);
         return ResponseEntity.ok(person.get());
     }
 
+    // CHECKED. It works correctly
     @GetMapping("/name/{name}")
     public ResponseEntity<SimpleOutputPersonDto> findPersonByName(@PathVariable String name){
         SimpleOutputPersonDto getPersonDto = personServiceImpl.getPersonByName(name);
         return ResponseEntity.ok(getPersonDto);
     }
 
+    // CHECKED. It works correctly
     @GetMapping
     public List<SimpleOutputPersonDto> getAllPersons(){
         return personServiceImpl.getAllPersons();

@@ -7,6 +7,5 @@ import org.springframework.data.jpa.repository.Query;
 
 @Repository
 public interface PersonRepository extends JpaRepository<Person, Integer> {
-    @Query(value="SELECT p FROM Person p WHERE name=?1")
-    Person findPersonByName(String name);
+    Person findFirstByName(String name);
 }
