@@ -47,6 +47,7 @@ public class SubjectController {
         return ResponseEntity.ok(subjectDto);
     }
 
+
     @PatchMapping("/assignSubjects/{idStudent}")
     ResponseEntity<Boolean> assignSubjectsToStudent(@PathVariable int idStudent, @RequestBody List<CreateSubjectDto> subjects){
         subjectService.assignSubjectsToStudent(subjects, idStudent);

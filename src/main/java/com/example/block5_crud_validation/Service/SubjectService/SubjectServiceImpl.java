@@ -7,7 +7,6 @@ import com.example.block5_crud_validation.Dto.Subject.Input.UpdateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.FullOutputSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SimpleOutputSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SubjectOutputDto;
-import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Entity.Student;
 import com.example.block5_crud_validation.Entity.Subject;
 import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
@@ -120,15 +119,30 @@ public class SubjectServiceImpl implements SubjectService{
     public Boolean assignSubjectsToStudent(List<CreateSubjectDto> subjects, int idStudent) {
         boolean assigned = false;
         //First we have to retrieve the student
-        SimpleOutPutStudentDto studentOutputDto = (SimpleOutPutStudentDto) studentService.findStudentById(idStudent, "simple");
-        if(studentOutputDto == null)
-            throw new EntityNotFoundException("Student not found");
 
-        Student student = studentMapper.toEntity(studentOutputDto);
-        List<Subject> subjects2 = subjects.stream().map(subjectMapper::toEntity).toList();
-        student.setSubjects(subjects2);
+        Student student = studentRepository.findById(idStudent)
+                .orElseThrow(() -> new EntityNotFoundException("Student not found"));
 
-        assigned = studentService.save(studentMapper.StudentToCreateStudentDto(student));
+        List<Subject> subjectsDataBase = new ArrayList<>();
+        // Check if the subjects given as arguments exists
+        for(CreateSubjectDto subject : subjects){
+            // I need to create getSubjectByName method
+            if(getSubjectByName(subject.getSubject()) == null){
+                throw new EntityNotFoundException("Subject not found");
+            }else{
+                Subject s = subjectMapper.toEntity(getSubjectByName(subject.getSubject()));
+                subjectsDataBase.add(s);
+            }
+        }
+
+        student.setSubjects(subjectsDataBase);
+
+        studentRepository.save(student);
+
+//        if(!subjectList.isEmpty())
+//            assigned = true;
+
+        assigned = !subjectsDataBase.isEmpty();
 
         return assigned;
     }
@@ -164,5 +178,10 @@ public class SubjectServiceImpl implements SubjectService{
         FullOutPutStudentDto studentDto = (FullOutPutStudentDto) studentService.findStudentById(idStudent, "full");
 
         return studentDto.getSubjectsDtos();
+    }
+
+    @Override
+    public SubjectOutputDto getSubjectByName(String name) {
+        return subjectMapper.SubjectToSubjectOutputDto(subjectRepository.findFirstBySubject(name));
     }
 }

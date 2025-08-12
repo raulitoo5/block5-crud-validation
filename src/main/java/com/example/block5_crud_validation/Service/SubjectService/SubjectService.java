@@ -15,4 +15,5 @@ public interface SubjectService {
     Boolean assignSubjectsToStudent(List<CreateSubjectDto> subjects, int idStudent);
     Boolean deleteSubjectsFromStudent(List<SimpleOutputSubjectDto> subjects, int idStudent);
     List<SimpleOutputSubjectDto> getAllSubjectsByStudentId(int idStudent);
+    SubjectOutputDto getSubjectByName(String name);
 }
