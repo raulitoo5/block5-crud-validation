@@ -22,7 +22,7 @@ public class StudentController {
         return ResponseEntity.ok(true);
     }
 
-
+    //CHECKED. It works correctly
     @PutMapping("/update")
     ResponseEntity<UpdateStudentDto> modifyStudent(@RequestBody UpdateStudentDto updateStudentDto){
         UpdateStudentDto studentDto = studentService.updateStudent(updateStudentDto);

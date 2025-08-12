@@ -106,11 +106,13 @@ public class StudentServiceImpl implements StudentService{
         }
 
         if((Integer) updateStudentDto.getTeacher_id() != null) {
-            Optional<Teacher> teacher = teacherRepository.findById(updateStudentDto.getTeacher_id());
+            Teacher teacher = teacherRepository.findById(updateStudentDto.getTeacher_id())
+                    .orElseThrow(() -> new EntityNotFoundException("Teacher with id " + updateStudentDto.getTeacher_id() + "not found"));
             if(teacher == null)
                 throw new EntityNotFoundException("Teacher with id " + updateStudentDto.getTeacher_id() + " not found");
 
-            student.setTeacher(teacher.get());
+            student.setTeacher(teacher);
+
         }
 
         return studentMapper.StudentToUpdateStudentDto(studentRepository.save(student));

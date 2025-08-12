@@ -21,7 +21,12 @@ public interface StudentMapper {
     @Mapping(target = "teacher.id", source = "teacher_id")
     Student toEntity (SimpleOutPutStudentDto simpleOutPutStudentDto);
 
+    @Mapping(target = "person_id", source = "person.id")
+    @Mapping(target = "teacher_id", source = "teacher.id")
     CreateStudentDto StudentToCreateStudentDto ( Student student);
+
+    @Mapping(target = "person_id", source = "person.id")
+    @Mapping(target = "teacher_id", source = "teacher.id")
     UpdateStudentDto StudentToUpdateStudentDto ( Student student);
 
     @Mapping(target="personDTO", source = "person")
