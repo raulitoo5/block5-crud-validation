@@ -67,11 +67,11 @@ public class StudentServiceImpl implements StudentService{
         boolean existTeacherWithPerson = teacherService.isAnyPersonAssociateWithId(createStudentDto.getPerson_id());
         // We cannot create the teacher if a student exist with this person_id
         if(existStudentWithPerson){
-            throw new EntityNotFoundException("Teacher cannot be created because a student is already associated to this person ID");
+            throw new EntityNotFoundException("Student cannot be created because a student is already associated to this person ID");
         }
 
         if(existTeacherWithPerson){
-            throw new EntityNotFoundException("Teacher cannot be created because a teacher is already associated to this person ID");
+            throw new EntityNotFoundException("Student cannot be created because a teacher is already associated to this person ID");
         }
 
         // We check if there is any teacher with this ID.

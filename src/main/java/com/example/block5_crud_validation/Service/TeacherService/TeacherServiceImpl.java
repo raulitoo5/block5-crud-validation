@@ -99,11 +99,9 @@ public class TeacherServiceImpl implements TeacherService{
                 Person nuevaPerson = personRepository.findById(updateTeacherDto.getPerson_id())
                         .orElseThrow(() -> new EntityNotFoundException("Person not found"));
                 teacher.get().setPerson(nuevaPerson);
-                System.out.println("El teacher después de setPerson es: " + teacher.get() );
             }
         }
 
-        System.out.println("El teacher es: " + teacher.get());
         return teacherMapper.TeacherToUpdateTeacherDto(teacherRepository.save(teacher.get()));
     }
 
@@ -144,7 +142,6 @@ public class TeacherServiceImpl implements TeacherService{
 
     @Override
     public TeacherOutputDto findTeacherById(int id, String outputType){
-        System.out.println("el id es: " + id + outputType);
         Teacher teacher = teacherRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Teacher with this id is not valid"));
 

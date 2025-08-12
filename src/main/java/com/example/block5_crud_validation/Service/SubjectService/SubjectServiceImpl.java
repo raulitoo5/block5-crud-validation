@@ -7,18 +7,23 @@ import com.example.block5_crud_validation.Dto.Subject.Input.UpdateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.FullOutputSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SimpleOutputSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SubjectOutputDto;
+import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Entity.Student;
 import com.example.block5_crud_validation.Entity.Subject;
 import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
 import com.example.block5_crud_validation.Mapper.StudentMapper;
 import com.example.block5_crud_validation.Mapper.SubjectMapper;
+import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Repository.StudentRepository;
 import com.example.block5_crud_validation.Repository.SubjectRepository;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -34,6 +39,8 @@ public class SubjectServiceImpl implements SubjectService{
     private StudentMapper studentMapper;
     @Autowired
     private StudentRepository studentRepository;
+    @Autowired
+    private PersonRepository personRepository;
 
     public Boolean save(CreateSubjectDto createSubjectDto){
         Subject subject = subjectMapper.toEntity(createSubjectDto);
@@ -130,26 +137,22 @@ public class SubjectServiceImpl implements SubjectService{
     public Boolean deleteSubjectsFromStudent(List<SimpleOutputSubjectDto> subjects, int idStudent){
         boolean deleted = false;
         //First we have to retrieve the student
-        SimpleOutPutStudentDto studentOutputDto = (SimpleOutPutStudentDto) studentService.findStudentById(idStudent, "simple");
-        if(studentOutputDto == null)
-            return deleted; // false
+        Optional<Student> studentOptional = studentRepository.findById(idStudent);
 
-        Student student = studentMapper.toEntity(studentOutputDto);
-        List<Subject> subjects2 = subjects.stream().map(subjectMapper::toEntity).toList();
-        student.setSubjects(subjects2);
-
-        for(Subject subject : subjects2){
-            deleted = student.getSubjects().remove(subject);
+        if (studentOptional.isEmpty()) {
+            throw new EntityNotFoundException("Student not found");
         }
+        Student student = studentOptional.get();
 
-        // I preferred to use a for loop because with lambda expressions I can't modify the value of 'deleted'.
+        List<Subject> subjects2 = subjects.stream().map(subjectMapper::toEntity).toList();
 
-//        subjects2.forEach(subject -> {
-//            student.getSubjects().remove(subject);
-//        });
+        // In the equals method, we compare by subject name instead of ID because the subject ID is not exposed to the user.
+        // This ensures comparison can be made using the subject's visible name.
+        deleted = student.getSubjects()
+                .removeIf(s -> subjects2.stream()
+                        .anyMatch(s2 -> Objects.equals(s.getSubject(), s2.getSubject())));
 
-        student.setSubjects(subjects2);
-        studentService.save(studentMapper.StudentToCreateStudentDto(student));
+        studentRepository.save(student);
 
         return deleted;
     }

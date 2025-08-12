@@ -30,7 +30,6 @@ public class SubjectController {
     //CHECKED. It works correctly
     @PutMapping("/update")
     ResponseEntity<UpdateSubjectDto> updateSubject(@RequestBody UpdateSubjectDto updateSubjectDto){
-        System.out.println("el update dto es: " + updateSubjectDto);
         UpdateSubjectDto updateDtoResult = subjectService.updateSubject(updateSubjectDto);
         return ResponseEntity.ok(updateDtoResult);
     }
@@ -54,11 +53,17 @@ public class SubjectController {
         return ResponseEntity.ok(true);
     }
 
+    /**
+     * This method deletes the subjects given as arguments of the student
+     * @param subjects
+     * @param idStudent
+     * @return
+     */
 
-    @DeleteMapping("delete-subjects/{id}")
-    ResponseEntity<Boolean> deleteSubjectsFromStudent(List<SimpleOutputSubjectDto> subjects, int idStudent){
-        subjectService.deleteSubjectsFromStudent(subjects, idStudent);
-        return ResponseEntity.ok(true);
+    // CHECKED. It works correctly
+    @DeleteMapping("delete-subjects/{idStudent}")
+    ResponseEntity<Boolean> deleteSubjectsFromStudent(@RequestBody List<SimpleOutputSubjectDto> subjects, @PathVariable int idStudent){
+        return ResponseEntity.ok(subjectService.deleteSubjectsFromStudent(subjects, idStudent));
     }
 
     // CHECKED. It works correctly
