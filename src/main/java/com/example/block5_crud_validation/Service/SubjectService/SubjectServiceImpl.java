@@ -16,6 +16,7 @@ import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Repository.StudentRepository;
 import com.example.block5_crud_validation.Repository.SubjectRepository;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
+import com.sun.tools.jconsole.JConsoleContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -130,12 +131,19 @@ public class SubjectServiceImpl implements SubjectService{
             if(getSubjectByName(subject.getSubject()) == null){
                 throw new EntityNotFoundException("Subject not found");
             }else{
-                Subject s = subjectMapper.toEntity(getSubjectByName(subject.getSubject()));
-                subjectsDataBase.add(s);
+                Subject subj = subjectRepository.findFirstBySubject(subject.getSubject());
+
+                if(subj == null)
+                    throw new EntityNotFoundException("Subject not found");
+
+                subjectsDataBase.add(subj);
             }
         }
+        System.out.println("Las subjects en el student son antes : " + student.getSubjects());
 
         student.setSubjects(subjectsDataBase);
+        System.out.println("El array de subjectes es:  " + subjectsDataBase);
+        System.out.println("Las subjects en el student son : " + student.getSubjects());
 
         studentRepository.save(student);
 
