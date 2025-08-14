@@ -1,21 +1,20 @@
 package com.example.block5_crud_validation;
 
-import com.example.block5_crud_validation.Entity.Person;
-import com.example.block5_crud_validation.Entity.Student;
-import com.example.block5_crud_validation.Entity.Subject;
-import com.example.block5_crud_validation.Entity.Teacher;
-import com.example.block5_crud_validation.Entity.enums.Branch;
-import com.example.block5_crud_validation.Repository.PersonRepository;
-import com.example.block5_crud_validation.Repository.StudentRepository;
-import com.example.block5_crud_validation.Repository.SubjectRepository;
-import com.example.block5_crud_validation.Repository.TeacherRepository;
+import com.example.block5_crud_validation.Infraestructure.Student.Jpa.Student.StudentJpa;
+import com.example.block5_crud_validation.Infraestructure.Person.Jpa.Person.PersonJpa;
+import com.example.block5_crud_validation.Infraestructure.Subject.Jpa.Subject.SubjectJpa;
+import com.example.block5_crud_validation.Infraestructure.Teacher.Jpa.Teacher.TeacherJpa;
+import com.example.block5_crud_validation.Domain.enums.Branch;
+import com.example.block5_crud_validation.Infraestructure.Person.Jpa.PersonRepository;
+import com.example.block5_crud_validation.Infraestructure.Student.Jpa.StudentRepository;
+import com.example.block5_crud_validation.Infraestructure.Subject.Jpa.SubjectRepository;
+import com.example.block5_crud_validation.Infraestructure.Teacher.Jpa.TeacherRepository;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 @SpringBootApplication
@@ -29,8 +28,8 @@ public class Block5CrudValidationApplication {
 		StudentRepository studentRepo = ctx.getBean(StudentRepository.class);
 		TeacherRepository teacherRepo = ctx.getBean(TeacherRepository.class);
 
-		List<Person> persons = new ArrayList<>();
-		Person person1 = Person.builder()
+		List<PersonJpa> personJpas = new ArrayList<>();
+		PersonJpa personJpa1 = PersonJpa.builder()
 				.id(null)
 				.username("mario24")
 				.password("pass123")
@@ -44,7 +43,7 @@ public class Block5CrudValidationApplication {
 				.terminationDate(null)
 				.build();
 
-		Person person2 = Person.builder()
+		PersonJpa personJpa2 = PersonJpa.builder()
 				.id(null)
 				.username("laura89")
 				.password("secure456")
@@ -58,7 +57,7 @@ public class Block5CrudValidationApplication {
 				.terminationDate(null)
 				.build();
 
-		Person person3 = Person.builder()
+		PersonJpa personJpa3 = PersonJpa.builder()
 				.id(null)
 				.username("juanito12")
 				.password("juanpass")
@@ -72,63 +71,63 @@ public class Block5CrudValidationApplication {
 				.terminationDate(null)
 				.build();
 
-		persons.add(person1);
-		persons.add(person2);
-		persons.add(person3);
+		personJpas.add(personJpa1);
+		personJpas.add(personJpa2);
+		personJpas.add(personJpa3);
 
-		personRepo.saveAll(persons);
+		personRepo.saveAll(personJpas);
 
-		List<Subject> subjects = new ArrayList<>();
-		Subject subject1 = Subject.builder()
+		List<SubjectJpa> subjectJpas = new ArrayList<>();
+		SubjectJpa subjectJpa1 = SubjectJpa.builder()
 				.subject("Matemáticas")
 				.comments("Asignatura básica")
 				.initialDate(LocalDate.of(2024, 9, 1))
 				.finishDate(LocalDate.of(2025, 6, 30))
 				.build();
 
-		Subject subject2 = Subject.builder()
+		SubjectJpa subjectJpa2 = SubjectJpa.builder()
 				.subject("Programación Java")
 				.comments("Orientado a backend")
 				.initialDate(LocalDate.of(2024, 9, 1))
 				.finishDate(null)  // opcional
 				.build();
 
-		subjects.add(subject1);
-		subjects.add(subject2);
+		subjectJpas.add(subjectJpa1);
+		subjectJpas.add(subjectJpa2);
 
-		subjectRepo.saveAll(subjects);
+		subjectRepo.saveAll(subjectJpas);
 
-		Teacher teacher1 = Teacher.builder()
-				.person(person1)
+		TeacherJpa teacherJpa1 = TeacherJpa.builder()
+				.personJpa(personJpa1)
 				.comments("Profesor de matemáticas y programación")
 				.branch("FullStack")
 				.build();
-		teacherRepo.save(teacher1);
+		teacherRepo.save(teacherJpa1);
 
-		teacherRepo.save(teacher1);
+		teacherRepo.save(teacherJpa1);
 
-		List<Student> students = new ArrayList<>();
-		Student student1 = Student.builder()
-				.person(person2)
+		List<StudentJpa> studentJpas = new ArrayList<>();
+		StudentJpa studentJpa1 = StudentJpa.builder()
+				.personJpa(personJpa2)
 				.numHoursWeek(20)
 				.comments("Alumno muy aplicado")
-				.teacher(teacher1)
+				.teacherJpa(teacherJpa1)
 				.branch(Branch.Front)  // Asumiendo que Branch es un enum
-				.subjects(List.of(subject1, subject2))
+				.subjectJpas(List.of(subjectJpa1, subjectJpa2))
 				.build();
 
-		Student student2 = Student.builder()
-				.person(person3)
+		StudentJpa studentJpa2 = StudentJpa.builder()
+				.personJpa(personJpa3)
 				.numHoursWeek(15)
 				.comments(null)
-				.teacher(teacher1)
+				.teacherJpa(teacherJpa1)
 				.branch(Branch.Back)
-				.subjects(List.of(subject2))
+				.subjectJpas(List.of(subjectJpa2))
 				.build();
 
-		students.add(student1);
-		students.add(student2);
+		studentJpas.add(studentJpa1);
+		studentJpas.add(studentJpa2);
 
-		studentRepo.saveAll(students);
+		studentRepo.saveAll(studentJpas);
 	}
 }
