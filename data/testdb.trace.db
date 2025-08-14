@@ -292,3 +292,7 @@ Database is already closed (to disable automatic closing at VM shutdown, add ";D
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "STUDENTS" no encontrada
 Table "STUDENTS" not found; SQL statement:
 SELECT * FROM STUDENTS [42102-232]
+2025-08-13 14:34:13.597851+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * [*]TEACHER"
+Syntax error in SQL statement "SELECT * [*]TEACHER"; SQL statement:
+SELECT * TEACHER [42000-232]
