@@ -1,11 +1,11 @@
 services:
-  dockerexercise:
+  app:
     build: .
     ports:
       ["8080:8080"]
     links:
-      [postgres_test]
-  postgres_test:
+      [db]
+  db:
     image: postgres
     ports:
       ["5432:5432"]
