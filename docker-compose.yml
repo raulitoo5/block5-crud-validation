@@ -1,0 +1,17 @@
+services:
+  dockerexercise:
+    build: .
+    ports:
+      ["8080:8080"]
+    links:
+      [postgres_test]
+  postgres_test:
+    image: postgres
+    ports:
+      ["5432:5432"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: contrasena
+      POSTGRES_DB: test
+
+
