@@ -1,2 +1,9 @@
-server:
-  port: 8081
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres_test:5432/test
+    username: postgres
+    password: contrasena
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
