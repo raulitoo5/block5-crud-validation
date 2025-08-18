@@ -1,8 +1,11 @@
 services:
   app:
+    # Construye la imagen usando el Dockerfile que está en la carpeta actual (.)
     build: .
     ports:
+      # Host:8080 → Contenedor:8080 (así accedes desde el navegador a localhost:8080)
       ["8080:8080"]
+      # (obsoleto, pero aún funciona) conecta este servicio con otro
     links:
       [db]
   db:
