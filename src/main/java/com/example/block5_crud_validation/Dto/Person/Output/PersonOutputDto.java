@@ -1,5 +1,6 @@
 package com.example.block5_crud_validation.Dto.Person.Output;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data

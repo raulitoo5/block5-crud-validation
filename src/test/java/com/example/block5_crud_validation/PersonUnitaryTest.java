@@ -19,8 +19,7 @@ import org.springframework.util.Assert;
 
 import java.sql.Date;
 import java.time.LocalDate;
-import java.util.AbstractSet;
-import java.util.Optional;
+import java.util.*;
 
 import static org.hamcrest.Matchers.any;
 import static org.mockito.Mockito.*;
@@ -270,5 +269,63 @@ public class PersonUnitaryTest {
 
         verify(personMapperMock, times(1)).toSimpleOutputPersonDto(personAux.get());
         verify(personRepositoryMock, times(1)).findFirstByName("Raul");
+    }
+
+    @Test
+    public void getAllPersonsTest(){
+        List<Person> persons = Arrays.asList(
+                Person.builder().id(1).username("carlosM").name("Carlos").surname("Martínez")
+                        .companyEmail("carlos.martinez@empresa.com").city("Valencia").active(true)
+                        .createdDate(LocalDate.of(2025, 8, 21)).imageUrl("https://example.com/carlos.jpg")
+                        .student(null).teacher(null).build(),
+                Person.builder().id(2).username("anaR").name("Ana").surname("Rodríguez")
+                        .companyEmail("ana.rodriguez@empresa.com").city("Madrid").active(true)
+                        .createdDate(LocalDate.of(2025, 7, 15)).imageUrl("https://example.com/ana.jpg")
+                        .student(null).teacher(null).build()
+        );
+
+        SimpleOutputPersonDto dto1 = new SimpleOutputPersonDto();
+        dto1.setUsername("carlosM");
+        dto1.setName("Carlos");
+        dto1.setSurname("Martínez");
+        dto1.setCompanyEmail("carlos.martinez@empresa.com");
+        dto1.setCity("Valencia");
+        dto1.setImageUrl("https://example.com/carlos.jpg");
+
+        SimpleOutputPersonDto dto2 = new SimpleOutputPersonDto();
+        dto2.setUsername("anaR");
+        dto2.setName("Ana");
+        dto2.setSurname("Rodríguez");
+        dto2.setCompanyEmail("ana.rodriguez@empresa.com");
+        dto2.setCity("Madrid");
+        dto2.setImageUrl("https://example.com/ana.jpg");
+
+        List<SimpleOutputPersonDto> dtos = Arrays.asList(dto1, dto2);
+
+
+        when(personRepositoryMock.findAll()).thenReturn(persons);
+
+        for(int i = 0; i<dtos.size(); i++){
+            when(personMapperMock.toSimpleOutputPersonDto(persons.get(i))).thenReturn(dtos.get(i));
+        }
+
+        List<SimpleOutputPersonDto> personsAux = personServiceMock.getAllPersons();
+
+        Assertions.assertNotNull(personsAux);
+        Assertions.assertEquals(persons.size(), personsAux.size());
+        for (int i = 0; i < persons.size(); i++) {
+            Person person = persons.get(i);
+            SimpleOutputPersonDto expectedDto = dtos.get(i);
+
+            Assertions.assertEquals(expectedDto.getUsername(), person.getUsername());
+            Assertions.assertEquals(expectedDto.getName(), person.getName());
+            Assertions.assertEquals(expectedDto.getSurname(), person.getSurname());
+            Assertions.assertEquals(expectedDto.getCompanyEmail(), person.getCompanyEmail());
+            Assertions.assertEquals(expectedDto.getCity(), person.getCity());
+            Assertions.assertEquals(expectedDto.getImageUrl(), person.getImageUrl());
+        }
+
+        verify(personRepositoryMock, times(1)).findAll();
+        verify(personMapperMock, times(persons.size())).toSimpleOutputPersonDto(Mockito.any());
     }
 }
