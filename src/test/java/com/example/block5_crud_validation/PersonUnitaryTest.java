@@ -147,4 +147,36 @@ public class PersonUnitaryTest {
         verify(personRepositoryMock, times(1)).findById(1);
         verify(personRepositoryMock, times(1)).save(savedPerson);
     }
+
+    @Test
+    public void deletePersonTest(){
+        Person personRecovery = Person.builder()
+                .id(1)
+                .username("carlosM")
+                .password("securePass123")
+                .name("Carlos")
+                .surname("Martínez")
+                .companyEmail("carlos.martinez@empresa.com")
+                .city("Valencia")
+                .active(true)
+                .createdDate(LocalDate.of(2025, 8, 21))
+                .imageUrl("https://example.com/carlos.jpg")
+                .terminationDate(null)
+                .student(null)  // si no quieres asociar student por ahora
+                .teacher(null)  // si no quieres asociar teacher por ahora
+                .build();
+
+
+        Optional<Person> personAux = Optional.of(personRecovery);
+
+        when(personRepositoryMock.findById(1)).thenReturn(personAux);
+        doNothing().when(personRepositoryMock).deleteById(1);
+
+        Boolean deleted = personServiceMock.deletePerson(1);
+
+        Assertions.assertTrue(deleted);
+
+        verify(personRepositoryMock,times(1)).findById(1);
+        verify(personRepositoryMock,times(1)).deleteById(1);
+    }
 }
