@@ -1,6 +1,8 @@
 package com.example.block5_crud_validation;
 
 import com.example.block5_crud_validation.Dto.Person.Input.CreatePersonDto;
+import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
+import com.example.block5_crud_validation.Dto.Person.Output.PersonOutputDto;
 import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
@@ -15,6 +17,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.util.Assert;
 
 import java.sql.Date;
+import java.time.LocalDate;
+import java.util.AbstractSet;
+import java.util.Optional;
 
 import static org.hamcrest.Matchers.any;
 import static org.mockito.Mockito.*;
@@ -67,5 +72,79 @@ public class PersonUnitaryTest {
         Assertions.assertNotNull(result);
         Assertions.assertTrue(result);
         verify(personRepositoryMock, times(1)).save(Mockito.<Person>any());
+    }
+
+    /**
+     * This test checks that the modifyPerson method works correctly.
+     *
+     * Steps performed in this test:
+     * 1. An UpdatePersonDto object (dto) is created to simulate the input data for the update.
+     * 2. A Person object (personRecovery) is created to simulate the existing person retrieved from the repository via findById.
+     * 3. A Person object (savedPerson) is created to represent the expected result after applying the updates from the DTO.
+     */
+    @Test
+    public void modifyPersonTest() {
+        UpdatePersonDto dto = new UpdatePersonDto();
+        dto.setId(1);
+        dto.setUsername("usuario1");
+        dto.setPassword("123456");
+        dto.setName("Juan");
+        dto.setSurname("Pérez");
+        dto.setCity("Madrid");
+
+        Person personRecovery = Person.builder()
+                .id(1)
+                .username("carlosM")
+                .password("securePass123")
+                .name("Carlos")
+                .surname("Martínez")
+                .companyEmail("carlos.martinez@empresa.com")
+                .city("Valencia")
+                .active(true)
+                .createdDate(LocalDate.of(2025, 8, 21))
+                .imageUrl("https://example.com/carlos.jpg")
+                .terminationDate(null)
+                .student(null)  // si no quieres asociar student por ahora
+                .teacher(null)  // si no quieres asociar teacher por ahora
+                .build();
+
+
+        Optional<Person> personAux = Optional.of(personRecovery);
+
+        Person savedPerson = Person.builder()
+                .id(1)
+                .username(dto.getUsername())
+                .password(dto.getPassword())
+                .name(dto.getName())
+                .surname(dto.getSurname())
+                .city(dto.getCity())
+                .companyEmail(personRecovery.getCompanyEmail()) // mantener campos no modificados
+                .active(personRecovery.isActive())
+                .createdDate(personRecovery.getCreatedDate())
+                .imageUrl(personRecovery.getImageUrl())
+                .terminationDate(personRecovery.getTerminationDate())
+                .student(null)
+                .teacher(null)
+                .build();
+
+
+        when(personMapperMock.toEntity(dto)).thenReturn(savedPerson);
+        when(personRepositoryMock.findById(1)).thenReturn(personAux);
+        when(personRepositoryMock.save(savedPerson)).thenReturn(savedPerson);
+
+        Person person = personServiceMock.modifyPerson(dto);
+
+        Assertions.assertEquals("usuario1", person.getUsername());
+        Assertions.assertEquals(dto.getUsername(), person.getUsername());
+        Assertions.assertEquals(dto.getPassword(), person.getPassword());
+        Assertions.assertEquals(dto.getName(), person.getName());
+        Assertions.assertEquals(dto.getSurname(), person.getSurname());
+        Assertions.assertEquals(dto.getCity(), person.getCity());
+        Assertions.assertEquals(personRecovery.getCompanyEmail(), person.getCompanyEmail()); // campos no modificados
+        Assertions.assertTrue(person.isActive()); // si no debería cambiar
+
+        verify(personMapperMock, times(1)).toEntity(dto);
+        verify(personRepositoryMock, times(1)).findById(1);
+        verify(personRepositoryMock, times(1)).save(savedPerson);
     }
 }
