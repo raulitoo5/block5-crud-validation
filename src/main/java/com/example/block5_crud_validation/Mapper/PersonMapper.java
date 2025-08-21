@@ -2,6 +2,7 @@ package com.example.block5_crud_validation.Mapper;
 
 import com.example.block5_crud_validation.Dto.Person.Input.CreatePersonDto;
 import com.example.block5_crud_validation.Dto.Person.Output.FullOutputPersonDto;
+import com.example.block5_crud_validation.Dto.Person.Output.PersonOutputDto;
 import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDto;
 import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
 import com.example.block5_crud_validation.Entity.Person;
@@ -28,4 +29,5 @@ public interface PersonMapper {
     UpdatePersonDto toUpdateDto(Person person);
     SimpleOutputPersonDto toSimpleOutputPersonDto(Person person);
     FullOutputPersonDto toFullOutputPersonDto(Person person);
+    PersonOutputDto toPersonOutputDto(Person person);
 }

@@ -3,6 +3,7 @@ package com.example.block5_crud_validation;
 import com.example.block5_crud_validation.Dto.Person.Input.CreatePersonDto;
 import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
 import com.example.block5_crud_validation.Dto.Person.Output.PersonOutputDto;
+import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDto;
 import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
@@ -178,5 +179,47 @@ public class PersonUnitaryTest {
 
         verify(personRepositoryMock,times(1)).findById(1);
         verify(personRepositoryMock,times(1)).deleteById(1);
+    }
+
+    @Test
+    public void getPersonByIdTest(){
+        Person personRecovery = Person.builder()
+                .id(1)
+                .username("carlosM")
+                .password("securePass123")
+                .name("Carlos")
+                .surname("Martínez")
+                .companyEmail("carlos.martinez@empresa.com")
+                .city("Valencia")
+                .active(true)
+                .createdDate(LocalDate.of(2025, 8, 21))
+                .imageUrl("https://example.com/carlos.jpg")
+                .terminationDate(null)
+                .student(null)  // si no quieres asociar student por ahora
+                .teacher(null)  // si no quieres asociar teacher por ahora
+                .build();
+
+        Optional<Person> personAux = Optional.of(personRecovery);
+
+        SimpleOutputPersonDto simplePersonOutputDto = new SimpleOutputPersonDto();
+        simplePersonOutputDto.setUsername(personRecovery.getUsername());
+        simplePersonOutputDto.setName(personRecovery.getName());
+        simplePersonOutputDto.setSurname(personRecovery.getSurname());
+        simplePersonOutputDto.setCompanyEmail(personRecovery.getCompanyEmail());
+        simplePersonOutputDto.setCity(personRecovery.getCity());
+        simplePersonOutputDto.setImageUrl(personRecovery.getImageUrl());
+
+        when(personRepositoryMock.findById(1)).thenReturn(personAux);
+        when(personMapperMock.toSimpleOutputPersonDto(personAux.get())).thenReturn(simplePersonOutputDto);
+
+        Optional<SimpleOutputPersonDto> personDto = personServiceMock.getPersonById(1);
+
+        Assertions.assertTrue(personDto.isPresent());
+        Assertions.assertEquals("carlosM", personDto.get().getUsername());
+        Assertions.assertEquals("Carlos", personDto.get().getName());
+        Assertions.assertEquals("Martínez", personDto.get().getSurname());
+
+        verify(personRepositoryMock, times(1)).findById(1);
+        verify(personMapperMock, times(1)).toSimpleOutputPersonDto(personAux.get());
     }
 }
