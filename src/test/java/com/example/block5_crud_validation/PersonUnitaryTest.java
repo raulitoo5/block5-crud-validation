@@ -218,8 +218,57 @@ public class PersonUnitaryTest {
         Assertions.assertEquals("carlosM", personDto.get().getUsername());
         Assertions.assertEquals("Carlos", personDto.get().getName());
         Assertions.assertEquals("Martínez", personDto.get().getSurname());
+        Assertions.assertEquals("carlos.martinez@empresa.com", personDto.get().getCompanyEmail());
+        Assertions.assertEquals("Valencia", personDto.get().getCity());
+        Assertions.assertEquals("https://example.com/carlos.jpg", personDto.get().getImageUrl());
 
         verify(personRepositoryMock, times(1)).findById(1);
         verify(personMapperMock, times(1)).toSimpleOutputPersonDto(personAux.get());
+    }
+
+    @Test
+    public void getPersonByNameTest(){
+        Person personRecovery = Person.builder()
+                .id(1)
+                .username("carlosM")
+                .password("securePass123")
+                .name("Carlos")
+                .surname("Martínez")
+                .companyEmail("carlos.martinez@empresa.com")
+                .city("Valencia")
+                .active(true)
+                .createdDate(LocalDate.of(2025, 8, 21))
+                .imageUrl("https://example.com/carlos.jpg")
+                .terminationDate(null)
+                .student(null)  // si no quieres asociar student por ahora
+                .teacher(null)  // si no quieres asociar teacher por ahora
+                .build();
+
+        Optional<Person> personAux = Optional.of(personRecovery);
+
+        SimpleOutputPersonDto simplePersonOutputDto = new SimpleOutputPersonDto();
+        simplePersonOutputDto.setUsername(personRecovery.getUsername());
+        simplePersonOutputDto.setName(personRecovery.getName());
+        simplePersonOutputDto.setSurname(personRecovery.getSurname());
+        simplePersonOutputDto.setCompanyEmail(personRecovery.getCompanyEmail());
+        simplePersonOutputDto.setCity(personRecovery.getCity());
+        simplePersonOutputDto.setImageUrl(personRecovery.getImageUrl());
+
+        when(personRepositoryMock.findFirstByName("Raul")).thenReturn(personAux.get());
+        when(personMapperMock.toSimpleOutputPersonDto(personAux.get())).thenReturn(simplePersonOutputDto);
+
+        SimpleOutputPersonDto dtoService = personServiceMock.getPersonByName("Raul");
+
+        Assertions.assertNotNull(dtoService);
+
+        Assertions.assertEquals("carlosM", dtoService.getUsername());
+        Assertions.assertEquals("Carlos", dtoService.getName());
+        Assertions.assertEquals("Martínez", dtoService.getSurname());
+        Assertions.assertEquals("carlos.martinez@empresa.com", dtoService.getCompanyEmail());
+        Assertions.assertEquals("Valencia", dtoService.getCity());
+        Assertions.assertEquals("https://example.com/carlos.jpg", dtoService.getImageUrl());
+
+        verify(personMapperMock, times(1)).toSimpleOutputPersonDto(personAux.get());
+        verify(personRepositoryMock, times(1)).findFirstByName("Raul");
     }
 }
