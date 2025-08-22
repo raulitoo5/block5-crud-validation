@@ -15,3 +15,8 @@ Con los tests unitarios lo único que tenemos que comprobar es que el servicio l
 No hay que comprobar que por ejemplo se inserte la persona en la base de datos (eso serían test de integración).
 
 
+#PARTE DE SONARQUBE
+Para ejecutar la parte del análisis del código usando SonarQube he tenido que ajustar 
+
+![Analisis sonar](Images/Sonar.png)
+
