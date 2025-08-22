@@ -14,4 +14,6 @@ no era necesario ya que me piden test sobre el servicio de persona (tests unitar
 Con los tests unitarios lo único que tenemos que comprobar es que el servicio llame correctamente al repo y devuelva lo esperado.
 No hay que comprobar que por ejemplo se inserte la persona en la base de datos (eso serían test de integración).
 
+![pruebaSonar](image.png)
+
 
