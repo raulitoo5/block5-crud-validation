@@ -4,6 +4,10 @@ import com.example.block5_crud_validation.Dto.Person.Input.CreatePersonDto;
 import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
 import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDto;
 import com.example.block5_crud_validation.Entity.Person;
+import com.example.block5_crud_validation.Entity.Student;
+import com.example.block5_crud_validation.Entity.Teacher;
+import com.example.block5_crud_validation.Exception.Exceptions.AssignedConstraintViolationException;
+import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Service.PersonService.PersonServiceImpl;
@@ -100,6 +104,17 @@ class PersonServiceImplTest {
     }
 
     @Test
+    @DisplayName("Save Person - Exception")
+    void savePersonExceptionTest() {
+        when(personMapperMock.toEntity(createPersonDto)).thenThrow(new RuntimeException());
+
+        boolean created = personServiceMock.save(createPersonDto);
+
+        assertFalse(created);
+        verify(personRepositoryMock, never()).save(any());
+    }
+
+    @Test
     @DisplayName("Update person")
     void modifyPersonTest(){
 
@@ -122,6 +137,28 @@ class PersonServiceImplTest {
     }
 
     @Test
+    @DisplayName("Modify Person - ID null")
+    void modifyPersonIdNullTest() {
+        updatePersonDto.setId(null);
+        when(personMapperMock.toEntity(updatePersonDto)).thenReturn(new Person());
+
+        Person result = personServiceMock.modifyPerson(updatePersonDto);
+
+        assertNull(result);
+    }
+
+    @Test
+    @DisplayName("Modify Person - Not Found")
+    void modifyPersonNotFoundTest() {
+        when(personMapperMock.toEntity(updatePersonDto)).thenReturn(person);
+        when(personRepositoryMock.findById(person.getId())).thenReturn(Optional.empty());
+
+        Person result = personServiceMock.modifyPerson(updatePersonDto);
+
+        assertNull(result);
+    }
+
+    @Test
     @DisplayName("Delete Person - Success")
     void deletePersonTest(){
         when(personRepositoryMock.findById(1)).thenReturn(Optional.of(person));
@@ -133,6 +170,42 @@ class PersonServiceImplTest {
         assertTrue(deleted);
         verify(personRepositoryMock, times(1)).findById(1);
         verify(personRepositoryMock, times(1)).deleteById(1);
+    }
+
+    @Test
+    @DisplayName("Delete Person - Person Not Found")
+    void deletePersonNotFoundTest() {
+        when(personRepositoryMock.findById(2)).thenReturn(Optional.empty());
+
+        assertThrows(EntityNotFoundException.class, () -> personServiceMock.deletePerson(2));
+
+        verify(personRepositoryMock, times(1)).findById(2);
+        verify(personRepositoryMock, never()).deleteById(anyInt());
+    }
+
+
+    @Test
+    @DisplayName("Delete Person - Person has Student")
+    void deletePersonWithStudentTest() {
+        person.setStudent(new Student()); // simula que tiene un estudiante
+        when(personRepositoryMock.findById(1)).thenReturn(Optional.of(person));
+
+        assertThrows(AssignedConstraintViolationException.class, () -> personServiceMock.deletePerson(1));
+
+        verify(personRepositoryMock, times(1)).findById(1);
+        verify(personRepositoryMock, never()).deleteById(anyInt());
+    }
+
+    @Test
+    @DisplayName("Delete Person - Person has Teacher")
+    void deletePersonWithTeacherTest() {
+        person.setTeacher(new Teacher()); // simula que tiene un profesor
+        when(personRepositoryMock.findById(1)).thenReturn(Optional.of(person));
+
+        assertThrows(AssignedConstraintViolationException.class, () -> personServiceMock.deletePerson(1));
+
+        verify(personRepositoryMock, times(1)).findById(1);
+        verify(personRepositoryMock, never()).deleteById(anyInt());
     }
 
     @Test
@@ -153,6 +226,17 @@ class PersonServiceImplTest {
     }
 
     @Test
+    @DisplayName("Get Person by ID - Not Found")
+    void getPersonByIdNotFoundTest() {
+        when(personRepositoryMock.findById(3)).thenReturn(Optional.empty());
+
+        assertThrows(EntityNotFoundException.class, () -> personServiceMock.getPersonById(3));
+
+        verify(personRepositoryMock, times(1)).findById(3);
+        verify(personMapperMock, never()).toSimpleOutputPersonDto(any());
+    }
+
+    @Test
     @DisplayName("Get Person by Name - Success")
     void getPersonByNameTest() {
         when(personRepositoryMock.findFirstByName("Juan")).thenReturn(person);
@@ -169,6 +253,16 @@ class PersonServiceImplTest {
     }
 
     @Test
+    @DisplayName("Get Person by Name - Not Found")
+    void getPersonByNameNotFoundTest() {
+        when(personRepositoryMock.findFirstByName("Pedro")).thenReturn(null);
+
+        assertThrows(EntityNotFoundException.class, () -> personServiceMock.getPersonByName("Pedro"));
+        verify(personRepositoryMock, times(1)).findFirstByName("Pedro");
+        verify(personMapperMock, never()).toSimpleOutputPersonDto(any());
+    }
+
+    @Test
     @DisplayName("Get All Persons - Success")
     void getAllPersonsTest() {
         List<Person> persons = List.of(person);
@@ -182,6 +276,16 @@ class PersonServiceImplTest {
         assertEquals(1, result.size());
         verify(personRepositoryMock, times(1)).findAll();
         verify(personMapperMock, times(persons.size())).toSimpleOutputPersonDto(any(Person.class));
+    }
+
+    @Test
+    @DisplayName("Get All Persons - Empty List")
+    void getAllPersonsEmptyTest() {
+        when(personRepositoryMock.findAll()).thenReturn(List.of());
+
+        assertThrows(EntityNotFoundException.class, () -> personServiceMock.getAllPersons());
+        verify(personRepositoryMock, times(1)).findAll();
+        verify(personMapperMock, never()).toSimpleOutputPersonDto(any());
     }
 
 
