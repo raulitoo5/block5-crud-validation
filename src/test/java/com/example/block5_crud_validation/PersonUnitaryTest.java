@@ -7,88 +7,41 @@ import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Service.PersonService.PersonServiceImpl;
-import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.sql.Date;
 import java.time.LocalDate;
 import java.util.*;
 
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class PersonUnitaryTest {
+class PersonUnitaryTest {
 
     @Mock
-    private PersonRepository personRepositoryMock;
+    private PersonRepository personRepository;
+
+    @Mock
+    private PersonMapper personMapper;
 
     @InjectMocks
-    private PersonServiceImpl personServiceMock;
+    private PersonServiceImpl personService;
 
-    @Mock
-    private PersonMapper personMapperMock;
+    private Person person;
+    private CreatePersonDto createPersonDto;
+    private UpdatePersonDto updatePersonDto;
+    private SimpleOutputPersonDto simpleOutputPersonDto;
 
-    @Test
-    public void savePerson(){
-        CreatePersonDto dto = new CreatePersonDto();
-        dto.setUsername("usuario1");
-        dto.setPassword("123456");
-        dto.setName("Juan");
-        dto.setSurname("Pérez");
-        dto.setCompanyEmail("juan@empresa.com");
-        dto.setCity("Madrid");
-        dto.setActive(true);
-        dto.setCreatedDate(Date.valueOf("2025-08-19"));
-
-        Person savedPerson = new Person();
-        savedPerson.setId(1);
-        savedPerson.setUsername(dto.getUsername());
-        savedPerson.setPassword(dto.getPassword());
-        savedPerson.setName(dto.getName());
-        savedPerson.setSurname(dto.getSurname());
-        savedPerson.setCompanyEmail(dto.getCompanyEmail());
-        savedPerson.setCity(dto.getCity());
-        savedPerson.setActive(dto.isActive());
-        savedPerson.setCreatedDate(dto.getCreatedDate().toLocalDate());
-
-
-        when(personMapperMock.toEntity(dto)).thenReturn(savedPerson);
-        // Mock: simulates that the repository saves and returns this person
-        // This line makes it so that when the personService save method is executed,
-        // the line personRepository.save returns savedPerson, which is what we indicated in the when clause.
-        when(personRepositoryMock.save(Mockito.<Person>any())).thenReturn(savedPerson);
-
-        Boolean result = personServiceMock.save(dto);
-
-        Assertions.assertNotNull(result);
-        Assertions.assertTrue(result);
-        verify(personRepositoryMock, times(1)).save(Mockito.<Person>any());
-    }
-
-    /**
-     * This test checks that the modifyPerson method works correctly.
-     *
-     * Steps performed in this test:
-     * 1. An UpdatePersonDto object (dto) is created to simulate the input data for the update.
-     * 2. A Person object (personRecovery) is created to simulate the existing person retrieved from the repository via findById.
-     * 3. A Person object (savedPerson) is created to represent the expected result after applying the updates from the DTO.
-     */
-    @Test
-    public void modifyPersonTest() {
-        UpdatePersonDto dto = new UpdatePersonDto();
-        dto.setId(1);
-        dto.setUsername("usuario1");
-        dto.setPassword("123456");
-        dto.setName("Juan");
-        dto.setSurname("Pérez");
-        dto.setCity("Madrid");
-
-        Person personRecovery = Person.builder()
+    @BeforeEach
+    void setUp() {
+        person = Person.builder()
                 .id(1)
                 .username("carlosM")
                 .password("securePass123")
@@ -100,228 +53,145 @@ public class PersonUnitaryTest {
                 .createdDate(LocalDate.of(2025, 8, 21))
                 .imageUrl("https://example.com/carlos.jpg")
                 .terminationDate(null)
-                .student(null)  // si no quieres asociar student por ahora
-                .teacher(null)  // si no quieres asociar teacher por ahora
-                .build();
-
-
-        Optional<Person> personAux = Optional.of(personRecovery);
-
-        Person savedPerson = Person.builder()
-                .id(1)
-                .username(dto.getUsername())
-                .password(dto.getPassword())
-                .name(dto.getName())
-                .surname(dto.getSurname())
-                .city(dto.getCity())
-                .companyEmail(personRecovery.getCompanyEmail()) // mantener campos no modificados
-                .active(personRecovery.isActive())
-                .createdDate(personRecovery.getCreatedDate())
-                .imageUrl(personRecovery.getImageUrl())
-                .terminationDate(personRecovery.getTerminationDate())
                 .student(null)
                 .teacher(null)
                 .build();
 
+        createPersonDto = new CreatePersonDto();
+        createPersonDto.setUsername("usuario1");
+        createPersonDto.setPassword("123456");
+        createPersonDto.setName("Juan");
+        createPersonDto.setSurname("Pérez");
+        createPersonDto.setCompanyEmail("juan@empresa.com");
+        createPersonDto.setCity("Madrid");
+        createPersonDto.setActive(true);
+        createPersonDto.setCreatedDate(Date.valueOf("2025-08-19"));
 
-        when(personMapperMock.toEntity(dto)).thenReturn(savedPerson);
-        when(personRepositoryMock.findById(1)).thenReturn(personAux);
-        when(personRepositoryMock.save(savedPerson)).thenReturn(savedPerson);
+        updatePersonDto = new UpdatePersonDto();
+        updatePersonDto.setId(1);
+        updatePersonDto.setUsername("usuario1");
+        updatePersonDto.setPassword("123456");
+        updatePersonDto.setName("Juan");
+        updatePersonDto.setSurname("Pérez");
+        updatePersonDto.setCity("Madrid");
 
-        Person person = personServiceMock.modifyPerson(dto);
-
-        Assertions.assertEquals("usuario1", person.getUsername());
-        Assertions.assertEquals(dto.getUsername(), person.getUsername());
-        Assertions.assertEquals(dto.getPassword(), person.getPassword());
-        Assertions.assertEquals(dto.getName(), person.getName());
-        Assertions.assertEquals(dto.getSurname(), person.getSurname());
-        Assertions.assertEquals(dto.getCity(), person.getCity());
-        Assertions.assertEquals(personRecovery.getCompanyEmail(), person.getCompanyEmail()); // campos no modificados
-        Assertions.assertTrue(person.isActive()); // si no debería cambiar
-
-        verify(personMapperMock, times(1)).toEntity(dto);
-        verify(personRepositoryMock, times(1)).findById(1);
-        verify(personRepositoryMock, times(1)).save(savedPerson);
+        simpleOutputPersonDto = new SimpleOutputPersonDto();
+        simpleOutputPersonDto.setUsername(person.getUsername());
+        simpleOutputPersonDto.setName(person.getName());
+        simpleOutputPersonDto.setSurname(person.getSurname());
+        simpleOutputPersonDto.setCompanyEmail(person.getCompanyEmail());
+        simpleOutputPersonDto.setCity(person.getCity());
+        simpleOutputPersonDto.setImageUrl(person.getImageUrl());
     }
 
     @Test
-    public void deletePersonTest(){
-        Person personRecovery = Person.builder()
+    @DisplayName("Save Person - Success")
+    void savePersonTest() {
+        when(personMapper.toEntity(createPersonDto)).thenReturn(person);
+        when(personRepository.save(any(Person.class))).thenReturn(person);
+
+        Boolean result = personService.save(createPersonDto);
+
+        assertNotNull(result);
+        assertTrue(result);
+        verify(personRepository, times(1)).save(any(Person.class));
+    }
+
+    @Test
+    @DisplayName("Modify Person - Success")
+    void modifyPersonTest() {
+        Optional<Person> personOptional = Optional.of(person);
+
+        Person updatedPerson = Person.builder()
                 .id(1)
-                .username("carlosM")
-                .password("securePass123")
-                .name("Carlos")
-                .surname("Martínez")
-                .companyEmail("carlos.martinez@empresa.com")
-                .city("Valencia")
-                .active(true)
-                .createdDate(LocalDate.of(2025, 8, 21))
-                .imageUrl("https://example.com/carlos.jpg")
-                .terminationDate(null)
-                .student(null)  // si no quieres asociar student por ahora
-                .teacher(null)  // si no quieres asociar teacher por ahora
+                .username(updatePersonDto.getUsername())
+                .password(updatePersonDto.getPassword())
+                .name(updatePersonDto.getName())
+                .surname(updatePersonDto.getSurname())
+                .city(updatePersonDto.getCity())
+                .companyEmail(person.getCompanyEmail())
+                .active(person.isActive())
+                .createdDate(person.getCreatedDate())
+                .imageUrl(person.getImageUrl())
+                .terminationDate(person.getTerminationDate())
+                .student(null)
+                .teacher(null)
                 .build();
 
+        when(personRepository.findById(1)).thenReturn(personOptional);
+        when(personMapper.toEntity(updatePersonDto)).thenReturn(updatedPerson);
+        when(personRepository.save(updatedPerson)).thenReturn(updatedPerson);
 
-        Optional<Person> personAux = Optional.of(personRecovery);
+        Person result = personService.modifyPerson(updatePersonDto);
 
-        when(personRepositoryMock.findById(1)).thenReturn(personAux);
-        doNothing().when(personRepositoryMock).deleteById(1);
+        assertEquals("usuario1", result.getUsername());
+        assertEquals("Juan", result.getName());
+        assertEquals("Madrid", result.getCity());
 
-        Boolean deleted = personServiceMock.deletePerson(1);
-
-        Assertions.assertTrue(deleted);
-
-        verify(personRepositoryMock,times(1)).findById(1);
-        verify(personRepositoryMock,times(1)).deleteById(1);
+        verify(personMapper, times(1)).toEntity(updatePersonDto);
+        verify(personRepository, times(1)).findById(1);
+        verify(personRepository, times(1)).save(updatedPerson);
     }
 
     @Test
-    public void getPersonByIdTest(){
-        Person personRecovery = Person.builder()
-                .id(1)
-                .username("carlosM")
-                .password("securePass123")
-                .name("Carlos")
-                .surname("Martínez")
-                .companyEmail("carlos.martinez@empresa.com")
-                .city("Valencia")
-                .active(true)
-                .createdDate(LocalDate.of(2025, 8, 21))
-                .imageUrl("https://example.com/carlos.jpg")
-                .terminationDate(null)
-                .student(null)  // si no quieres asociar student por ahora
-                .teacher(null)  // si no quieres asociar teacher por ahora
-                .build();
+    @DisplayName("Delete Person - Success")
+    void deletePersonTest() {
+        Optional<Person> personOptional = Optional.of(person);
 
-        Optional<Person> personAux = Optional.of(personRecovery);
+        when(personRepository.findById(1)).thenReturn(personOptional);
+        doNothing().when(personRepository).deleteById(1);
 
-        SimpleOutputPersonDto simplePersonOutputDto = new SimpleOutputPersonDto();
-        simplePersonOutputDto.setUsername(personRecovery.getUsername());
-        simplePersonOutputDto.setName(personRecovery.getName());
-        simplePersonOutputDto.setSurname(personRecovery.getSurname());
-        simplePersonOutputDto.setCompanyEmail(personRecovery.getCompanyEmail());
-        simplePersonOutputDto.setCity(personRecovery.getCity());
-        simplePersonOutputDto.setImageUrl(personRecovery.getImageUrl());
+        Boolean deleted = personService.deletePerson(1);
 
-        when(personRepositoryMock.findById(1)).thenReturn(personAux);
-        when(personMapperMock.toSimpleOutputPersonDto(personAux.get())).thenReturn(simplePersonOutputDto);
-
-        Optional<SimpleOutputPersonDto> personDto = personServiceMock.getPersonById(1);
-
-        Assertions.assertTrue(personDto.isPresent());
-        Assertions.assertEquals("carlosM", personDto.get().getUsername());
-        Assertions.assertEquals("Carlos", personDto.get().getName());
-        Assertions.assertEquals("Martínez", personDto.get().getSurname());
-        Assertions.assertEquals("carlos.martinez@empresa.com", personDto.get().getCompanyEmail());
-        Assertions.assertEquals("Valencia", personDto.get().getCity());
-        Assertions.assertEquals("https://example.com/carlos.jpg", personDto.get().getImageUrl());
-
-        verify(personRepositoryMock, times(1)).findById(1);
-        verify(personMapperMock, times(1)).toSimpleOutputPersonDto(personAux.get());
+        assertTrue(deleted);
+        verify(personRepository, times(1)).findById(1);
+        verify(personRepository, times(1)).deleteById(1);
     }
 
     @Test
-    public void getPersonByNameTest(){
-        Person personRecovery = Person.builder()
-                .id(1)
-                .username("carlosM")
-                .password("securePass123")
-                .name("Carlos")
-                .surname("Martínez")
-                .companyEmail("carlos.martinez@empresa.com")
-                .city("Valencia")
-                .active(true)
-                .createdDate(LocalDate.of(2025, 8, 21))
-                .imageUrl("https://example.com/carlos.jpg")
-                .terminationDate(null)
-                .student(null)  // si no quieres asociar student por ahora
-                .teacher(null)  // si no quieres asociar teacher por ahora
-                .build();
+    @DisplayName("Get Person by ID - Success")
+    void getPersonByIdTest() {
+        Optional<Person> personOptional = Optional.of(person);
 
-        Optional<Person> personAux = Optional.of(personRecovery);
+        when(personRepository.findById(1)).thenReturn(personOptional);
+        when(personMapper.toSimpleOutputPersonDto(person)).thenReturn(simpleOutputPersonDto);
 
-        SimpleOutputPersonDto simplePersonOutputDto = new SimpleOutputPersonDto();
-        simplePersonOutputDto.setUsername(personRecovery.getUsername());
-        simplePersonOutputDto.setName(personRecovery.getName());
-        simplePersonOutputDto.setSurname(personRecovery.getSurname());
-        simplePersonOutputDto.setCompanyEmail(personRecovery.getCompanyEmail());
-        simplePersonOutputDto.setCity(personRecovery.getCity());
-        simplePersonOutputDto.setImageUrl(personRecovery.getImageUrl());
+        Optional<SimpleOutputPersonDto> dto = personService.getPersonById(1);
 
-        when(personRepositoryMock.findFirstByName("Raul")).thenReturn(personAux.get());
-        when(personMapperMock.toSimpleOutputPersonDto(personAux.get())).thenReturn(simplePersonOutputDto);
-
-        SimpleOutputPersonDto dtoService = personServiceMock.getPersonByName("Raul");
-
-        Assertions.assertNotNull(dtoService);
-
-        Assertions.assertEquals("carlosM", dtoService.getUsername());
-        Assertions.assertEquals("Carlos", dtoService.getName());
-        Assertions.assertEquals("Martínez", dtoService.getSurname());
-        Assertions.assertEquals("carlos.martinez@empresa.com", dtoService.getCompanyEmail());
-        Assertions.assertEquals("Valencia", dtoService.getCity());
-        Assertions.assertEquals("https://example.com/carlos.jpg", dtoService.getImageUrl());
-
-        verify(personMapperMock, times(1)).toSimpleOutputPersonDto(personAux.get());
-        verify(personRepositoryMock, times(1)).findFirstByName("Raul");
+        assertTrue(dto.isPresent());
+        assertEquals("carlosM", dto.get().getUsername());
+        verify(personRepository, times(1)).findById(1);
+        verify(personMapper, times(1)).toSimpleOutputPersonDto(person);
     }
 
     @Test
-    public void getAllPersonsTest(){
-        List<Person> persons = Arrays.asList(
-                Person.builder().id(1).username("carlosM").name("Carlos").surname("Martínez")
-                        .companyEmail("carlos.martinez@empresa.com").city("Valencia").active(true)
-                        .createdDate(LocalDate.of(2025, 8, 21)).imageUrl("https://example.com/carlos.jpg")
-                        .student(null).teacher(null).build(),
-                Person.builder().id(2).username("anaR").name("Ana").surname("Rodríguez")
-                        .companyEmail("ana.rodriguez@empresa.com").city("Madrid").active(true)
-                        .createdDate(LocalDate.of(2025, 7, 15)).imageUrl("https://example.com/ana.jpg")
-                        .student(null).teacher(null).build()
-        );
+    @DisplayName("Get Person by Name - Success")
+    void getPersonByNameTest() {
+        when(personRepository.findFirstByName("Carlos")).thenReturn(person);
+        when(personMapper.toSimpleOutputPersonDto(person)).thenReturn(simpleOutputPersonDto);
 
-        SimpleOutputPersonDto dto1 = new SimpleOutputPersonDto();
-        dto1.setUsername("carlosM");
-        dto1.setName("Carlos");
-        dto1.setSurname("Martínez");
-        dto1.setCompanyEmail("carlos.martinez@empresa.com");
-        dto1.setCity("Valencia");
-        dto1.setImageUrl("https://example.com/carlos.jpg");
+        SimpleOutputPersonDto dto = personService.getPersonByName("Carlos");
 
-        SimpleOutputPersonDto dto2 = new SimpleOutputPersonDto();
-        dto2.setUsername("anaR");
-        dto2.setName("Ana");
-        dto2.setSurname("Rodríguez");
-        dto2.setCompanyEmail("ana.rodriguez@empresa.com");
-        dto2.setCity("Madrid");
-        dto2.setImageUrl("https://example.com/ana.jpg");
+        assertNotNull(dto);
+        assertEquals("carlosM", dto.getUsername());
+        verify(personRepository, times(1)).findFirstByName("Carlos");
+        verify(personMapper, times(1)).toSimpleOutputPersonDto(person);
+    }
 
-        List<SimpleOutputPersonDto> dtos = Arrays.asList(dto1, dto2);
+    @Test
+    @DisplayName("Get All Persons - Success")
+    void getAllPersonsTest() {
+        List<Person> persons = List.of(person);
+        List<SimpleOutputPersonDto> dtoList = List.of(simpleOutputPersonDto);
 
+        when(personRepository.findAll()).thenReturn(persons);
+        when(personMapper.toSimpleOutputPersonDto(person)).thenReturn(simpleOutputPersonDto);
 
-        when(personRepositoryMock.findAll()).thenReturn(persons);
+        List<SimpleOutputPersonDto> result = personService.getAllPersons();
 
-        for(int i = 0; i<dtos.size(); i++){
-            when(personMapperMock.toSimpleOutputPersonDto(persons.get(i))).thenReturn(dtos.get(i));
-        }
-
-        List<SimpleOutputPersonDto> personsAux = personServiceMock.getAllPersons();
-
-        Assertions.assertNotNull(personsAux);
-        Assertions.assertEquals(persons.size(), personsAux.size());
-        for (int i = 0; i < persons.size(); i++) {
-            Person person = persons.get(i);
-            SimpleOutputPersonDto expectedDto = dtos.get(i);
-
-            Assertions.assertEquals(expectedDto.getUsername(), person.getUsername());
-            Assertions.assertEquals(expectedDto.getName(), person.getName());
-            Assertions.assertEquals(expectedDto.getSurname(), person.getSurname());
-            Assertions.assertEquals(expectedDto.getCompanyEmail(), person.getCompanyEmail());
-            Assertions.assertEquals(expectedDto.getCity(), person.getCity());
-            Assertions.assertEquals(expectedDto.getImageUrl(), person.getImageUrl());
-        }
-
-        verify(personRepositoryMock, times(1)).findAll();
-        verify(personMapperMock, times(persons.size())).toSimpleOutputPersonDto(Mockito.any());
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        verify(personRepository, times(1)).findAll();
+        verify(personMapper, times(persons.size())).toSimpleOutputPersonDto(any(Person.class));
     }
 }

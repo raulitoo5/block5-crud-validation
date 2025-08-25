@@ -132,5 +132,4 @@ class PersonIntegrationTests {
                 .then()
                 .statusCode(404);
     }
-
 }
