@@ -26,7 +26,6 @@ public class Block5CrudValidationApplication {
 
 		ApplicationContext ctx = SpringApplication.run(Block5CrudValidationApplication.class, args);
 
-
 //		PersonRepository personRepo = ctx.getBean(PersonRepository.class);
 //		SubjectRepository subjectRepo = ctx.getBean(SubjectRepository.class);
 //		StudentRepository studentRepo = ctx.getBean(StudentRepository.class);
@@ -134,5 +133,38 @@ public class Block5CrudValidationApplication {
 //		students.add(student2);
 //
 //		studentRepo.saveAll(students);
+
+		//    @Test
+//    void deletePersonTest(){
+//        int idToDelete = 2;
+//
+//        given()
+//                .port(port)
+//                .when()
+//                .delete("/persons/delete/{id}", idToDelete)
+//                .then()
+//                    .statusCode(200)
+//                    .body(equalTo("true"))
+//                    .log().all();
+//    }
+
+//    @Test
+//    void getPersonByNameTest(){
+//        String name = "Mario";
+//
+//        given()
+//                .port(port)
+//                .when()
+//                .get("/persons/name/{name}", name)
+//                .then()
+//                .statusCode(200)
+//                .body("username", is("usuarioModificado"))
+//                .body("name", is("Mario"))
+//                .body("surname", is("Gómez"))
+//                .body("city", is("Madrid"))
+//                .body("imageUrl", is("http://example.com/mario.jpg"))
+//                .log().all();
+//    }
 	}
 }
+

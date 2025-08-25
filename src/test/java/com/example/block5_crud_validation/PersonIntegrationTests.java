@@ -1,5 +1,7 @@
 package com.example.block5_crud_validation;
 
+import io.restassured.RestAssured;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -16,6 +18,14 @@ class PersonIntegrationTests {
 
     @LocalServerPort
     private int port;
+
+    // This line is needed to force RestAssured to parse all responses as JSON by default.
+    // I put this because I was getting errors related to missing or incorrect Content-Type headers.
+
+    @BeforeAll
+    static void setup() {
+        RestAssured.defaultParser = io.restassured.parsing.Parser.JSON;
+    }
 
     @Test
     void savePersonTest(){
@@ -78,35 +88,49 @@ class PersonIntegrationTests {
                     .log().all();
     }
 
-//    @Test
-//    void deletePersonTest(){
-//        int idToDelete = 2;
-//
-//        given()
-//                .port(port)
-//                .when()
-//                .delete("/persons/delete/{id}", idToDelete)
-//                .then()
-//                    .statusCode(200)
-//                    .body(equalTo("true"))
-//                    .log().all();
-//    }
+    @Test
+    void deletePersonTest(){
+        int idToDelete = 1; // Asegúrate que existe
+        given()
+                .port(port)
+                .when()
+                .delete("/persons/delete/{id}", idToDelete)
+                .then()
+                .statusCode(200)
+                .body(is("true"));
+    }
 
-//    @Test
-//    void getPersonByNameTest(){
-//        String name = "Mario";
-//
-//        given()
-//                .port(port)
-//                .when()
-//                .get("/persons/name/{name}", name)
-//                .then()
-//                .statusCode(200)
-//                .body("username", is("usuarioModificado"))
-//                .body("name", is("Mario"))
-//                .body("surname", is("Gómez"))
-//                .body("city", is("Madrid"))
-//                .body("imageUrl", is("http://example.com/mario.jpg"))
-//                .log().all();
-//    }
+    @Test
+    void getPersonByNameTest(){
+        String name = "Juan";
+        given()
+                .port(port)
+                .when()
+                .get("/persons/name/{name}", name)
+                .then()
+                .statusCode(200)
+                .body("name", is("Juan"));
+    }
+    @Test
+    void deleteNonExistingPersonTest(){
+        int nonExistingId = 999;
+        given()
+                .port(port)
+                .when()
+                .delete("/persons/delete/{id}", nonExistingId)
+                .then()
+                .statusCode(404); // o el código que devuelva tu API
+    }
+
+    @Test
+    void getNonExistingPersonByNameTest(){
+        String name = "NoExiste";
+        given()
+                .port(port)
+                .when()
+                .get("/persons/name/{name}", name)
+                .then()
+                .statusCode(404);
+    }
+
 }

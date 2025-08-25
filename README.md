@@ -16,7 +16,8 @@ No hay que comprobar que por ejemplo se inserte la persona en la base de datos (
 
 
 #PARTE DE SONARQUBE
-Para ejecutar la parte del análisis del código usando SonarQube he tenido que ajustar 
+Al principio la parte de coverage me aparecía un 0% y me he dado cuenta que para que se ejecute esa parte
+tengo que usar jaCoCo (java Code Coverage). Para ello simplemente añado el plugin en el pom.xml
 
 ![Analisis sonar](Images/Sonar.png)
 
