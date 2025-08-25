@@ -2,7 +2,6 @@ package com.example.block5_crud_validation;
 
 import com.example.block5_crud_validation.Dto.Person.Input.CreatePersonDto;
 import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
-import com.example.block5_crud_validation.Dto.Person.Output.PersonOutputDto;
 import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDto;
 import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
@@ -15,13 +14,11 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.util.Assert;
 
 import java.sql.Date;
 import java.time.LocalDate;
 import java.util.*;
 
-import static org.hamcrest.Matchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -29,7 +26,6 @@ public class PersonUnitaryTest {
 
     @Mock
     private PersonRepository personRepositoryMock;
-
 
     @InjectMocks
     private PersonServiceImpl personServiceMock;
