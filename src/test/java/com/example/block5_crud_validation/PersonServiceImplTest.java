@@ -45,6 +45,8 @@ class PersonServiceImplTest {
     private UpdatePersonDto updatePersonDto;
     private SimpleOutputPersonDto simpleOutputPersonDto;
 
+    // This method is going to be executed before each test. It is like a restart of the data
+    // For example, imagine
     @BeforeEach
     void setUp() {
         this.person = Person.builder()
@@ -287,6 +289,4 @@ class PersonServiceImplTest {
         verify(personRepositoryMock, times(1)).findAll();
         verify(personMapperMock, never()).toSimpleOutputPersonDto(any());
     }
-
-
 }
