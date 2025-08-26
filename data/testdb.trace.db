@@ -296,3 +296,7 @@ SELECT * FROM STUDENTS [42102-232]
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * [*]TEACHER"
 Syntax error in SQL statement "SELECT * [*]TEACHER"; SQL statement:
 SELECT * TEACHER [42000-232]
+2025-08-26 09:12:14.906341+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "DELETE [*]* FROM PERSON"; se esperaba "identifier"
+Syntax error in SQL statement "DELETE [*]* FROM PERSON"; expected "identifier"; SQL statement:
+DELETE * FROM PERSON [42001-232]

@@ -24,6 +24,7 @@ public class PersonController {
     private PersonMapper personMapper;
 
     //CHECKED. It works correctly
+    @CrossOrigin(origins = {"https://codepen.io", "https://cdpn.io"})
     @PostMapping
     public ResponseEntity<Boolean> save(@Valid @RequestBody CreatePersonDto createPersonDto){
         personServiceImpl.save(createPersonDto);
@@ -59,6 +60,7 @@ public class PersonController {
     }
 
     // CHECKED. It works correctly
+    @CrossOrigin(origins = {"https://codepen.io", "https://cdpn.io"})
     @GetMapping
     public List<SimpleOutputPersonDto> getAllPersons(){
         return personServiceImpl.getAllPersons();
