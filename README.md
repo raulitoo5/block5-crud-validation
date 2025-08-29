@@ -39,4 +39,4 @@ The API will be available at:
 http://localhost:8080
 ```
 
-Use the CodePen frontend to interact with the backend.
+You have to use the CodePen frontend to interact with the backend.
