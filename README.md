@@ -1,13 +1,9 @@
-# 5. Spring Data Básico
+# 5.10. Spring Data Advanced
 ## 🚀 Description
 
-In this project, I have built a Spring Boot application that demonstrates:
-
-Basic CRUD operations using Spring Data JPA with an H2 in-memory database.
-
-Validation and error handling with DTOs, custom exceptions, and structured error responses.
-
-Entity relationships between Person, Student, Teacher, and Subject, with business rules to enforce consistency.
+In this project, I extended the existing block5-crud-validation application by implementing dynamic search functionality for the Person entity.
+Using CriteriaBuilder, I created an endpoint that allows filtering Person records by multiple optional fields and supports dynamic ordering.
+This allows combining filters such as username, name, surname, and creation dates in a flexible way.
 
 ## 🛠️ Technologies Used
 
@@ -41,13 +37,13 @@ git checkout BusquedasDinamicas
 
 Build the project
  ``` sh
-mvn clean install
+mvn clean install -DskipTests
 ```
 
 Run the application
 
  ``` sh
-mvn spring-boot:run
+mvn spring-boot:run -DskipTests
  ```
 
 The application will start at:
@@ -58,101 +54,56 @@ The application will start at:
 
 
 ✅ Features
-5.1 CRUD (Basic Person Management) 👤
+Dynamic Search Endpoint
 
- - Entity Person with fields: id, name, age, city.
+URL: /persons/order
 
-Endpoints under /persons:
+HTTP Method: GET
 
- - POST /persons → Create a person
- - PUT /persons/update → Update by ID (only provided fields)
- - DELETE /persons/{id} → Delete by ID
- - GET /persons/{id} → Find by ID
- - GET /persons/name/{name} → Find by name
- - GET /persons → Get all persons
+Controller: PersonController
 
-Returns 404 when a person does not exist.
+Service Method: PersonService.findPersonByParam(HashMap<String, Object> data)
 
-Business logic implemented in a service layer.
+The endpoint accepts optional query parameters:
 
-## 5.2 Validation & Error Handling ⚠️
-
-Extended Person model with more realistic fields:
-
-```
-id, username, password, name, surname,
-companyEmail, personalEmail, city, active,
-createdDate, imageUrl, terminationDate
-```
-
-Validations applied with annotations:
-
-@NotNull, @Size, @Email, etc.
-
-DTOs used for request validation (@Valid).
+| Parameter         | Description                                      |
+|------------------|--------------------------------------------------|
+| `user`           | Filter by username (exact match)                |
+| `name`           | Filter by name (case-insensitive, partial match)|
+| `surname`        | Filter by surname (case-insensitive, partial match)|
+| `createdDateFrom`| Filter by creation date >= this date            |
+| `createdDateTo`  | Filter by termination date <= this date         |
+| `orderBy`        | Field to order results (`username` or `name`)   |
 
 
-Custom exceptions:
+All filters are optional. You can combine any of them.
 
- - EntityNotFoundException → returns HTTP 404
- - UnprocessableEntityException → returns HTTP 422
+The endpoint dynamically generates the query using CriteriaBuilder and Predicates.
 
-Structured error response (CustomError):
+Returns a list of SimpleOutputPersonDto objects.
 
-``` json
-{
-"timestamp": "...",
-"httpCode": 422,
-"message": "Error message"
-}
-```
+Example Requests
 
-Centralized exception handling with @ControllerAdvice.
+Filter by username:
 
-Mapping between DTOs and entities handled with MapStruct.
-
-## 5.3 Entity Relationships 🎓
-
-Added three new entities:
-- Student
-
-    - @OneToOne with Person
-
-    - numHoursWeek, comments, branch
-
-    - @ManyToOne Teacher
+GET http://localhost:8080/persons/order?user=mario24
 
 
-- Teacher
-    - @OneToOne with Person
-    - comments, branch 
+Filter by name and order by username:
 
-- Subject
-
-    - subject, comments, initialDate, finishDate
-    - @ManyToMany Students
-
-Business rules enforced:
-
-A Person can be either Student or Teacher, not both.
-A Person with a role cannot be deleted.
-A Subject cannot be deleted if it is assigned to students.
-
-Full CRUD endpoints implemented:
-/students
-/teachers
-/subjects
-
-Special endpoints:
-
- - GET /students/{id}?outputType=simple → Student only
- - GET /students/{id}?outputType=full → Student + Person details
+GET http://localhost:8080/persons/order?name=Juan&orderBy=username
 
 
- - GET /persons/{id} → Returns Person with Student/Teacher details and relations
+🔧 Implementation Notes
+
+ - The service uses a HashMap<String, Object> to store filter parameters dynamically.
+
+ - Predicates are added to the query only for parameters that are present.
+
+ - String filters use cb.like(cb.lower(...)) to make searches case-insensitive.
+
+ - Ordering is applied dynamically based on the orderBy parameter.
+
+ - The method returns a DTO list instead of entities directly, following best practices.
 
 
- - Assign/remove subjects to students
-
-
- - Query all subjects for a student
