@@ -36,6 +36,7 @@ Clone the repository
 ``` sh
 git clone <repository-url>
 cd block5-crud-validation
+git checkout BusquedasDinamicas
 ```
 
 Build the project

@@ -11,6 +11,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 
@@ -62,5 +65,27 @@ public class PersonController {
     @GetMapping
     public List<SimpleOutputPersonDto> getAllPersons(){
         return personServiceImpl.getAllPersons();
+    }
+
+    @GetMapping("/order")
+    public ResponseEntity<List<SimpleOutputPersonDto>> findPersonByParam(
+            @RequestParam(required = false) String user,
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String surname,
+            @RequestParam(required = false) LocalDate createdDateFrom,
+            @RequestParam(required = false) LocalDate createdDateTo,
+            @RequestParam(required = false) String orderBy
+    ) {
+        HashMap<String, Object> data = new HashMap<>();
+        if(user != null) data.put("username", user);
+        if(name != null) data.put("name", name);
+        if(surname != null) data.put("surname", surname);
+        if(createdDateFrom != null) data.put("createdDateFrom", createdDateFrom);
+        if(createdDateTo != null) data.put("createdDateTo", createdDateTo);
+        if(orderBy != null) data.put("orderBy", orderBy);
+
+        List<SimpleOutputPersonDto> listaPersons = personServiceImpl.findPersonByParam(data);
+
+        return ResponseEntity.ok(listaPersons);
     }
 }

@@ -5,6 +5,7 @@ import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDt
 import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
 import com.example.block5_crud_validation.Entity.Person;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 
@@ -15,4 +16,5 @@ public interface PersonService {
     Optional<SimpleOutputPersonDto> getPersonById(int id);
     SimpleOutputPersonDto getPersonByName(String name);
     List<SimpleOutputPersonDto> getAllPersons();
+    List<SimpleOutputPersonDto> findPersonByParam(HashMap<String, Object> data);
 }

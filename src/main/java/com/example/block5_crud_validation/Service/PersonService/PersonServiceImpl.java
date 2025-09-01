@@ -10,12 +10,18 @@ import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
 import com.example.block5_crud_validation.Service.TeacherService.TeacherServiceImpl;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.SimpleErrors;
 
 import java.time.LocalDate;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class PersonServiceImpl implements PersonService {
@@ -27,6 +33,8 @@ public class PersonServiceImpl implements PersonService {
     private StudentServiceImpl studentService;
     @Autowired
     private TeacherServiceImpl teacherService;
+    @PersistenceContext
+    private EntityManager entityManager;
 
     @Override
     public Boolean save(CreatePersonDto createPersonDto) {
@@ -149,5 +157,50 @@ public class PersonServiceImpl implements PersonService {
                     .stream()
                     .map(p -> personMapper.toSimpleOutputPersonDto(p))
                     .toList();
+    }
+
+    @Override
+    public List<SimpleOutputPersonDto> findPersonByParam(HashMap<String, Object> data) {
+        CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+        CriteriaQuery<Person> query = cb.createQuery(Person.class);
+        Root<Person> root = query.from(Person.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+
+        data.forEach((field, value) -> {
+            switch (field){
+                case "username":
+                    predicates.add(cb.equal(root.get(field),(String) value));
+                    break;
+                case "name":
+                    predicates.add(cb.like(cb.lower(root.get(field)),"%" + ((String) value).toLowerCase() + "%"));
+                    break;
+                case "surname":
+                    predicates.add(cb.like(cb.lower(root.get(field)),"%" + ((String) value).toLowerCase() + "%"));
+                    break;
+                case "createdDateFrom":
+                    predicates.add(cb.greaterThanOrEqualTo(root.get("createdDate"), (LocalDate) value));
+                    break;
+                case "createdDateTo":
+                    predicates.add(cb.lessThanOrEqualTo(root.get("terminationDate"),(LocalDate) value));
+                    break;
+            }
+        });
+
+        String orderBy = (String) data.get("orderBy");
+        if("username".equalsIgnoreCase(orderBy)){
+            query.orderBy(cb.asc(root.get("username")));
+        } else if("name".equalsIgnoreCase(orderBy)){
+            query.orderBy(cb.asc(root.get("name")));
+        }
+
+        query.select(root)
+                .where(predicates.toArray(new Predicate[predicates.size()]));
+
+        List<Person> persons = entityManager.createQuery(query).getResultList();
+
+        return persons
+                .stream().map(personMapper::toSimpleOutputPersonDto)
+                .toList();
     }
 }
