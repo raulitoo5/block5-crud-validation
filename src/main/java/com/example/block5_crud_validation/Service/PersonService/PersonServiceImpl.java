@@ -197,7 +197,13 @@ public class PersonServiceImpl implements PersonService {
         query.select(root)
                 .where(predicates.toArray(new Predicate[predicates.size()]));
 
-        List<Person> persons = entityManager.createQuery(query).getResultList();
+        int page = (int) data.get("page");
+        int size = (int) data.get("size");
+
+        List<Person> persons = entityManager.createQuery(query)
+                .setFirstResult(page*size)
+                .setMaxResults(size)  // pages num
+                .getResultList();
 
         return persons
                 .stream().map(personMapper::toSimpleOutputPersonDto)

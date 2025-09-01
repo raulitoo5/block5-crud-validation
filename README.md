@@ -107,3 +107,24 @@ GET http://localhost:8080/persons/order?name=Juan&orderBy=username
  - The method returns a DTO list instead of entities directly, following best practices.
 
 
+10.2 Pagination
+
+ - Size: is the param that selects how many persons are going to be shown by page
+ - Page: is the param that selects the page to show
+
+For example if the database contains 30 people and we set size=6 and page=3,
+the query will return the third group of 6 results (records 12–17).
+
+Note: page numbering starts at 0. In this example, valid pages are 0 to 4.
+
+Example Requests
+
+Filter results by username, displaying page 1 (really is page 2 because page 1 is page=0) 
+with a default page size of 10
+
+GET http://localhost:8080/persons/order?user=mario24&page=1
+
+Filter results by username, displaying page 1
+with a default page size of 3
+
+GET http://localhost:8080/persons/order?user=mario24&page=0&size=3

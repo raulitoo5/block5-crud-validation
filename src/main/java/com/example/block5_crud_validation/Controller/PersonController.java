@@ -74,7 +74,14 @@ public class PersonController {
             @RequestParam(required = false) String surname,
             @RequestParam(required = false) LocalDate createdDateFrom,
             @RequestParam(required = false) LocalDate createdDateTo,
-            @RequestParam(required = false) String orderBy
+            @RequestParam(required = false) String orderBy,
+            // Page is the param that selects the page to show
+            @RequestParam int page,
+            // Size is the param that selects how many persons are shown
+            @RequestParam(required = false, defaultValue = "10") int size
+
+            // Example: if the database contains 20 people and we set size=5 and page=2,
+            // the query will return the second group of 5 results (records 5–10).
     ) {
         HashMap<String, Object> data = new HashMap<>();
         if(user != null) data.put("username", user);
@@ -83,6 +90,9 @@ public class PersonController {
         if(createdDateFrom != null) data.put("createdDateFrom", createdDateFrom);
         if(createdDateTo != null) data.put("createdDateTo", createdDateTo);
         if(orderBy != null) data.put("orderBy", orderBy);
+
+        data.put("page", page);
+        data.put("size", size);
 
         List<SimpleOutputPersonDto> listaPersons = personServiceImpl.findPersonByParam(data);
 
