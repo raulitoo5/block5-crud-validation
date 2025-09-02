@@ -14,14 +14,11 @@ import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Repository.StudentRepository;
 import com.example.block5_crud_validation.Repository.TeacherRepository;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
-import com.sun.tools.jconsole.JConsoleContext;
-import com.sun.tools.jconsole.JConsolePlugin;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 

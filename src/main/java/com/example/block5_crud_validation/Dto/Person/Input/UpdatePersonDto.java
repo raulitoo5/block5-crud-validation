@@ -2,7 +2,6 @@ package com.example.block5_crud_validation.Dto.Person.Input;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import org.springframework.stereotype.Component;
 
 // At first, I only had four attributes for the Person (name, age, and city),
 // and in the update method, I was validating only those four parameters.

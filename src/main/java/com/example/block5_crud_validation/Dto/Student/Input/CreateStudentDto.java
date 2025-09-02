@@ -3,8 +3,6 @@ package com.example.block5_crud_validation.Dto.Student.Input;
 import com.example.block5_crud_validation.Entity.enums.Branch;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import org.springframework.stereotype.Component;
-
 
 @Data
 public class CreateStudentDto {

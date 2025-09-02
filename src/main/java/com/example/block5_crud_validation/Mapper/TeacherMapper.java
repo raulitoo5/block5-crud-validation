@@ -1,6 +1,5 @@
 package com.example.block5_crud_validation.Mapper;
 
-import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudentDto;
 import com.example.block5_crud_validation.Dto.Teacher.Input.CreateTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Input.UpdateTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Output.FullOutputTeacherDto;

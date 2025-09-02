@@ -1,7 +1,6 @@
 package com.example.block5_crud_validation.Service.SubjectService;
 
 import com.example.block5_crud_validation.Dto.Student.OutPut.FullOutPutStudentDto;
-import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudentDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.CreateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.UpdateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.FullOutputSubjectDto;
@@ -16,7 +15,6 @@ import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Repository.StudentRepository;
 import com.example.block5_crud_validation.Repository.SubjectRepository;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
-import com.sun.tools.jconsole.JConsoleContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

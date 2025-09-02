@@ -1,6 +1,5 @@
 package com.example.block5_crud_validation.Controller;
 
-import com.example.block5_crud_validation.Dto.Student.Input.CreateStudentDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.CreateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Input.UpdateSubjectDto;
 import com.example.block5_crud_validation.Dto.Subject.Output.SimpleOutputSubjectDto;

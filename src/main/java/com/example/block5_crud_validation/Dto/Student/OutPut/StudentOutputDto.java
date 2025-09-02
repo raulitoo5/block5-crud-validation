@@ -1,6 +1,5 @@
 package com.example.block5_crud_validation.Dto.Student.OutPut;
 
-import com.example.block5_crud_validation.Entity.Teacher;
 import com.example.block5_crud_validation.Entity.enums.Branch;
 import lombok.Data;
 

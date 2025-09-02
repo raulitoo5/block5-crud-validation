@@ -1,4 +1,4 @@
-# 5.10. Spring Data Advanced
+# 10. Spring Data Advanced
 ## 🚀 Description
 
 In this project, I extended the existing block5-crud-validation application by implementing dynamic search functionality for the Person entity.

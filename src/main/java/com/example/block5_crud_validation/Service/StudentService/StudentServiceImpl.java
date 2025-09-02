@@ -4,7 +4,6 @@ import com.example.block5_crud_validation.Dto.Student.Input.CreateStudentDto;
 import com.example.block5_crud_validation.Dto.Student.Input.UpdateStudentDto;
 import com.example.block5_crud_validation.Dto.Student.OutPut.SimpleOutPutStudentDto;
 import com.example.block5_crud_validation.Dto.Student.OutPut.StudentOutputDto;
-import com.example.block5_crud_validation.Dto.Teacher.Output.SimpleOutputTeacherDto;
 import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Entity.Student;
 import com.example.block5_crud_validation.Entity.Subject;
