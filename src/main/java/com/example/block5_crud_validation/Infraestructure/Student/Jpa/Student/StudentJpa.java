@@ -14,6 +14,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(name="Student")
 public class StudentJpa {
 
     @Id
@@ -40,7 +41,7 @@ public class StudentJpa {
             inverseJoinColumns = @JoinColumn(name = "subject_id")
     )
     @ToString.Exclude
-    private List<SubjectJpa> subjectJpas;
+    private List<SubjectJpa> subjectsJpa;
 
     private Branch branch;
 

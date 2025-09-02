@@ -1,7 +1,6 @@
 package com.example.block5_crud_validation.Infraestructure.Subject.Controller.Dto.Output;
 
 import lombok.Data;
-import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 

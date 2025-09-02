@@ -1,4 +1,4 @@
-package com.example.block5_crud_validation.Domain.Exception.Exceptions;
+package com.example.block5_crud_validation.Exception.Exceptions;
 
 public class AssignedConstraintViolationException extends RuntimeException{
     public AssignedConstraintViolationException(String message) {

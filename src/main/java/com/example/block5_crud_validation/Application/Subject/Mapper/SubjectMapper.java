@@ -15,7 +15,7 @@ public interface SubjectMapper {
     SubjectJpa toEntity (CreateSubjectDto createSubjectDto);
     SubjectJpa toEntity (UpdateSubjectDto updateSubjectDto);
 
-    @Mapping(target="students", source = "studentsDto")
+    @Mapping(target="studentsJpa", source = "studentsDto")
     SubjectJpa toEntity (FullOutputSubjectDto fullOutPutSubjectDto);
 
     SubjectJpa toEntity (SimpleOutputSubjectDto simpleOutPutSubjectDto);
@@ -28,7 +28,7 @@ public interface SubjectMapper {
     @Mapping(target="comments", source="comments")
     @Mapping(target="initialDate", source="initialDate")
     @Mapping(target="finishDate", source="finishDate")
-    @Mapping(target="studentsDto", source="students")
+    @Mapping(target="studentsDto", source="studentsJpa")
     FullOutputSubjectDto SubjectToFullOutputSubjectDto (SubjectJpa subjectJpa);
 
     @Mapping(target="subject", source="subject")

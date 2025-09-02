@@ -5,5 +5,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface TeacherRepository extends JpaRepository<TeacherJpa, Integer> {
+public interface TeacherRepositoryJpa extends JpaRepository<TeacherJpa, Integer> {
 }

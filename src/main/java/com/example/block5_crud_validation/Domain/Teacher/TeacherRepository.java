@@ -1,7 +1,5 @@
 package com.example.block5_crud_validation.Domain.Teacher;
 
-import com.example.block5_crud_validation.Domain.Student.Student;
-
 import java.util.List;
 import java.util.Optional;
 

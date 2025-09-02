@@ -12,24 +12,24 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring", uses = {StudentMapper.class})
 public interface TeacherMapper {
 
-    @Mapping(target = "person.id", source = "person_id")
+    @Mapping(target = "personJpa.id", source = "person_id")
     TeacherJpa toEntity (CreateTeacherDto createTeacherDto);
 
-    @Mapping(target = "person.id", source = "person_id")
+    @Mapping(target = "personJpa.id", source = "person_id")
     TeacherJpa toEntity (UpdateTeacherDto updateTeacherDto);
     TeacherJpa toEntity (FullOutputTeacherDto fullOutPutTeacherDto);
     TeacherJpa toEntity (SimpleOutputTeacherDto simpleOutPutTeacherDto);
 
-    @Mapping(target = "person_id", source = "person.id")
+    @Mapping(target = "person_id", source = "personJpa.id")
     CreateTeacherDto TeacherToCreateTeacherDto ( TeacherJpa teacherJpa);
 
-    @Mapping(target = "person_id", source = "person.id")
+    @Mapping(target = "person_id", source = "personJpa.id")
     UpdateTeacherDto TeacherToUpdateTeacherDto ( TeacherJpa teacherJpa);
 
-    @Mapping(target = "person_id", source = "person.id")
-    @Mapping(target = "studentsDtos", source = "students")
+    @Mapping(target = "person_id", source = "personJpa.id")
+    @Mapping(target = "studentsDtos", source = "studentsJpa")
     FullOutputTeacherDto TeacherToFullOutputTeacherDto (TeacherJpa teacherJpa);
 
-    @Mapping(target = "person_id", source = "person.id")
+    @Mapping(target = "person_id", source = "personJpa.id")
     SimpleOutputTeacherDto TeacherToSimpleOutputTeacherDto (TeacherJpa teacherJpa);
 }

@@ -1,8 +1,8 @@
-package com.example.block5_crud_validation.Domain.Exception;
+package com.example.block5_crud_validation.Exception;
 
-import com.example.block5_crud_validation.Domain.Exception.Exceptions.EntityNotFoundException;
-import com.example.block5_crud_validation.Domain.Exception.Exceptions.AssignedConstraintViolationException;
-import com.example.block5_crud_validation.Domain.Exception.Exceptions.UnprocessableEntityException;
+import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
+import com.example.block5_crud_validation.Exception.Exceptions.AssignedConstraintViolationException;
+import com.example.block5_crud_validation.Exception.Exceptions.UnprocessableEntityException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;

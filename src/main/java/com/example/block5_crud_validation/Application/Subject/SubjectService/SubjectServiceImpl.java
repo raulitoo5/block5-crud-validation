@@ -2,19 +2,19 @@ package com.example.block5_crud_validation.Application.Subject.SubjectService;
 
 import com.example.block5_crud_validation.Infraestructure.Student.Jpa.Student.StudentJpa;
 import com.example.block5_crud_validation.Infraestructure.Student.Controller.Dto.OutPut.FullOutPutStudentDto;
+import com.example.block5_crud_validation.Infraestructure.Student.Jpa.StudentRepositoryJpa;
 import com.example.block5_crud_validation.Infraestructure.Subject.Controller.Dto.Input.CreateSubjectDto;
 import com.example.block5_crud_validation.Infraestructure.Subject.Controller.Dto.Input.UpdateSubjectDto;
 import com.example.block5_crud_validation.Infraestructure.Subject.Controller.Dto.Output.FullOutputSubjectDto;
 import com.example.block5_crud_validation.Infraestructure.Subject.Controller.Dto.Output.SimpleOutputSubjectDto;
 import com.example.block5_crud_validation.Infraestructure.Subject.Controller.Dto.Output.SubjectOutputDto;
 import com.example.block5_crud_validation.Infraestructure.Subject.Jpa.Subject.SubjectJpa;
-import com.example.block5_crud_validation.Domain.Exception.Exceptions.EntityNotFoundException;
+import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
 import com.example.block5_crud_validation.Application.Student.Mapper.StudentMapper;
 import com.example.block5_crud_validation.Application.Subject.Mapper.SubjectMapper;
-import com.example.block5_crud_validation.Infraestructure.Person.Jpa.PersonRepository;
-import com.example.block5_crud_validation.Infraestructure.Student.Jpa.StudentRepository;
-import com.example.block5_crud_validation.Infraestructure.Subject.Jpa.SubjectRepository;
+import com.example.block5_crud_validation.Infraestructure.Person.Jpa.PersonRepositoryJpa;
 import com.example.block5_crud_validation.Application.Student.StudentService.StudentServiceImpl;
+import com.example.block5_crud_validation.Infraestructure.Subject.Jpa.SubjectRepositoryJpa;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -27,7 +27,7 @@ import java.util.Optional;
 public class SubjectServiceImpl implements SubjectService{
 
     @Autowired
-    private SubjectRepository subjectRepository;
+    private SubjectRepositoryJpa subjectRepository;
     @Autowired
     private SubjectMapper subjectMapper;
     @Autowired
@@ -35,9 +35,9 @@ public class SubjectServiceImpl implements SubjectService{
     @Autowired
     private StudentMapper studentMapper;
     @Autowired
-    private StudentRepository studentRepository;
+    private StudentRepositoryJpa studentRepository;
     @Autowired
-    private PersonRepository personRepository;
+    private PersonRepositoryJpa personRepositoryJpa;
 
     public Boolean save(CreateSubjectDto createSubjectDto){
         SubjectJpa subjectJpa = subjectMapper.toEntity(createSubjectDto);
@@ -72,7 +72,7 @@ public class SubjectServiceImpl implements SubjectService{
 
         SubjectJpa subjectJpa = subjectMapper.toEntity((FullOutputSubjectDto) findSubjectById(id, "full"));
 
-        List<StudentJpa> studentJpas = subjectJpa.getStudentJpas();
+        List<StudentJpa> studentJpas = subjectJpa.getStudentsJpa();
         // I do this because there is a constraint: we can't delete a subject if it
         // is associated with at least one student.
 
@@ -136,11 +136,11 @@ public class SubjectServiceImpl implements SubjectService{
                 subjectsDataBase.add(subj);
             }
         }
-        System.out.println("Las subjects en el student son antes : " + studentJpa.getSubjectJpas());
+        System.out.println("Las subjects en el student son antes : " + studentJpa.getSubjectsJpa());
 
-        studentJpa.setSubjectJpas(subjectsDataBase);
+        studentJpa.setSubjectsJpa(subjectsDataBase);
         System.out.println("El array de subjectes es:  " + subjectsDataBase);
-        System.out.println("Las subjects en el student son : " + studentJpa.getSubjectJpas());
+        System.out.println("Las subjects en el student son : " + studentJpa.getSubjectsJpa());
 
         studentRepository.save(studentJpa);
 
@@ -167,7 +167,7 @@ public class SubjectServiceImpl implements SubjectService{
 
         // In the equals method, we compare by subject name instead of ID because the subject ID is not exposed to the user.
         // This ensures comparison can be made using the subject's visible name.
-        deleted = studentJpa.getSubjectJpas()
+        deleted = studentJpa.getSubjectsJpa()
                 .removeIf(s -> subjects2.stream()
                         .anyMatch(s2 -> Objects.equals(s.getSubject(), s2.getSubject())));
 

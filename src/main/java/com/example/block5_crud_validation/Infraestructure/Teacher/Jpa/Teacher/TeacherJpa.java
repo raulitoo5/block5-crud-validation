@@ -11,6 +11,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(name="Teacher")
 public class TeacherJpa {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,6 +27,6 @@ public class TeacherJpa {
 
     @OneToMany(mappedBy = "teacherJpa")
     @ToString.Exclude
-    private List<StudentJpa> studentJpas;
+    private List<StudentJpa> studentsJpa;
 
 }

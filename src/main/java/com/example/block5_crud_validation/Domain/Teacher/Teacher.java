@@ -1,7 +1,6 @@
 package com.example.block5_crud_validation.Domain.Teacher;
 import com.example.block5_crud_validation.Domain.Person.Person;
 import com.example.block5_crud_validation.Domain.Student.Student;
-import com.example.block5_crud_validation.Infraestructure.Person.Jpa.Person.PersonJpa;
 
 import java.util.List;
 

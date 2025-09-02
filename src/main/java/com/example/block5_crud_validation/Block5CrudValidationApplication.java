@@ -2,13 +2,13 @@ package com.example.block5_crud_validation;
 
 import com.example.block5_crud_validation.Infraestructure.Student.Jpa.Student.StudentJpa;
 import com.example.block5_crud_validation.Infraestructure.Person.Jpa.Person.PersonJpa;
+import com.example.block5_crud_validation.Infraestructure.Student.Jpa.StudentRepositoryJpa;
 import com.example.block5_crud_validation.Infraestructure.Subject.Jpa.Subject.SubjectJpa;
+import com.example.block5_crud_validation.Infraestructure.Subject.Jpa.SubjectRepositoryJpa;
 import com.example.block5_crud_validation.Infraestructure.Teacher.Jpa.Teacher.TeacherJpa;
 import com.example.block5_crud_validation.Domain.enums.Branch;
-import com.example.block5_crud_validation.Infraestructure.Person.Jpa.PersonRepository;
-import com.example.block5_crud_validation.Infraestructure.Student.Jpa.StudentRepository;
-import com.example.block5_crud_validation.Infraestructure.Subject.Jpa.SubjectRepository;
-import com.example.block5_crud_validation.Infraestructure.Teacher.Jpa.TeacherRepository;
+import com.example.block5_crud_validation.Infraestructure.Person.Jpa.PersonRepositoryJpa;
+import com.example.block5_crud_validation.Infraestructure.Teacher.Jpa.TeacherRepositoryJpa;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
@@ -23,10 +23,10 @@ public class Block5CrudValidationApplication {
 	public static void main(String[] args) {
 
 		ApplicationContext ctx = SpringApplication.run(Block5CrudValidationApplication.class, args);
-		PersonRepository personRepo = ctx.getBean(PersonRepository.class);
-		SubjectRepository subjectRepo = ctx.getBean(SubjectRepository.class);
-		StudentRepository studentRepo = ctx.getBean(StudentRepository.class);
-		TeacherRepository teacherRepo = ctx.getBean(TeacherRepository.class);
+		PersonRepositoryJpa personRepo = ctx.getBean(PersonRepositoryJpa.class);
+		SubjectRepositoryJpa subjectRepo = ctx.getBean(SubjectRepositoryJpa.class);
+		StudentRepositoryJpa studentRepo = ctx.getBean(StudentRepositoryJpa.class);
+		TeacherRepositoryJpa teacherRepo = ctx.getBean(TeacherRepositoryJpa.class);
 
 		List<PersonJpa> personJpas = new ArrayList<>();
 		PersonJpa personJpa1 = PersonJpa.builder()
@@ -113,7 +113,7 @@ public class Block5CrudValidationApplication {
 				.comments("Alumno muy aplicado")
 				.teacherJpa(teacherJpa1)
 				.branch(Branch.Front)  // Asumiendo que Branch es un enum
-				.subjectJpas(List.of(subjectJpa1, subjectJpa2))
+				.subjectsJpa(List.of(subjectJpa1, subjectJpa2))
 				.build();
 
 		StudentJpa studentJpa2 = StudentJpa.builder()
@@ -122,7 +122,7 @@ public class Block5CrudValidationApplication {
 				.comments(null)
 				.teacherJpa(teacherJpa1)
 				.branch(Branch.Back)
-				.subjectJpas(List.of(subjectJpa2))
+				.subjectsJpa(List.of(subjectJpa2))
 				.build();
 
 		studentJpas.add(studentJpa1);

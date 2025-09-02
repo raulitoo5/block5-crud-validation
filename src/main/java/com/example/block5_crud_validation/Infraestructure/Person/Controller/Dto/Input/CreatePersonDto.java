@@ -1,10 +1,8 @@
 package com.example.block5_crud_validation.Infraestructure.Person.Controller.Dto.Input;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
-import org.springframework.stereotype.Component;
 
 import java.sql.Date;
 

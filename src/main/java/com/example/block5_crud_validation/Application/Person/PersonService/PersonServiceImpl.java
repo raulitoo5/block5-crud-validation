@@ -4,10 +4,10 @@ import com.example.block5_crud_validation.Infraestructure.Person.Jpa.Person.Pers
 import com.example.block5_crud_validation.Infraestructure.Person.Controller.Dto.Input.CreatePersonDto;
 import com.example.block5_crud_validation.Infraestructure.Person.Controller.Dto.Output.SimpleOutputPersonDto;
 import com.example.block5_crud_validation.Infraestructure.Person.Controller.Dto.Input.UpdatePersonDto;
-import com.example.block5_crud_validation.Domain.Exception.Exceptions.EntityNotFoundException;
-import com.example.block5_crud_validation.Domain.Exception.Exceptions.AssignedConstraintViolationException;
+import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
+import com.example.block5_crud_validation.Exception.Exceptions.AssignedConstraintViolationException;
 import com.example.block5_crud_validation.Application.Person.Mapper.PersonMapper;
-import com.example.block5_crud_validation.Infraestructure.Person.Jpa.PersonRepository;
+import com.example.block5_crud_validation.Infraestructure.Person.Jpa.PersonRepositoryJpa;
 import com.example.block5_crud_validation.Application.Student.StudentService.StudentServiceImpl;
 import com.example.block5_crud_validation.Application.Teacher.TeacherService.TeacherServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,7 +20,7 @@ import java.util.Optional;
 @Service
 public class PersonServiceImpl implements PersonService {
     @Autowired
-    private PersonRepository personRepository;
+    private PersonRepositoryJpa personRepositoryJpa;
     @Autowired
     private PersonMapper personMapper;
     @Autowired
@@ -39,7 +39,7 @@ public class PersonServiceImpl implements PersonService {
             personJpa.setCreatedDate(createdDate);
             personJpa.setTerminationDate(null);
 
-            personRepository.save(personJpa);
+            personRepositoryJpa.save(personJpa);
 
             return true;
         } catch (Exception e){
@@ -55,7 +55,7 @@ public class PersonServiceImpl implements PersonService {
             return null;
         }
 
-        Optional<PersonJpa> personAux = personRepository.findById(personJpa.getId());
+        Optional<PersonJpa> personAux = personRepositoryJpa.findById(personJpa.getId());
 
         if (personAux.isEmpty()) {
             return null;
@@ -89,12 +89,12 @@ public class PersonServiceImpl implements PersonService {
 //        if (person.getImageUrl() != null && !person.getImageUrl().isBlank()) {
 //            existingPerson.setImageUrl(person.getImageUrl());
 //        }
-        return personRepository.save(personJpa);
+        return personRepositoryJpa.save(personJpa);
     }
 
     @Override
     public Boolean deletePerson(int id) {
-        Optional<PersonJpa> person = personRepository.findById(id);
+        Optional<PersonJpa> person = personRepositoryJpa.findById(id);
 
         if(person.isEmpty()){
             throw new EntityNotFoundException("Person not found");
@@ -109,7 +109,7 @@ public class PersonServiceImpl implements PersonService {
         }
 
         try{
-            personRepository.deleteById(id);
+            personRepositoryJpa.deleteById(id);
             return true;
         } catch (Exception e){
             return false;
@@ -118,7 +118,7 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     public Optional<SimpleOutputPersonDto> getPersonById(int id) {
-        Optional<PersonJpa> person = personRepository.findById(id);
+        Optional<PersonJpa> person = personRepositoryJpa.findById(id);
 
         if(person.isEmpty()){
             throw new EntityNotFoundException("Person not found");
@@ -129,7 +129,7 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     public SimpleOutputPersonDto getPersonByName(String name) {
-        PersonJpa personJpa = personRepository.findFirstByName(name);
+        PersonJpa personJpa = personRepositoryJpa.findFirstByName(name);
 
         if(personJpa.equals(null)){
             throw new EntityNotFoundException("Person not found");
@@ -140,7 +140,7 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     public List<SimpleOutputPersonDto> getAllPersons() {
-        List<PersonJpa> personJpas = personRepository.findAll();
+        List<PersonJpa> personJpas = personRepositoryJpa.findAll();
 
         if(personJpas.isEmpty())
             throw new EntityNotFoundException("There is no persons");

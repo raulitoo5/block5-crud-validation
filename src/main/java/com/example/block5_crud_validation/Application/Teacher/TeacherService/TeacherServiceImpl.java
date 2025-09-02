@@ -1,19 +1,19 @@
 package com.example.block5_crud_validation.Application.Teacher.TeacherService;
 
 import com.example.block5_crud_validation.Infraestructure.Person.Jpa.Person.PersonJpa;
+import com.example.block5_crud_validation.Infraestructure.Student.Jpa.StudentRepositoryJpa;
 import com.example.block5_crud_validation.Infraestructure.Teacher.Controller.Dto.Input.CreateTeacherDto;
 import com.example.block5_crud_validation.Infraestructure.Teacher.Controller.Dto.Input.UpdateTeacherDto;
 import com.example.block5_crud_validation.Infraestructure.Teacher.Controller.Dto.Output.SimpleOutputTeacherDto;
 import com.example.block5_crud_validation.Infraestructure.Teacher.Controller.Dto.Output.TeacherOutputDto;
 import com.example.block5_crud_validation.Infraestructure.Student.Jpa.Student.StudentJpa;
 import com.example.block5_crud_validation.Infraestructure.Teacher.Jpa.Teacher.TeacherJpa;
-import com.example.block5_crud_validation.Domain.Exception.Exceptions.AssignedConstraintViolationException;
-import com.example.block5_crud_validation.Domain.Exception.Exceptions.EntityNotFoundException;
+import com.example.block5_crud_validation.Exception.Exceptions.AssignedConstraintViolationException;
+import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
 import com.example.block5_crud_validation.Application.Teacher.Mapper.TeacherMapper;
-import com.example.block5_crud_validation.Infraestructure.Person.Jpa.PersonRepository;
-import com.example.block5_crud_validation.Infraestructure.Student.Jpa.StudentRepository;
-import com.example.block5_crud_validation.Infraestructure.Teacher.Jpa.TeacherRepository;
+import com.example.block5_crud_validation.Infraestructure.Person.Jpa.PersonRepositoryJpa;
 import com.example.block5_crud_validation.Application.Student.StudentService.StudentServiceImpl;
+import com.example.block5_crud_validation.Infraestructure.Teacher.Jpa.TeacherRepositoryJpa;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
@@ -26,10 +26,10 @@ import java.util.Optional;
 public class TeacherServiceImpl implements TeacherService{
 
     @Autowired
-    private TeacherRepository teacherRepository;
+    private TeacherRepositoryJpa teacherRepository;
 
     @Autowired
-    private PersonRepository personRepository;
+    private PersonRepositoryJpa personRepositoryJpa;
 
     @Autowired
     private TeacherMapper teacherMapper;
@@ -38,13 +38,13 @@ public class TeacherServiceImpl implements TeacherService{
     @Lazy
     private StudentServiceImpl studentService;
     @Autowired
-    private StudentRepository studentRepository;
+    private StudentRepositoryJpa studentRepository;
 
 
     @Override
     public Boolean save(CreateTeacherDto createTeacherDto){
         // First we check if the person exist
-        if(!personRepository.existsById(createTeacherDto.getPerson_id()))
+        if(!personRepositoryJpa.existsById(createTeacherDto.getPerson_id()))
             return false;
 
         boolean existStudentWithPerson = studentService.isAnyStudentAssociatedWithPersonId(createTeacherDto.getPerson_id());
@@ -70,7 +70,7 @@ public class TeacherServiceImpl implements TeacherService{
             throw  new EntityNotFoundException("Id it´s not valid");
         }
 
-        if(!personRepository.existsById(updateTeacherDto.getPerson_id()))
+        if(!personRepositoryJpa.existsById(updateTeacherDto.getPerson_id()))
             throw  new EntityNotFoundException("Person id is not valid");
 
         teacher.get().setBranch(updateTeacherDto.getBranch());
@@ -80,7 +80,7 @@ public class TeacherServiceImpl implements TeacherService{
         // "trace": "java.lang.NullPointerException: Cannot invoke \"com.example.block5_crud_validation.Entity.Person.setId(java.lang.Integer)\" " +
         // "because the return value of \"com.example.block5_crud_validation.Entity.Teacher.getPerson()\" is null
         if(teacher.get().getPersonJpa() == null){
-            PersonJpa personJpa = personRepository.findById(updateTeacherDto.getPerson_id())
+            PersonJpa personJpa = personRepositoryJpa.findById(updateTeacherDto.getPerson_id())
                     .orElseThrow(() -> new EntityNotFoundException("Person id is not valid"));
 
             teacher.get().setPersonJpa(personJpa);
@@ -93,7 +93,7 @@ public class TeacherServiceImpl implements TeacherService{
                     throw new AssignedConstraintViolationException("Teacher cannot be updated because the given person_id is already associated with a student");
                 }
 
-                PersonJpa nuevaPersonJpa = personRepository.findById(updateTeacherDto.getPerson_id())
+                PersonJpa nuevaPersonJpa = personRepositoryJpa.findById(updateTeacherDto.getPerson_id())
                         .orElseThrow(() -> new EntityNotFoundException("Person not found"));
                 teacher.get().setPersonJpa(nuevaPersonJpa);
             }
@@ -116,18 +116,18 @@ public class TeacherServiceImpl implements TeacherService{
 
         if(personJpa != null){
             personJpa.setTeacherJpa(null);
-            personRepository.save(personJpa);
+            personRepositoryJpa.save(personJpa);
         }
 
         // Unassociate the person to avoid foreign key constraint errors
         teacherJpa.setPersonJpa(null);
 
-        if(teacherJpa.getStudentJpas() != null){
-            for(StudentJpa studentJpa : teacherJpa.getStudentJpas()){
+        if(teacherJpa.getStudentsJpa() != null){
+            for(StudentJpa studentJpa : teacherJpa.getStudentsJpa()){
                 studentJpa.setTeacherJpa(null);
                 studentRepository.save(studentJpa);
             }
-            teacherJpa.getStudentJpas().clear();
+            teacherJpa.getStudentsJpa().clear();
         }
 
         teacherRepository.save(teacherJpa);  // save the change

@@ -13,6 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode
+@Table(name="Subject")
 public class SubjectJpa {
 
     @Id
@@ -24,9 +25,9 @@ public class SubjectJpa {
     private LocalDate initialDate;
     private LocalDate finishDate;
 
-    @ManyToMany(mappedBy = "subjectJpas")
+    @ManyToMany(mappedBy = "subjectsJpa")
     @ToString.Exclude
-    private List<StudentJpa> studentJpas;
+    private List<StudentJpa> studentsJpa;
 
     @Override
     public String toString() {
@@ -36,7 +37,7 @@ public class SubjectJpa {
                 ", comments='" + comments + '\'' +
                 ", initialDate=" + initialDate +
                 ", finishDate=" + finishDate +
-                ", students=" + studentJpas +
+                ", students=" + studentsJpa +
                 '}';
     }
 }

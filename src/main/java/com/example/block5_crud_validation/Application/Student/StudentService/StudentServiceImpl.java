@@ -1,23 +1,21 @@
 package com.example.block5_crud_validation.Application.Student.StudentService;
 
-import com.example.block5_crud_validation.Domain.Student.Student;
 import com.example.block5_crud_validation.Infraestructure.Student.Jpa.Student.StudentJpa;
 import com.example.block5_crud_validation.Infraestructure.Person.Jpa.Person.PersonJpa;
 import com.example.block5_crud_validation.Infraestructure.Student.Controller.Dto.Input.CreateStudentDto;
 import com.example.block5_crud_validation.Infraestructure.Student.Controller.Dto.Input.UpdateStudentDto;
-import com.example.block5_crud_validation.Infraestructure.Student.Controller.Dto.OutPut.SimpleOutPutStudentDto;
 import com.example.block5_crud_validation.Infraestructure.Student.Controller.Dto.OutPut.StudentOutputDto;
+import com.example.block5_crud_validation.Infraestructure.Student.Jpa.StudentRepositoryJpa;
 import com.example.block5_crud_validation.Infraestructure.Subject.Jpa.Subject.SubjectJpa;
+import com.example.block5_crud_validation.Infraestructure.Subject.Jpa.SubjectRepositoryJpa;
 import com.example.block5_crud_validation.Infraestructure.Teacher.Jpa.Teacher.TeacherJpa;
-import com.example.block5_crud_validation.Domain.Exception.Exceptions.EntityNotFoundException;
+import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
 import com.example.block5_crud_validation.Application.Person.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Application.Student.Mapper.StudentMapper;
 import com.example.block5_crud_validation.Application.Teacher.Mapper.TeacherMapper;
-import com.example.block5_crud_validation.Infraestructure.Person.Jpa.PersonRepository;
-import com.example.block5_crud_validation.Infraestructure.Student.Jpa.StudentRepository;
-import com.example.block5_crud_validation.Infraestructure.Subject.Jpa.SubjectRepository;
-import com.example.block5_crud_validation.Infraestructure.Teacher.Jpa.TeacherRepository;
+import com.example.block5_crud_validation.Infraestructure.Person.Jpa.PersonRepositoryJpa;
 import com.example.block5_crud_validation.Application.Teacher.TeacherService.TeacherServiceImpl;
+import com.example.block5_crud_validation.Infraestructure.Teacher.Jpa.TeacherRepositoryJpa;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -28,22 +26,22 @@ import java.util.Optional;
 public class StudentServiceImpl implements StudentService{
 
     @Autowired
-    private StudentRepository studentRepository;
+    private StudentRepositoryJpa studentRepositoryJpa;
     @Autowired
     private StudentMapper studentMapper;
 
     @Autowired
     private PersonMapper personMapper;
     @Autowired
-    private PersonRepository personRepository;
+    private PersonRepositoryJpa personRepositoryJpa;
     @Autowired
     private TeacherServiceImpl teacherService;
     @Autowired
     private TeacherMapper teacherMapper;
     @Autowired
-    private TeacherRepository teacherRepository;
+    private TeacherRepositoryJpa teacherRepositoryJpa;
     @Autowired
-    private SubjectRepository subjectRepository;
+    private SubjectRepositoryJpa subjectRepositoryJpa;
 
     @Override
     public Boolean save(CreateStudentDto createStudentDto) {
@@ -53,7 +51,7 @@ public class StudentServiceImpl implements StudentService{
         StudentJpa studentJpa = studentMapper.toEntity(createStudentDto);
 
         // First, we have to check if the person exists. If it doesn’t exist, we cannot create the student.
-        Optional<PersonJpa> optionalPerson = personRepository.findById(createStudentDto.getPerson_id());
+        Optional<PersonJpa> optionalPerson = personRepositoryJpa.findById(createStudentDto.getPerson_id());
 
         if(optionalPerson.isEmpty())
             throw new EntityNotFoundException("The student cannot be created because there isn´t any person with this id");
@@ -75,14 +73,14 @@ public class StudentServiceImpl implements StudentService{
         }
 
         // We check if there is any teacher with this ID.
-        Optional<TeacherJpa> teacherOptional = teacherRepository.findById(createStudentDto.getTeacher_id());
+        Optional<TeacherJpa> teacherOptional = teacherRepositoryJpa.findById(createStudentDto.getTeacher_id());
         if(teacherOptional.isEmpty()){
             throw new EntityNotFoundException("The student cannot be created because the teacher id is not associated to any teacher");
         }
 
         studentJpa.setTeacherJpa(teacherOptional.get());
 
-        studentRepository.save(studentJpa);
+        studentRepositoryJpa.save(studentJpa);
         return true;
     }
 
@@ -93,20 +91,20 @@ public class StudentServiceImpl implements StudentService{
 
         if(updateStudentDto.getId() != null) {
             // First we have to check it student exists
-            studentRepository.findById(updateStudentDto.getId()).
+            studentRepositoryJpa.findById(updateStudentDto.getId()).
                     orElseThrow(() -> new EntityNotFoundException("Student with id " + updateStudentDto.getId() + "not found"));
         }
 
         if((Integer) updateStudentDto.getPerson_id() != null) {
             // Check if person id is associate to a person
-            PersonJpa personJpa = personRepository.findById(updateStudentDto.getPerson_id())
+            PersonJpa personJpa = personRepositoryJpa.findById(updateStudentDto.getPerson_id())
                     .orElseThrow(() -> new EntityNotFoundException("Person with id " + updateStudentDto.getPerson_id() + "not found"));
 
             studentJpa.setPersonJpa(personJpa);
         }
 
         if((Integer) updateStudentDto.getTeacher_id() != null) {
-            TeacherJpa teacherJpa = teacherRepository.findById(updateStudentDto.getTeacher_id())
+            TeacherJpa teacherJpa = teacherRepositoryJpa.findById(updateStudentDto.getTeacher_id())
                     .orElseThrow(() -> new EntityNotFoundException("Teacher with id " + updateStudentDto.getTeacher_id() + "not found"));
             if(teacherJpa == null)
                 throw new EntityNotFoundException("Teacher with id " + updateStudentDto.getTeacher_id() + " not found");
@@ -115,51 +113,52 @@ public class StudentServiceImpl implements StudentService{
 
         }
 
-        return studentMapper.StudentToUpdateStudentDto(studentRepository.save(studentJpa));
+        studentRepositoryJpa.save(studentJpa);
+        return updateStudentDto;
     }
 
     // CHECKED. It works correctly
     @Override
     public Boolean delete(int id) {
-        Optional<StudentJpa> student = studentRepository.findById(id);
+        Optional<StudentJpa> studentJpa = studentRepositoryJpa.findById(id);
 
-        if(student.isEmpty()){
+        if(studentJpa.isEmpty()){
         // If no student exists with this ID, it is not possible to delete.
             throw new EntityNotFoundException("Student not found");
         }
 
-        TeacherJpa teacherJpa = student.get().getTeacherJpa();
+        TeacherJpa teacherJpa = studentJpa.get().getTeacherJpa();
         if(teacherJpa != null){
-            student.get().setTeacherJpa(null);
-            teacherJpa.getStudentJpas().remove(student);
-            teacherRepository.save(teacherJpa);
+            studentJpa.get().setTeacherJpa(null);
+            teacherJpa.getStudentsJpa().remove(studentJpa);
+            teacherRepositoryJpa.save(teacherJpa);
         }
 
-        PersonJpa personJpa = student.get().getPersonJpa();
+        PersonJpa personJpa = studentJpa.get().getPersonJpa();
         if(personJpa != null){
-            student.get().setPersonJpa(null);
+            studentJpa.get().setPersonJpa(null);
             personJpa.setStudentJpa(null);
-            personRepository.save(personJpa);
+            personRepositoryJpa.save(personJpa);
         }
 
-        List<SubjectJpa> subjectJpas = student.get().getSubjectJpas();
+        List<SubjectJpa> subjectJpas = studentJpa.get().getSubjectsJpa();
         if(subjectJpas != null){
-            student.get().setSubjectJpas(null);
+            studentJpa.get().setSubjectsJpa(null);
             subjectJpas.forEach(s -> {
-                s.getStudentJpas().remove(student.get());
+                s.getStudentsJpa().remove(studentJpa.get());
             });
 
-            subjectRepository.saveAll(subjectJpas);
+            subjectRepositoryJpa.saveAll(subjectJpas);
         }
 
-        studentRepository.save(student.get());
-        studentRepository.deleteById(id);
+        studentRepositoryJpa.save(studentJpa.get());
+        studentRepositoryJpa.deleteById(id);
         return true;
     }
 
     @Override
     public StudentOutputDto findStudentById(int id, String outputType) {
-        Student student = studentRepository.findById(id)
+        StudentJpa student = studentRepositoryJpa.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Student with id " + id + " not found"));
 
         if(outputType.equals("simple")) {
@@ -173,7 +172,7 @@ public class StudentServiceImpl implements StudentService{
 
     @Override
     public List<StudentOutputDto> findAll(){
-        List<StudentJpa> listStudentJpa = studentRepository.findAll();
+        List<StudentJpa> listStudentJpa = studentRepositoryJpa.findAll();
 
         return listStudentJpa
                     .stream()
@@ -192,9 +191,8 @@ public class StudentServiceImpl implements StudentService{
      */
     @Override
     public Boolean isAnyStudentAssociatedWithPersonId(int id){
-        List<StudentJpa> studentJpaList = findAll()
+        List<StudentJpa> studentJpaList = studentRepositoryJpa.findAll()
                 .stream()
-                .map(studentOutputDto -> studentMapper.toEntity((SimpleOutPutStudentDto) studentOutputDto))
                 .toList();
 
         List<StudentOutputDto> studentlIst2 = findAll();

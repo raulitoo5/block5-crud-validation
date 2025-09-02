@@ -1,4 +1,4 @@
-package com.example.block5_crud_validation.Domain.Exception;
+package com.example.block5_crud_validation.Exception;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
