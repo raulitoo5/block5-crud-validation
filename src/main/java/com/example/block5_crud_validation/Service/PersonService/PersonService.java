@@ -14,5 +14,6 @@ public interface PersonService {
     Boolean deletePerson(int id);
     Optional<SimpleOutputPersonDto> getPersonById(int id);
     SimpleOutputPersonDto getPersonByName(String name);
+    SimpleOutputPersonDto getPersonByUsername(String username);
     List<SimpleOutputPersonDto> getAllPersons();
 }

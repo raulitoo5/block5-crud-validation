@@ -35,4 +35,5 @@ public class CreatePersonDto {
 
     private String imageUrl;
     private Date terminationDate;
+    private Boolean admin;
 }

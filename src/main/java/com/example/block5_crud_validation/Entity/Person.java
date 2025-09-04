@@ -26,6 +26,7 @@ public class Person {
     private LocalDate createdDate;
     private String imageUrl;
     private LocalDate terminationDate;
+    private boolean admin;
 
     @OneToOne(mappedBy = "person")
     @ToString.Exclude
