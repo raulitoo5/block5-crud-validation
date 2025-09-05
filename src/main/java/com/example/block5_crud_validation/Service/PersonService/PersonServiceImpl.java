@@ -18,7 +18,6 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.validation.SimpleErrors;
 
 import java.time.LocalDate;
 import java.util.*;
@@ -29,10 +28,6 @@ public class PersonServiceImpl implements PersonService {
     private PersonRepository personRepository;
     @Autowired
     private PersonMapper personMapper;
-    @Autowired
-    private StudentServiceImpl studentService;
-    @Autowired
-    private TeacherServiceImpl teacherService;
     @PersistenceContext
     private EntityManager entityManager;
 
@@ -69,34 +64,6 @@ public class PersonServiceImpl implements PersonService {
             return null;
         }
 
-        // These checks are not necessary. I added them because I didn’t know
-        // the difference between PUT and PATCH at that time.
-        // When using PUT, the entire object must be provided, so it's assumed to be complete.
-
-
-//        if (person.getUsername() != null && !person.getUsername().isBlank()) {
-//            existingPerson.setUsername(person.getUsername());
-//        }
-//
-//        if (person.getPassword() != null && !person.getPassword().isBlank()) {
-//            existingPerson.setPassword(person.getPassword());
-//        }
-//
-//        if (person.getName() != null && !person.getName().isBlank()) {
-//            existingPerson.setName(person.getName());
-//        }
-//
-//        if (person.getSurname() != null && !person.getSurname().isBlank()) {
-//            existingPerson.setSurname(person.getSurname());
-//        }
-//
-//        if (person.getCity() != null && !person.getCity().isBlank()) {
-//            existingPerson.setCity(person.getCity());
-//        }
-//
-//        if (person.getImageUrl() != null && !person.getImageUrl().isBlank()) {
-//            existingPerson.setImageUrl(person.getImageUrl());
-//        }
         return personRepository.save(person);
     }
 
@@ -161,6 +128,7 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     public List<SimpleOutputPersonDto> findPersonByParam(HashMap<String, Object> data) {
+        // CriteriaBuilder is a JPA API that enables the creation of dynamic queries
         CriteriaBuilder cb = entityManager.getCriteriaBuilder();
         CriteriaQuery<Person> query = cb.createQuery(Person.class);
         Root<Person> root = query.from(Person.class);
@@ -188,12 +156,14 @@ public class PersonServiceImpl implements PersonService {
         });
 
         String orderBy = (String) data.get("orderBy");
+        // equalsIgnoreCase compares two strings ignoring upper/lower case differences
         if("username".equalsIgnoreCase(orderBy)){
             query.orderBy(cb.asc(root.get("username")));
         } else if("name".equalsIgnoreCase(orderBy)){
             query.orderBy(cb.asc(root.get("name")));
         }
 
+        // Build the SELECT query and apply all accumulated predicates as the WHERE conditions
         query.select(root)
                 .where(predicates.toArray(new Predicate[predicates.size()]));
 
@@ -201,7 +171,7 @@ public class PersonServiceImpl implements PersonService {
         int size = (int) data.get("size");
 
         List<Person> persons = entityManager.createQuery(query)
-                .setFirstResult(page*size)
+                .setFirstResult(page*size) // The first value shown
                 .setMaxResults(size)  // pages num
                 .getResultList();
 

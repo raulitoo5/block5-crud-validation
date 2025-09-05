@@ -82,6 +82,12 @@ public class PersonController {
             // Example: if the database contains 20 people and we set size=5 and page=2,
             // the query will return the second group of 5 results (records 5–10).
     ) {
+        // We use a HashMap<String, Object> instead of an array or list because:
+        // 1. Each filter is stored as a key-value pair (e.g., "username" -> "john123"),
+        //    making it clear what each value represents. With an array, we'd only have indexes (data[0], data[1]) which is harder to read.
+        // 2. It is easier to extend: adding a new filter (e.g., "city") just means adding a new entry in the map,
+        //    while with an array we would have to change indexes everywhere in the code.
+
         HashMap<String, Object> data = new HashMap<>();
         if(user != null) data.put("username", user);
         if(name != null) data.put("name", name);
