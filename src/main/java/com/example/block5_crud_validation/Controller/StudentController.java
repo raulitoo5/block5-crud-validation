@@ -16,21 +16,21 @@ public class StudentController {
     private StudentServiceImpl studentService;
 
     //CHECKED. It works correctly
-    @PostMapping
+    @PostMapping("/admin")
     ResponseEntity<Boolean> save(@RequestBody CreateStudentDto createStudentDto){
         studentService.save(createStudentDto);
         return ResponseEntity.ok(true);
     }
 
     //CHECKED. It works correctly
-    @PutMapping("/update")
+    @PutMapping("/admin/update")
     ResponseEntity<UpdateStudentDto> modifyStudent(@RequestBody UpdateStudentDto updateStudentDto){
         UpdateStudentDto studentDto = studentService.updateStudent(updateStudentDto);
         return ResponseEntity.ok(studentDto);
     }
 
     //CHECKED. It works correctly
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/admin/delete/{id}")
     ResponseEntity<Boolean> deleteById(@PathVariable int id){
         boolean deleted = studentService.delete(id);
         return ResponseEntity.ok(deleted);

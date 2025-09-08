@@ -31,16 +31,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             return;
         }
 
+        // Eliminates the "Bearer" prefix
         String jwt = authHeader.substring(7);
         String username = jwtService.extractUsername(jwt);
-        if(username != null &&  SecurityContextHolder.getContext().getAuthentication() == null) {
+        // Verify that username is not null and there is no previous authentication in the security context
+        if(username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             UserDetails userDetails = myUserDetailService.loadUserByUsername(username);
             if(userDetails != null && jwtService.isTokenValid(jwt)) {
+                // Creates an authentication token with the username, the password and the authorities of the user
                 UsernamePasswordAuthenticationToken authenticationToken  = new UsernamePasswordAuthenticationToken(username, userDetails.getPassword(), userDetails.getAuthorities());
                 authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(authenticationToken);
             }
         }
-
+        filterChain.doFilter(request, response);
     }
 }

@@ -61,34 +61,6 @@ public class PersonServiceImpl implements PersonService {
             return null;
         }
 
-        // These checks are not necessary. I added them because I didn’t know
-        // the difference between PUT and PATCH at that time.
-        // When using PUT, the entire object must be provided, so it's assumed to be complete.
-
-
-//        if (person.getUsername() != null && !person.getUsername().isBlank()) {
-//            existingPerson.setUsername(person.getUsername());
-//        }
-//
-//        if (person.getPassword() != null && !person.getPassword().isBlank()) {
-//            existingPerson.setPassword(person.getPassword());
-//        }
-//
-//        if (person.getName() != null && !person.getName().isBlank()) {
-//            existingPerson.setName(person.getName());
-//        }
-//
-//        if (person.getSurname() != null && !person.getSurname().isBlank()) {
-//            existingPerson.setSurname(person.getSurname());
-//        }
-//
-//        if (person.getCity() != null && !person.getCity().isBlank()) {
-//            existingPerson.setCity(person.getCity());
-//        }
-//
-//        if (person.getImageUrl() != null && !person.getImageUrl().isBlank()) {
-//            existingPerson.setImageUrl(person.getImageUrl());
-//        }
         return personRepository.save(person);
     }
 
@@ -151,14 +123,18 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     public List<SimpleOutputPersonDto> getAllPersons() {
+        System.out.println("estamos ne p'ersonas");
         List<Person> persons = personRepository.findAll();
+        System.out.println("Personas sdafasfd" +persons);
 
         if(persons.isEmpty())
             throw new EntityNotFoundException("There is no persons");
-        else
+        else {
+            System.out.println("Personas: " + persons);
             return persons
                     .stream()
                     .map(p -> personMapper.toSimpleOutputPersonDto(p))
                     .toList();
+        }
     }
 }

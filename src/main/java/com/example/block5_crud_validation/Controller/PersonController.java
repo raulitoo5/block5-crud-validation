@@ -31,7 +31,7 @@ public class PersonController {
     }
 
     //CHECKED. It works correctly
-    @PutMapping("/update")
+    @PutMapping("/admin/update")
     // Id must not be modificable
     public ResponseEntity<SimpleOutputPersonDto> modifyPerson(@Valid @RequestBody UpdatePersonDto updatePersonDto){
         SimpleOutputPersonDto person1 = personMapper.toSimpleOutputPersonDto(personServiceImpl.modifyPerson(updatePersonDto));
@@ -39,7 +39,7 @@ public class PersonController {
     }
 
     // CHECKED. It works correctly
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/admin/delete/{id}")
     public ResponseEntity<Boolean> deletePerson(@PathVariable int id){
         return ResponseEntity.ok(personServiceImpl.deletePerson(id));
     }
@@ -61,6 +61,7 @@ public class PersonController {
     // CHECKED. It works correctly
     @GetMapping
     public List<SimpleOutputPersonDto> getAllPersons(){
+        System.out.println("llamo al controaldor persoinas");
         return personServiceImpl.getAllPersons();
     }
 }

@@ -20,7 +20,7 @@ public class SubjectController {
     SubjectServiceImpl subjectService;
 
     // CHECKED. It works correctly
-    @PostMapping
+    @PostMapping("/admin")
     ResponseEntity<Boolean> save(@RequestBody CreateSubjectDto createSubjectDto){
         subjectService.save(createSubjectDto);
         return ResponseEntity.ok(true);
@@ -28,14 +28,14 @@ public class SubjectController {
     }
 
     //CHECKED. It works correctly
-    @PutMapping("/update")
+    @PutMapping("/admin/update")
     ResponseEntity<UpdateSubjectDto> updateSubject(@RequestBody UpdateSubjectDto updateSubjectDto){
         UpdateSubjectDto updateDtoResult = subjectService.updateSubject(updateSubjectDto);
         return ResponseEntity.ok(updateDtoResult);
     }
 
     //CHECKED. It works correctly
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/admin/delete/{id}")
     ResponseEntity<Boolean> deleteById(@PathVariable int id){
         return ResponseEntity.ok(subjectService.delete(id));
     }
@@ -48,7 +48,7 @@ public class SubjectController {
     }
 
     // CHECKED. It works correctly
-    @PatchMapping("/assignSubjects/{idStudent}")
+    @PatchMapping("/admin/assignSubjects/{idStudent}")
     ResponseEntity<Boolean> assignSubjectsToStudent(@PathVariable int idStudent, @RequestBody List<CreateSubjectDto> subjects){
         subjectService.assignSubjectsToStudent(subjects, idStudent);
         return ResponseEntity.ok(true);
@@ -62,7 +62,7 @@ public class SubjectController {
      */
 
     // CHECKED. It works correctly
-    @DeleteMapping("delete-subjects/{idStudent}")
+    @DeleteMapping("/admin/delete-subjects/{idStudent}")
     ResponseEntity<Boolean> deleteSubjectsFromStudent(@RequestBody List<SimpleOutputSubjectDto> subjects, @PathVariable int idStudent){
         return ResponseEntity.ok(subjectService.deleteSubjectsFromStudent(subjects, idStudent));
     }
