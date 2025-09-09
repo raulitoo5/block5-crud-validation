@@ -123,14 +123,11 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     public List<SimpleOutputPersonDto> getAllPersons() {
-        System.out.println("estamos ne p'ersonas");
         List<Person> persons = personRepository.findAll();
-        System.out.println("Personas sdafasfd" +persons);
 
         if(persons.isEmpty())
             throw new EntityNotFoundException("There is no persons");
         else {
-            System.out.println("Personas: " + persons);
             return persons
                     .stream()
                     .map(p -> personMapper.toSimpleOutputPersonDto(p))
