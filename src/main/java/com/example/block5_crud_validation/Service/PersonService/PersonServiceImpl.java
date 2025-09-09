@@ -114,7 +114,7 @@ public class PersonServiceImpl implements PersonService {
         List<Person> persons = personRepository.findAll();
 
         if(persons.isEmpty())
-            throw new EntityNotFoundException("There is no persons");
+            throw new EntityNotFoundException("Person not found");
         else
             return persons
                     .stream()
