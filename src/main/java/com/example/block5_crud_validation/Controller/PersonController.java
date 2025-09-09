@@ -5,6 +5,7 @@ import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDt
 import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Service.PersonService.PersonServiceImpl;
+import com.example.block5_crud_validation.Utils.Constans;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -77,7 +78,7 @@ public class PersonController {
             // Page is the param that selects the page to show
             @RequestParam int page,
             // Size is the param that selects how many persons are shown
-            @RequestParam(required = false, defaultValue = "10") int size
+            @RequestParam(required = false, defaultValue = Constans.SIZE_DEFAULT_VALUE) int size
 
             // Example: if the database contains 20 people and we set size=5 and page=2,
             // the query will return the second group of 5 results (records 5–10).

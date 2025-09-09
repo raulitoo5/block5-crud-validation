@@ -45,10 +45,7 @@ public class SubjectServiceImpl implements SubjectService{
 
         Subject s = subjectRepository.save(subject);
 
-        if(s.getId() != null)
-            return true;
-        else
-            return false;
+        return s.getId() != null;
     }
 
     public UpdateSubjectDto updateSubject(UpdateSubjectDto updateSubjectDto){
@@ -74,24 +71,6 @@ public class SubjectServiceImpl implements SubjectService{
         Subject subject = subjectMapper.toEntity((FullOutputSubjectDto) findSubjectById(id, "full"));
 
         List<Student> students = subject.getStudents();
-        // I do this because there is a constraint: we can't delete a subject if it
-        // is associated with at least one student.
-
-//        if(!students.isEmpty()){
-//            throw new DeletionConstraintViolationException("Subject can´t be deleted because it has students associated");
-//        }
-
-//        if(!students.isEmpty()){
-//            for(Student student : subject.getStudents()){
-//                List<SimpleOutputSubjectDto> subjecstStudent = getAllSubjectsByStudentId(student.getId());
-//                subjecstStudent.remove(subject);
-//                student.setSubjects(subjecstStudent.stream().map(subjectMapper::toEntity).toList());
-//                studentRepository.save(student);
-//            }
-//            subject.getStudents().clear();
-//        }
-//
-//        subjectRepository.save(subject);
 
         subjectRepository.deleteById(id);
         return true;
@@ -137,16 +116,10 @@ public class SubjectServiceImpl implements SubjectService{
                 subjectsDataBase.add(subj);
             }
         }
-        System.out.println("Las subjects en el student son antes : " + student.getSubjects());
 
         student.setSubjects(subjectsDataBase);
-        System.out.println("El array de subjectes es:  " + subjectsDataBase);
-        System.out.println("Las subjects en el student son : " + student.getSubjects());
 
         studentRepository.save(student);
-
-//        if(!subjectList.isEmpty())
-//            assigned = true;
 
         assigned = !subjectsDataBase.isEmpty();
 

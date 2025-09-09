@@ -106,11 +106,7 @@ public class PersonServiceImpl implements PersonService {
     public SimpleOutputPersonDto getPersonByName(String name) {
         Person person = personRepository.findFirstByName(name);
 
-        if(person.equals(null)){
-            throw new EntityNotFoundException("Person not found");
-        }else{
-            return personMapper.toSimpleOutputPersonDto(person);
-        }
+        return personMapper.toSimpleOutputPersonDto(person);
     }
 
     @Override
