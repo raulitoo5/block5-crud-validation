@@ -4,12 +4,13 @@ import com.example.block5_crud_validation.Dto.Teacher.Input.CreateTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Input.UpdateTeacherDto;
 import com.example.block5_crud_validation.Dto.Teacher.Output.TeacherOutputDto;
 import com.example.block5_crud_validation.Service.TeacherService.TeacherServiceImpl;
+import com.example.block5_crud_validation.Utils.Constans;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/teachers")
+@RequestMapping(Constans.ENDPOINT_TEACHER_BASE)
 public class TeacherController {
 
     @Autowired
@@ -30,14 +31,14 @@ public class TeacherController {
     }
 
     // CHECKED. It works correctly
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping(Constans.ENDPOINT_DELETE_BY_ID)
     ResponseEntity<Boolean> deleteById(@PathVariable int id){
         boolean deleted = teacherService.delete(id);
         return ResponseEntity.ok(true);
     }
 
     // CHECKED. It works correctly
-    @GetMapping("/teacher/{id}")
+    @GetMapping(Constans.ENDPOINT_GET_BY_ID)
     ResponseEntity<TeacherOutputDto> findById(@PathVariable int id, @RequestParam String outputType){
         TeacherOutputDto teacherDto = teacherService.findTeacherById(id, outputType);
         return ResponseEntity.ok(teacherDto);

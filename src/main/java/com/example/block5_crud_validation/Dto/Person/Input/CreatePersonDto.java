@@ -1,5 +1,6 @@
 package com.example.block5_crud_validation.Dto.Person.Input;
 
+import com.example.block5_crud_validation.Utils.Messages;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
@@ -9,22 +10,22 @@ import java.sql.Date;
 @Data
 public class CreatePersonDto {
 
-    @NotBlank(message = "User name is mandatory")
-    @Size(min=6, max=10, message = "Username debe tener entre 6 y 10 caracteres")
+    @NotBlank(message = Messages.USERNAME_MANDATORY)
+    @Size(min=6, max=10, message = Messages.USERNAME_SIZE)
     private String username;
 
-    @NotBlank(message = "Password is mandatory")
+    @NotBlank(message = Messages.PASSWORD_MANDATORY)
     private String password;
 
-    @NotBlank(message = "Name is mandatory")
+    @NotBlank(message = Messages.NAME_MANDATORY)
     private String name;
 
     private String surname;
 
-    @NotBlank(message = "Company email is mandatory")
+    @NotBlank(message = Messages.SURNAME_MANDATORY)
     private String companyEmail;
 
-    @NotBlank(message = "City is mandatory")
+    @NotBlank(message = Messages.COMPANY_EMAIL_MANDATORY)
     private String city;
 
     private boolean active;

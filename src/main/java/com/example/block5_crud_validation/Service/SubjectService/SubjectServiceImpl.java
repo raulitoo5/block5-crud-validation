@@ -9,12 +9,12 @@ import com.example.block5_crud_validation.Dto.Subject.Output.SubjectOutputDto;
 import com.example.block5_crud_validation.Entity.Student;
 import com.example.block5_crud_validation.Entity.Subject;
 import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
-import com.example.block5_crud_validation.Mapper.StudentMapper;
 import com.example.block5_crud_validation.Mapper.SubjectMapper;
-import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Repository.StudentRepository;
 import com.example.block5_crud_validation.Repository.SubjectRepository;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
+import com.example.block5_crud_validation.Utils.Constans;
+import com.example.block5_crud_validation.Utils.Messages;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -22,7 +22,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 public class SubjectServiceImpl implements SubjectService{
@@ -34,11 +33,8 @@ public class SubjectServiceImpl implements SubjectService{
     @Autowired
     private StudentServiceImpl studentService;
     @Autowired
-    private StudentMapper studentMapper;
-    @Autowired
     private StudentRepository studentRepository;
-    @Autowired
-    private PersonRepository personRepository;
+
 
     public Boolean save(CreateSubjectDto createSubjectDto){
         Subject subject = subjectMapper.toEntity(createSubjectDto);
@@ -53,19 +49,19 @@ public class SubjectServiceImpl implements SubjectService{
         Subject updateSubject = subjectMapper.toEntity(updateSubjectDto);
 
         if (updateSubject.getId() == null) {
-            throw new IllegalArgumentException("Subject id must not be null for update");
+            throw new IllegalArgumentException(Messages.ERROR_SUBJECT_ID_NULL);
         }
 
         // I find the subject to checkt it exist
-        Subject existingSubject = subjectRepository.findById(updateSubjectDto.getId())
-                .orElseThrow(() -> new EntityNotFoundException("Subject not found with id " + updateSubjectDto.getId()));
+        subjectRepository.findById(updateSubjectDto.getId())
+                .orElseThrow(() -> new EntityNotFoundException(String.format(Messages.ERROR_SUBJECT_NOT_FOUND_BY_ID, updateSubjectDto.getId())));
 
         return subjectMapper.SubjectToUpdateSubjectDto(subjectRepository.save(updateSubject));
     }
 
     public Boolean delete(int id){
         if(!subjectRepository.existsById(id)){
-            throw new EntityNotFoundException("Not found subject with this id");
+            throw new EntityNotFoundException(Messages.ERROR_SUBJECT_NOT_FOUND);
         }
 
         Subject subject = subjectMapper.toEntity((FullOutputSubjectDto) findSubjectById(id, "full"));
@@ -78,40 +74,34 @@ public class SubjectServiceImpl implements SubjectService{
 
     public SubjectOutputDto findSubjectById(int id, String outputType){
         Subject subject = subjectRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Subject with id " + id + " not found"));
+                .orElseThrow(() -> new EntityNotFoundException(String.format(Messages.ERROR_SUBJECT_NOT_FOUND, id)));
 
-        if(outputType == "full"){
+        if(outputType.equals(Constans.OUTPUT_TYPE_FULL)){
             return subjectMapper.SubjectToFullOutputSubjectDto(subject);
         }
 
         return subjectMapper.SubjectToSimpleOutputSubjectDto(subject);
     }
 
-    /**
-     * This method assigns a list of subject to a student
-     * @param subjects
-     * @param idStudent
-     * @return
-     */
     @Override
     public Boolean assignSubjectsToStudent(List<CreateSubjectDto> subjects, int idStudent) {
         boolean assigned = false;
-        //First we have to retrieve the student
 
+        //First we have to retrieve the student
         Student student = studentRepository.findById(idStudent)
-                .orElseThrow(() -> new EntityNotFoundException("Student not found"));
+                .orElseThrow(() -> new EntityNotFoundException(Messages.NOT_FOUND_STUDENT));
 
         List<Subject> subjectsDataBase = new ArrayList<>();
         // Check if the subjects given as arguments exists
         for(CreateSubjectDto subject : subjects){
             // I need to create getSubjectByName method
             if(getSubjectByName(subject.getSubject()) == null){
-                throw new EntityNotFoundException("Subject not found");
+                throw new EntityNotFoundException(Messages.ERROR_SUBJECT_NOT_FOUND);
             }else{
                 Subject subj = subjectRepository.findFirstBySubject(subject.getSubject());
 
                 if(subj == null)
-                    throw new EntityNotFoundException("Subject not found");
+                    throw new EntityNotFoundException(Messages.ERROR_SUBJECT_NOT_FOUND);
 
                 subjectsDataBase.add(subj);
             }
@@ -133,7 +123,7 @@ public class SubjectServiceImpl implements SubjectService{
         Optional<Student> studentOptional = studentRepository.findById(idStudent);
 
         if (studentOptional.isEmpty()) {
-            throw new EntityNotFoundException("Student not found");
+            throw new EntityNotFoundException(Messages.NOT_FOUND_STUDENT);
         }
         Student student = studentOptional.get();
 

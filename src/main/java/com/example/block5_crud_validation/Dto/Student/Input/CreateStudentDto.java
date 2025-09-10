@@ -1,6 +1,7 @@
 package com.example.block5_crud_validation.Dto.Student.Input;
 
 import com.example.block5_crud_validation.Entity.enums.Branch;
+import com.example.block5_crud_validation.Utils.Messages;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
@@ -9,7 +10,7 @@ public class CreateStudentDto {
 
     private Integer person_id;
 
-    @NotNull(message = "Nu hours per week is mandatory")
+    @NotNull(message = Messages.NUM_HOURS_WEEK_MANDATORY)
     private double numHoursWeek;
     private String comments;
     private int teacher_id;
@@ -19,7 +20,7 @@ public class CreateStudentDto {
 
     //    private List<Subjetct> subjects;
 
-    @NotNull(message = "Branch is mandatory")
+    @NotNull(message = Messages.BRANCH_MANDATORY)
     private Branch branch;
 
 }

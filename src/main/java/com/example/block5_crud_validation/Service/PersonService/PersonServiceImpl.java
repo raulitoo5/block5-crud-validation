@@ -6,10 +6,11 @@ import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
 import com.example.block5_crud_validation.Entity.Person;
 import com.example.block5_crud_validation.Exception.Exceptions.EntityNotFoundException;
 import com.example.block5_crud_validation.Exception.Exceptions.AssignedConstraintViolationException;
+import com.example.block5_crud_validation.Exception.Exceptions.UnprocessableEntityException;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Repository.PersonRepository;
-import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
-import com.example.block5_crud_validation.Service.TeacherService.TeacherServiceImpl;
+import com.example.block5_crud_validation.Utils.Constans;
+import com.example.block5_crud_validation.Utils.Messages;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -32,7 +33,7 @@ public class PersonServiceImpl implements PersonService {
     private EntityManager entityManager;
 
     @Override
-    public Boolean save(CreatePersonDto createPersonDto) {
+    public Boolean save(CreatePersonDto createPersonDto) throws Exception {
         try{
             LocalDate createdDate = LocalDate.now();
             boolean isActive = true;
@@ -46,7 +47,7 @@ public class PersonServiceImpl implements PersonService {
 
             return true;
         } catch (Exception e){
-            return false;
+            throw new Exception(e.getMessage());
         }
     }
 
@@ -55,51 +56,42 @@ public class PersonServiceImpl implements PersonService {
         Person person = personMapper.toEntity(updatePersonDto);
 
         if (person.getId() == null) {
-            return null;
+            throw new UnprocessableEntityException(Messages.PERSON_ID_CANNOT_BE_NULL);
         }
 
-        Optional<Person> personAux = personRepository.findById(person.getId());
-
-        if (personAux.isEmpty()) {
-            return null;
-        }
+        personRepository.findById(person.getId())
+                .orElseThrow(() -> new EntityNotFoundException(Messages.PERSON_ID_CANNOT_BE_NULL));
 
         return personRepository.save(person);
     }
 
     @Override
-    public Boolean deletePerson(int id) {
-        Optional<Person> person = personRepository.findById(id);
+    public Boolean deletePerson(int id) throws Exception {
+        Person person = personRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(Messages.PERSON_NOT_FOUND));
 
-        if(person.isEmpty()){
-            throw new EntityNotFoundException("Person not found");
+        if(person.getStudent() != null){
+            throw new AssignedConstraintViolationException(Messages.PERSON_CANNOT_DELETED_STUDENT_ASSOCIATED);
         }
 
-        if(person.get().getStudent() != null){
-            throw new AssignedConstraintViolationException("Person could not be deleted because there is one Student associated");
-        }
-
-        if(person.get().getTeacher() != null){
-            throw new AssignedConstraintViolationException("Person could not be deleted because there is one Teacher associated");
+        if(person.getTeacher() != null){
+            throw new AssignedConstraintViolationException(Messages.PERSON_CANNOT_DELETED_TEACHER_ASSOCIATED);
         }
 
         try{
             personRepository.deleteById(id);
             return true;
         } catch (Exception e){
-            return false;
+            throw new Exception(e.getMessage());
         }
     }
 
     @Override
-    public Optional<SimpleOutputPersonDto> getPersonById(int id) {
-        Optional<Person> person = personRepository.findById(id);
+    public SimpleOutputPersonDto getPersonById(int id) {
+        Person person = personRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(Messages.PERSON_NOT_FOUND));
 
-        if(person.isEmpty()){
-            throw new EntityNotFoundException("Person not found");
-        } else{
-            return person.map(personMapper::toSimpleOutputPersonDto);
-        }
+        return personMapper.toSimpleOutputPersonDto(person);
     }
 
     @Override
@@ -114,7 +106,7 @@ public class PersonServiceImpl implements PersonService {
         List<Person> persons = personRepository.findAll();
 
         if(persons.isEmpty())
-            throw new EntityNotFoundException("Person not found");
+            throw new EntityNotFoundException(Messages.PERSON_NOT_FOUND);
         else
             return persons
                     .stream()
@@ -131,40 +123,41 @@ public class PersonServiceImpl implements PersonService {
 
         List<Predicate> predicates = new ArrayList<>();
 
+        // INTENTAR EVITAR ESTE TIPO DE ESTRUCTURAS IF-ELSE Y TODOS ESTOS
         data.forEach((field, value) -> {
             switch (field){
-                case "username":
+                case Constans.username:
                     predicates.add(cb.equal(root.get(field),(String) value));
                     break;
-                case "name":
+                case Constans.name:
                     predicates.add(cb.like(cb.lower(root.get(field)),"%" + ((String) value).toLowerCase() + "%"));
                     break;
-                case "surname":
+                case Constans.surname:
                     predicates.add(cb.like(cb.lower(root.get(field)),"%" + ((String) value).toLowerCase() + "%"));
                     break;
-                case "createdDateFrom":
-                    predicates.add(cb.greaterThanOrEqualTo(root.get("createdDate"), (LocalDate) value));
+                case Constans.createdDateForm:
+                    predicates.add(cb.greaterThanOrEqualTo(root.get(Constans.createdDate), (LocalDate) value));
                     break;
-                case "createdDateTo":
-                    predicates.add(cb.lessThanOrEqualTo(root.get("terminationDate"),(LocalDate) value));
+                case Constans.createdDateTo:
+                    predicates.add(cb.lessThanOrEqualTo(root.get(Constans.terminationDate),(LocalDate) value));
                     break;
             }
         });
 
-        String orderBy = (String) data.get("orderBy");
+        String orderBy = (String) data.get(Constans.orderBy);
         // equalsIgnoreCase compares two strings ignoring upper/lower case differences
-        if("username".equalsIgnoreCase(orderBy)){
-            query.orderBy(cb.asc(root.get("username")));
-        } else if("name".equalsIgnoreCase(orderBy)){
-            query.orderBy(cb.asc(root.get("name")));
+        if(Constans.username.equalsIgnoreCase(orderBy)){
+            query.orderBy(cb.asc(root.get(Constans.username)));
+        } else if(Constans.name.equalsIgnoreCase(orderBy)){
+            query.orderBy(cb.asc(root.get(Constans.name)));
         }
 
         // Build the SELECT query and apply all accumulated predicates as the WHERE conditions
         query.select(root)
                 .where(predicates.toArray(new Predicate[predicates.size()]));
 
-        int page = (int) data.get("page");
-        int size = (int) data.get("size");
+        int page = (int) data.get(Constans.page);
+        int size = (int) data.get(Constans.size);
 
         List<Person> persons = entityManager.createQuery(query)
                 .setFirstResult(page*size) // The first value shown

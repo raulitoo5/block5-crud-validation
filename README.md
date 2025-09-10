@@ -128,3 +128,6 @@ Filter results by username, displaying page 1
 with a default page size of 3
 
 GET http://localhost:8080/persons/order?user=mario24&page=0&size=3
+
+MEJORAS:
+SI NO ENCUENTRA USUARIOS ENVIAR NOT FOUND EXCEPCTION. REVISAR TODO ESTO

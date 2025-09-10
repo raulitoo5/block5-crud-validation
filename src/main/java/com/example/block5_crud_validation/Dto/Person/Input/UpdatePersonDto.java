@@ -1,5 +1,6 @@
 package com.example.block5_crud_validation.Dto.Person.Input;
 
+import com.example.block5_crud_validation.Utils.Messages;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
@@ -9,7 +10,7 @@ import lombok.Data;
 @Data
 public class UpdatePersonDto {
 
-    @NotNull(message = "Id must not be empty")
+    @NotNull(message = Messages.ID_PERSON_MANDATORY)
     private Integer id;
 
     private String username;
