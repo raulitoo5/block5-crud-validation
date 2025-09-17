@@ -5,7 +5,6 @@ import com.example.block5_crud_validation.Dto.Student.Input.UpdateStudentDto;
 import com.example.block5_crud_validation.Dto.Student.OutPut.StudentOutputDto;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface StudentService {
     Boolean save(CreateStudentDto createStudentDto);

@@ -4,7 +4,7 @@ import com.example.block5_crud_validation.Dto.Person.Input.CreatePersonDto;
 import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDto;
 import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
-import com.example.block5_crud_validation.Service.PersonService.PersonServiceImpl;
+import com.example.block5_crud_validation.Service.PersonService.PersonService;
 import com.example.block5_crud_validation.Utils.Constans;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,21 +15,20 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping(Constans.ENDPOINT_PERSON)
 public class PersonController {
 
     @Autowired
-    private PersonServiceImpl personServiceImpl;
+    private PersonService personService;
     @Autowired
     private PersonMapper personMapper;
 
     //CHECKED. It works correctly
     @PostMapping
     public ResponseEntity<Boolean> save(@Valid @RequestBody CreatePersonDto createPersonDto) throws Exception {
-        personServiceImpl.save(createPersonDto);
+        personService.save(createPersonDto);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
@@ -37,34 +36,34 @@ public class PersonController {
     @PutMapping(Constans.ENDPOINT_PERSON_UPDATE)
     // Id must not be modificable
     public ResponseEntity<SimpleOutputPersonDto> modifyPerson(@Valid @RequestBody UpdatePersonDto updatePersonDto){
-        SimpleOutputPersonDto person1 = personMapper.toSimpleOutputPersonDto(personServiceImpl.modifyPerson(updatePersonDto));
+        SimpleOutputPersonDto person1 = personMapper.toSimpleOutputPersonDto(personService.modifyPerson(updatePersonDto));
         return ResponseEntity.ok(person1);
     }
 
     // CHECKED. It works correctly
     @DeleteMapping(Constans.ENDPOINT_PERSON_DELETEBYID)
     public ResponseEntity<Boolean> deletePerson(@PathVariable int id) throws Exception {
-        return ResponseEntity.ok(personServiceImpl.deletePerson(id));
+        return ResponseEntity.ok(personService.deletePerson(id));
     }
 
     // CHECKED. It works correctly
     @GetMapping(Constans.ENDPOINT_PERSON_GETBYID)
     public ResponseEntity<SimpleOutputPersonDto> getPersonById(@PathVariable int id){
-        SimpleOutputPersonDto person = personServiceImpl.getPersonById(id);
+        SimpleOutputPersonDto person = personService.getPersonById(id);
         return ResponseEntity.ok(person);
     }
 
     // CHECKED. It works correctly
     @GetMapping(Constans.ENDPOINT_PERSON_GETBYNAME)
     public ResponseEntity<SimpleOutputPersonDto> findPersonByName(@PathVariable String name){
-        SimpleOutputPersonDto getPersonDto = personServiceImpl.getPersonByName(name);
+        SimpleOutputPersonDto getPersonDto = personService.getPersonByName(name);
         return ResponseEntity.ok(getPersonDto);
     }
 
     // CHECKED. It works correctly
     @GetMapping
     public List<SimpleOutputPersonDto> getAllPersons(){
-        return personServiceImpl.getAllPersons();
+        return personService.getAllPersons();
     }
 
     @GetMapping(Constans.ENDPOINT_PERSON_ORDER)
@@ -102,7 +101,7 @@ public class PersonController {
         data.put(Constans.page, page);
         data.put(Constans.size, size);
 
-        List<SimpleOutputPersonDto> listaPersons = personServiceImpl.findPersonByParam(data);
+        List<SimpleOutputPersonDto> listaPersons = personService.findPersonByParam(data);
 
         return ResponseEntity.ok(listaPersons);
     }
