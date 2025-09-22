@@ -40,26 +40,21 @@ public class AuthenticatorController {
     @PostMapping("/login")
     public String login(@RequestBody AuthenticateDto authenticateDto) {
         try {
-            System.out.println("ESTAMOS EN LOGIN");
             Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
                     authenticateDto.username(), authenticateDto.password()
             ));
             if (authentication.isAuthenticated()) {
-                System.out.println("Authentication Success");
                 return jwtService.generateToken(myUserDetailService.loadUserByUsername(authenticateDto.username()));
             } else {
-                System.out.println("Authentication Failed");
                 throw new UsernameNotFoundException("Invalid username or password");
             }
         }catch (Exception e) {
-            System.out.println("Authentication exception: " + e.getClass().getSimpleName() + " - " + e.getMessage());
             throw e;
         }
     }
 
     @PostMapping("/register")
     public ResponseEntity<String> createUser(@RequestBody CreatePersonDto createPersonDto){
-        System.out.println("ESTAMOS EN REGISTER");
         createPersonDto.setPassword(passwordEncoder.encode(createPersonDto.getPassword()));
         Person person = personRepository.save(personMapper.toEntity(createPersonDto));
 
@@ -67,7 +62,6 @@ public class AuthenticatorController {
 
         String token =  jwtService.generateToken(userDetails);
 
-        System.out.println("token: " + token);
         return ResponseEntity.ok(token);
     }
 }

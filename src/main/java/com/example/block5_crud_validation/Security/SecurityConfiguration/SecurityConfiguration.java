@@ -39,7 +39,7 @@ public class SecurityConfiguration {
                 // Defines the authorization rules for the routes of the app
                 .authorizeHttpRequests(registry -> {
                     registry.requestMatchers("/authenticate/**").permitAll();
-                    registry.requestMatchers("/admin/**").hasAnyAuthority("ROLE_ADMIN");
+                    registry.requestMatchers("/admin","/persons/admin/**", "/students/admin", "/subjects/admin", "/teachers/admin").hasRole("ADMIN");
                     registry.requestMatchers("/h2-console/**").permitAll(); // <-- I have added this line to allow us to access to the database interface
                     registry.anyRequest().authenticated();
                 })

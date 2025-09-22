@@ -11,7 +11,6 @@ import javax.crypto.SecretKey;
 import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 @Service
 public class JwtService {
@@ -76,5 +75,10 @@ public class JwtService {
     public boolean isTokenValid(String jwt){
         Claims claims = getClaims(jwt);
         return claims.getExpiration().after(new Date());
+    }
+
+    public List<String> extractRoles(String jwt){
+        Claims claims = getClaims(jwt);
+        return (List<String>) claims.get("roles");
     }
 }

@@ -61,7 +61,6 @@ public class PersonController {
     // CHECKED. It works correctly
     @GetMapping
     public List<SimpleOutputPersonDto> getAllPersons(){
-        System.out.println("llamo al controaldor persoinas");
         return personServiceImpl.getAllPersons();
     }
 }
