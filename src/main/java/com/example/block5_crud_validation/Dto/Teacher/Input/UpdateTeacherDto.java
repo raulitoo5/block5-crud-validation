@@ -1,12 +1,14 @@
 package com.example.block5_crud_validation.Dto.Teacher.Input;
 
+import com.example.block5_crud_validation.Utils.Messages;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import org.springframework.stereotype.Component;
 
 @Data
 public class UpdateTeacherDto {
-    private Integer id;
-    private Integer person_id;
+    @NotNull(message = Messages.ID_MANDATORY)
+    private Long id;
+    private Long person_id;
     private String comments;
     private String branch;
 }

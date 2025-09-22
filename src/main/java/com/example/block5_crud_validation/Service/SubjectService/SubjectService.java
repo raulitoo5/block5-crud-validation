@@ -9,11 +9,11 @@ import java.util.List;
 
 public interface SubjectService {
     Boolean save(CreateSubjectDto createSubjectDto);
-    UpdateSubjectDto updateSubject(UpdateSubjectDto updateSubjectDto);
-    Boolean delete(int id);
-    SubjectOutputDto findSubjectById(int id, String outputType);
-    Boolean assignSubjectsToStudent(List<CreateSubjectDto> subjects, int idStudent);
-    Boolean deleteSubjectsFromStudent(List<SimpleOutputSubjectDto> subjects, int idStudent);
-    List<SimpleOutputSubjectDto> getAllSubjectsByStudentId(int idStudent);
+    UpdateSubjectDto updateSubject(UpdateSubjectDto updateSubjectDto, Long id);
+    Boolean delete(Long id);
+    SubjectOutputDto findSubjectById(Long id, String outputType);
+    Boolean assignSubjectsToStudent(List<CreateSubjectDto> subjects, Long idStudent);
+    Boolean deleteSubjectsFromStudent(List<SimpleOutputSubjectDto> subjects, Long idStudent);
+    List<SimpleOutputSubjectDto> getAllSubjectsByStudentId(Long idStudent);
     SubjectOutputDto getSubjectByName(String name);
 }

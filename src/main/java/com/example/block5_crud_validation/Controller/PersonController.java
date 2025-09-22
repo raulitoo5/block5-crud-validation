@@ -5,6 +5,7 @@ import com.example.block5_crud_validation.Dto.Person.Output.SimpleOutputPersonDt
 import com.example.block5_crud_validation.Dto.Person.Input.UpdatePersonDto;
 import com.example.block5_crud_validation.Mapper.PersonMapper;
 import com.example.block5_crud_validation.Service.PersonService.PersonServiceImpl;
+import com.example.block5_crud_validation.Utils.Constants;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -15,44 +16,42 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/persons")
+@RequestMapping(Constants.ENDPOINT_PERSON)
 public class PersonController {
 
     @Autowired
     private PersonServiceImpl personServiceImpl;
-    @Autowired
-    private PersonMapper personMapper;
 
     //CHECKED. It works correctly
     @PostMapping
-    public ResponseEntity<Boolean> save(@Valid @RequestBody CreatePersonDto createPersonDto){
+    public ResponseEntity<Boolean> save(@Valid @RequestBody CreatePersonDto createPersonDto) throws Exception {
         personServiceImpl.save(createPersonDto);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     //CHECKED. It works correctly
-    @PutMapping("/update")
+    @PutMapping(Constants.ENDPOINT_PERSON_UPDATE)
     // Id must not be modificable
-    public ResponseEntity<SimpleOutputPersonDto> modifyPerson(@Valid @RequestBody UpdatePersonDto updatePersonDto){
-        SimpleOutputPersonDto person1 = personMapper.toSimpleOutputPersonDto(personServiceImpl.modifyPerson(updatePersonDto));
+    public ResponseEntity<SimpleOutputPersonDto> modifyPerson(@Valid @RequestBody UpdatePersonDto updatePersonDto, @PathVariable Long id){
+        SimpleOutputPersonDto person1 = personServiceImpl.modifyPerson(updatePersonDto, id);
         return ResponseEntity.ok(person1);
     }
 
     // CHECKED. It works correctly
-    @DeleteMapping("/delete/{id}")
-    public ResponseEntity<Boolean> deletePerson(@PathVariable int id){
+    @DeleteMapping(Constants.ENDPOINT_DELETE_BY_ID)
+    public ResponseEntity<Boolean> deletePerson(@PathVariable Long id) throws Exception {
         return ResponseEntity.ok(personServiceImpl.deletePerson(id));
     }
 
     // CHECKED. It works correctly
-    @GetMapping("/{id}")
-    public ResponseEntity<SimpleOutputPersonDto> getPersonById(@PathVariable int id){
+    @GetMapping(Constants.ENDPOINT_PERSON_GETBYID)
+    public ResponseEntity<SimpleOutputPersonDto> getPersonById(@PathVariable Long id){
         Optional<SimpleOutputPersonDto> person = personServiceImpl.getPersonById(id);
         return ResponseEntity.ok(person.get());
     }
 
     // CHECKED. It works correctly
-    @GetMapping("/name/{name}")
+    @GetMapping(Constants.ENDPOINT_PERSON_GETBYNAME)
     public ResponseEntity<SimpleOutputPersonDto> findPersonByName(@PathVariable String name){
         SimpleOutputPersonDto getPersonDto = personServiceImpl.getPersonByName(name);
         return ResponseEntity.ok(getPersonDto);

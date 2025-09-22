@@ -66,7 +66,7 @@ public class TeacherServiceImpl implements TeacherService{
     }
 
     @Override
-    public UpdateTeacherDto updateTeacher(UpdateTeacherDto updateTeacherDto){
+    public UpdateTeacherDto updateTeacher(UpdateTeacherDto updateTeacherDto, Long id){
         Optional<Teacher> teacher = teacherRepository.findById(updateTeacherDto.getId());
 
         if(updateTeacherDto.getId().equals(null)){
@@ -107,7 +107,7 @@ public class TeacherServiceImpl implements TeacherService{
 
     // CHECKED. It works correctly
     @Override
-    public Boolean delete(int id) {
+    public Boolean delete(Long id) {
         // Check if the teacher exists
         Optional<Teacher> teacherOptional = teacherRepository.findById(id);
         if (teacherOptional.isEmpty()) {
@@ -141,7 +141,7 @@ public class TeacherServiceImpl implements TeacherService{
     }
 
     @Override
-    public TeacherOutputDto findTeacherById(int id, String outputType){
+    public TeacherOutputDto findTeacherById(Long id, String outputType){
         Teacher teacher = teacherRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Teacher with this id is not valid"));
 
@@ -165,7 +165,7 @@ public class TeacherServiceImpl implements TeacherService{
      * @return
      */
     @Override
-    public Boolean isAnyPersonAssociateWithId(int id) {
+    public Boolean isAnyPersonAssociateWithId(Long id) {
         List<SimpleOutputTeacherDto> teacherOutputDtos = findAll()
                 .stream()
                 .map(t -> (SimpleOutputTeacherDto) t)

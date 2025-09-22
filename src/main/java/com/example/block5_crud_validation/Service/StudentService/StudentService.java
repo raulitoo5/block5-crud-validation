@@ -12,9 +12,9 @@ import java.util.Optional;
 
 public interface StudentService {
     Boolean save(CreateStudentDto createStudentDto);
-    UpdateStudentDto updateStudent(UpdateStudentDto updateStudentDto);
-    Boolean delete(int id);
-    StudentOutputDto findStudentById(int id, String type);
+    UpdateStudentDto updateStudent(UpdateStudentDto updateStudentDto, Long id);
+    Boolean delete(Long id);
+    StudentOutputDto findStudentById(Long id, String type);
     List<StudentOutputDto> findAll();
-    Boolean isAnyStudentAssociatedWithPersonId(int person_id);
+    Boolean isAnyStudentAssociatedWithPersonId(Long person_id);
 }

@@ -9,7 +9,7 @@ import java.util.List;
 
 @Data
 public class FullOutPutStudentDto extends StudentOutputDto {
-        private int id;
+        private Long id;
         private SimpleOutputPersonDto personDTO;
         private SimpleOutputTeacherDto teacherDto;
         private List<SimpleOutputSubjectDto> subjectsDtos;

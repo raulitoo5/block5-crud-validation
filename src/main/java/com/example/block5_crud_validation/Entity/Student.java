@@ -15,7 +15,7 @@ public class Student {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @OneToOne
     @JoinColumn(name = "person_id")
@@ -41,15 +41,4 @@ public class Student {
 
     private Branch branch;
 
-    @Override
-    public String toString() {
-        return "Student{" +
-                "id=" + id +
-                ", person=" + person.getId() +
-                ", numHoursWeek=" + numHoursWeek +
-                ", comments='" + comments + '\'' +
-                ", teacher=" + teacher.getId() +
-                ", branch=" + branch +
-                '}';
-    }
 }

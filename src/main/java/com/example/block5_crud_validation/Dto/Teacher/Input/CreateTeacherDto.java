@@ -4,7 +4,7 @@ import lombok.Data;
 
 @Data
 public class CreateTeacherDto {
-    private int person_id;
+    private Long person_id;
     private String comments;
     private String branch;
 }

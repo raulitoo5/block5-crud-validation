@@ -16,7 +16,6 @@ import com.example.block5_crud_validation.Repository.PersonRepository;
 import com.example.block5_crud_validation.Repository.StudentRepository;
 import com.example.block5_crud_validation.Repository.SubjectRepository;
 import com.example.block5_crud_validation.Service.StudentService.StudentServiceImpl;
-import com.sun.tools.jconsole.JConsoleContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -24,7 +23,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 public class SubjectServiceImpl implements SubjectService{
@@ -39,8 +37,7 @@ public class SubjectServiceImpl implements SubjectService{
     private StudentMapper studentMapper;
     @Autowired
     private StudentRepository studentRepository;
-    @Autowired
-    private PersonRepository personRepository;
+
 
     public Boolean save(CreateSubjectDto createSubjectDto){
         Subject subject = subjectMapper.toEntity(createSubjectDto);
@@ -53,7 +50,7 @@ public class SubjectServiceImpl implements SubjectService{
             return false;
     }
 
-    public UpdateSubjectDto updateSubject(UpdateSubjectDto updateSubjectDto){
+    public UpdateSubjectDto updateSubject(UpdateSubjectDto updateSubjectDto, Long id){
 
         Subject updateSubject = subjectMapper.toEntity(updateSubjectDto);
 
@@ -68,7 +65,7 @@ public class SubjectServiceImpl implements SubjectService{
         return subjectMapper.SubjectToUpdateSubjectDto(subjectRepository.save(updateSubject));
     }
 
-    public Boolean delete(int id){
+    public Boolean delete(Long id){
         if(!subjectRepository.existsById(id)){
             throw new EntityNotFoundException("Not found subject with this id");
         }
@@ -99,7 +96,7 @@ public class SubjectServiceImpl implements SubjectService{
         return true;
     }
 
-    public SubjectOutputDto findSubjectById(int id, String outputType){
+    public SubjectOutputDto findSubjectById(Long id, String outputType){
         Subject subject = subjectRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Subject with id " + id + " not found"));
 
@@ -117,7 +114,7 @@ public class SubjectServiceImpl implements SubjectService{
      * @return
      */
     @Override
-    public Boolean assignSubjectsToStudent(List<CreateSubjectDto> subjects, int idStudent) {
+    public Boolean assignSubjectsToStudent(List<CreateSubjectDto> subjects, Long idStudent) {
         boolean assigned = false;
         //First we have to retrieve the student
 
@@ -139,16 +136,11 @@ public class SubjectServiceImpl implements SubjectService{
                 subjectsDataBase.add(subj);
             }
         }
-        System.out.println("Las subjects en el student son antes : " + student.getSubjects());
 
         student.setSubjects(subjectsDataBase);
-        System.out.println("El array de subjectes es:  " + subjectsDataBase);
-        System.out.println("Las subjects en el student son : " + student.getSubjects());
 
         studentRepository.save(student);
 
-//        if(!subjectList.isEmpty())
-//            assigned = true;
 
         assigned = !subjectsDataBase.isEmpty();
 
@@ -156,7 +148,7 @@ public class SubjectServiceImpl implements SubjectService{
     }
 
     @Override
-    public Boolean deleteSubjectsFromStudent(List<SimpleOutputSubjectDto> subjects, int idStudent){
+    public Boolean deleteSubjectsFromStudent(List<SimpleOutputSubjectDto> subjects, Long idStudent){
         boolean deleted = false;
         //First we have to retrieve the student
         Optional<Student> studentOptional = studentRepository.findById(idStudent);
@@ -181,7 +173,7 @@ public class SubjectServiceImpl implements SubjectService{
 
     // CHECKED. It works correctly
     @Override
-    public List<SimpleOutputSubjectDto> getAllSubjectsByStudentId(int idStudent) {
+    public List<SimpleOutputSubjectDto> getAllSubjectsByStudentId(Long idStudent) {
         // First, we have to check if the student exists
         FullOutPutStudentDto studentDto = (FullOutPutStudentDto) studentService.findStudentById(idStudent, "full");
 

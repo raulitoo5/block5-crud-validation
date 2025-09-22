@@ -1,7 +1,6 @@
 package com.example.block5_crud_validation.Dto.Subject.Output;
 
 import lombok.Data;
-import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 
@@ -12,13 +11,4 @@ public class SubjectOutputDto {
     protected LocalDate initialDate;
     protected LocalDate finishDate;
 
-    @Override
-    public String toString() {
-        return "SubjectOutputDto{" +
-                "subject='" + subject + '\'' +
-                ", comments='" + comments + '\'' +
-                ", initialDate=" + initialDate +
-                ", finishDate=" + finishDate +
-                '}';
-    }
 }

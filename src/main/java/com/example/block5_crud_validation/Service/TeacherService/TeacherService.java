@@ -8,12 +8,13 @@ import com.example.block5_crud_validation.Dto.Teacher.Output.TeacherOutputDto;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface TeacherService {
     Boolean save(CreateTeacherDto createTeacherDto);
-    UpdateTeacherDto updateTeacher(UpdateTeacherDto updateTeacherDto);
-    Boolean delete(int id);
-    TeacherOutputDto findTeacherById(int id, String outputType);
+    UpdateTeacherDto updateTeacher(UpdateTeacherDto updateTeacherDto, Long id);
+    Boolean delete(Long id);
+    TeacherOutputDto findTeacherById(Long id, String outputType);
     List<TeacherOutputDto> findAll();
-    Boolean isAnyPersonAssociateWithId (int id);
+    Boolean isAnyPersonAssociateWithId (Long id);
 }

@@ -15,16 +15,16 @@ public class ErrorHandler {
 
     @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<CustomError> handleEntityNotFound(EntityNotFoundException ex){
-        return new ResponseEntity<>(new CustomError(402,ex.getMessage()), HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(CustomError.builder().httpCode(404).message(ex.getMessage()).build(), HttpStatus.NOT_FOUND);
     }
 
     @ExceptionHandler(UnprocessableEntityException.class)
     public ResponseEntity<CustomError> handleUnprocessableEntity(UnprocessableEntityException ex){
-        return new ResponseEntity<>(new CustomError(422, ex.getMessage()), HttpStatus.UNPROCESSABLE_ENTITY);
+        return new ResponseEntity<>(CustomError.builder().httpCode(422).message(ex.getMessage()).build(), HttpStatus.UNPROCESSABLE_ENTITY);
     }
 
     @ExceptionHandler(AssignedConstraintViolationException.class)
     public ResponseEntity<CustomError> handleRoleAssignedException(AssignedConstraintViolationException ex){
-        return new ResponseEntity<>(new CustomError(409, ex.getMessage()), HttpStatus.CONFLICT);
+        return new ResponseEntity<>(CustomError.builder().httpCode(409).message(ex.getMessage()).build(), HttpStatus.CONFLICT);
     }
 }

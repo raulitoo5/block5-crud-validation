@@ -1,18 +1,17 @@
 package com.example.block5_crud_validation.Dto.Student.Input;
 
 import com.example.block5_crud_validation.Entity.enums.Branch;
+import com.example.block5_crud_validation.Utils.Messages;
 import jakarta.validation.constraints.NotNull;
-import lombok.Builder;
 import lombok.Data;
-import org.springframework.stereotype.Component;
 
 @Data
 public class UpdateStudentDto {
-    @NotNull(message = "Id is mandatory if you want to modify a student")
-    private Integer id;
-    private int person_id;
+    @NotNull(message = Messages.STUDENT_ID_MANDATORY)
+    private Long id;
+    private Long person_id;
     private int numHoursWeek;
     private String comments;
-    private int teacher_id;
+    private Long teacher_id;
     private Branch branch;
 }
