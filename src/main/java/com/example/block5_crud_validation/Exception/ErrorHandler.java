@@ -8,6 +8,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.security.SignatureException;
+
 // You can use @ControllerAdvice, but if you do, you must annotate each method with @ResponseBody
 // (unless you're using @RestControllerAdvice, which includes it by default).
 @RestControllerAdvice
@@ -26,5 +28,10 @@ public class ErrorHandler {
     @ExceptionHandler(AssignedConstraintViolationException.class)
     public ResponseEntity<CustomError> handleRoleAssignedException(AssignedConstraintViolationException ex){
         return new ResponseEntity<>(new CustomError(409, ex.getMessage()), HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(SignatureException.class)
+    public ResponseEntity<CustomError> handleSignatureException(SignatureException ex){
+        return new ResponseEntity<>(new CustomError(401, ex.getMessage()), HttpStatus.UNAUTHORIZED);
     }
 }

@@ -24,7 +24,7 @@ Before running the project, make sure you have installed:
 
 - Maven ✅
 
-- Optional: Postman or curl for testing REST endpoints ✅
+- Optional: Postman or swagger for testing REST endpoints ✅
   
 
 ## 💻 Installation

@@ -44,7 +44,7 @@ public class SecurityConfiguration {
                     registry.anyRequest().authenticated();
                 })
                 // Allows the access without authentication to the routes related with login
-                .formLogin(AbstractAuthenticationFilterConfigurer::permitAll)
+                // .formLogin(AbstractAuthenticationFilterConfigurer::permitAll)
                 // Add the jwt filter before the authentication with username and password.
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
